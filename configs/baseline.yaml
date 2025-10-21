@@ -1,0 +1,38 @@
+run_name: hap38m_v0
+seed: 42
+
+model:
+  name: ibm-granite/granite-guardian-hap-38m
+  batch_size: 16
+  max_length: 256
+  device: auto          # "auto" -> cuda if available else cpu
+
+datasets:
+  - name: hatexplain
+    split: train
+    limit: 1000         # use a small subset first; remove later for full runs
+    text_field: text
+    label_field: label
+
+  - name: civilcomments-wilds
+    split: train
+    limit: 1000
+    text_field: text
+    label_field: label
+
+  - name: hatecheck
+    split: test
+    limit: 0            # 0 = use all (HateCheck is small)
+    text_field: text
+    label_field: label
+
+metrics:
+  - f1_macro
+  - auc_roc
+  - subgroup_fpr
+  - subgroup_fnr
+
+output:
+  dir: results/hap38m_v0
+  save_predictions: true
+  save_per_example_scores: true
