@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+
+# Data and models (keep the folder but not contents)
+data/*
+!data/.gitkeep
+
+# Results can be large; keep but consider pruning
+results/*.out
+results/*.log
+
+# OS cruft
+.DS_Store
