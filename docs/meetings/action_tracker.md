@@ -16,3 +16,7 @@ Rolling list of tasks agreed during supervision meetings and follow-up actions t
 | 2025-11-12 | Expand pipeline to include second baseline model for comparison | Leah | 2025-11-19 | Done | RoBERTa toxicity baseline added |
 | 2025-11-12 | Add visualisations for metrics and fairness analysis | Leah | 2025-11-26 | Done | ROC, calibration, parity, comparison plots |
 | 2025-12-09 | Plan focused dissertation work block for Dec–Jan | Leah | 2025-12-15 | Done | Two-month plan drafted |
+| 2025-10-22 | Build and test end-to-end evaluation pipeline on small English dataset | Leah | 2025-11-05 | Done | Pipeline later implemented and demoed |
+| 2025-10-22 | Follow up on Research IT and Callan compute access | Leah | 2025-10-25 | Done | Ticket #31842 created and approved |
+| 2025-10-22 | Set up structured reading notes in GitHub (Markdown per paper) | Leah | 2025-11-01 | Done | docs/paper_notes populated |
+| 2025-10-22 | Use NotebookLM to triage and digest long research papers | Leah | 2025-11-01 | Done | Used for Wang 2025 and others |

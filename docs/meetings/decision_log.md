@@ -14,3 +14,9 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Rationale:** Early validation reduces risk and enables faster iteration; aligns with good research practice.
 - **Impact / Follow-up:** Build pipeline around HAP + a simple baseline; maintain reading tracker + BibTeX; select benchmark datasets after initial setup.
 
+## 2025-10-22
+- **Decision:** Focus the dissertation primarily on evaluating fairness and robustness of toxicity/risk detection models rather than training new models.
+- **Rationale:** Strong evaluation design and analysis is sufficient for a high-quality dissertation and avoids unnecessary complexity.
+- **Impact / Follow-up:** Proceed with HAP as baseline, small datasets first, and scale once pipeline is validated.
+
+
