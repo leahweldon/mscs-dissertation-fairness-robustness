@@ -1,5 +1,16 @@
 # Supervisor Meetings – Eoin Delaney
 
+## 2025-10-07
+### Agenda
+- 
+
+### Notes
+- 
+
+### Actions
+- 
+
+
 ## 2025-10-22
 ### Agenda
 - Compute access (SLS GPUs; Callan status – ticket #31842)
