@@ -1,6 +1,7 @@
 # Dissertation Meetings Index – Eoin Delaney
 
 This folder contains meeting preparation, notes, decisions, and artifacts for each supervision meeting.
+Project brief and scope boundaries are in docs/project/.
 
 ## Meetings
 ### 2025
