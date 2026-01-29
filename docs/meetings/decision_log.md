@@ -20,3 +20,13 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Impact / Follow-up:** Proceed with HAP as baseline, small datasets first, and scale once pipeline is validated.
 
 
+
+## 2025-11-12
+- **Decision:** Use IBM Granite Guardian HAP-38M with a RoBERTa toxicity baseline for initial comparative evaluation.
+- **Rationale:** Provides an IBM baseline aligned with project brief plus an open baseline for grounded comparison.
+- **Impact / Follow-up:** Identify benchmark dataset(s) not used in training; scale beyond toy set; add threshold and probability analysis to evaluation plan.
+
+- **Decision:** Keep default threshold initially, then evaluate threshold sweeps once benchmark data is loaded.
+- **Rationale:** Default is adequate for early progress; threshold analysis becomes meaningful on larger datasets and is a strong thesis figure.
+- **Impact / Follow-up:** Implement threshold sweep plots (FPR/FNR vs threshold) on benchmark dataset.
+
