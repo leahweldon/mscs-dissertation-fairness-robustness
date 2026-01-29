@@ -20,3 +20,11 @@ Rolling list of tasks agreed during supervision meetings and follow-up actions t
 | 2025-10-22 | Follow up on Research IT and Callan compute access | Leah | 2025-10-25 | Done | Ticket #31842 created and approved |
 | 2025-10-22 | Set up structured reading notes in GitHub (Markdown per paper) | Leah | 2025-11-01 | Done | docs/paper_notes populated |
 | 2025-10-22 | Use NotebookLM to triage and digest long research papers | Leah | 2025-11-01 | Done | Used for Wang 2025 and others |
+| 2025-12-09 | Select 1–2 benchmark toxicity datasets with group labels or strong proxies | Leah | 2025-12-20 | To do | Prefer post-model datasets if possible; consider Jigsaw and Twitter sources |
+| 2025-12-09 | Implement threshold sweep plots (F1, FPR, FNR vs threshold) on benchmark dataset | Leah | 2025-12-27 | To do | Tie to false positive harms and robustness narrative |
+| 2025-12-09 | Add calibration analysis (reliability curve, optional ECE) on benchmark dataset | Leah | 2025-12-27 | To do | Use as part of robustness discussion |
+| 2025-12-09 | Draft 1–2 page Dec–Jan summary plan (for self, optional to share) | Leah | 2025-12-15 | To do | Concrete plan + milestones |
+| 2025-12-09 | Identify and read 10–15 core papers, with structured summaries in GitHub | Leah | 2026-01-15 | To do | Use lit reviews of strong papers as scaffolding |
+| 2025-12-09 | Read 2 prior dissertations to calibrate expected scope and presentation | Leah | 2025-12-22 | To do | Note structure, depth, and figure/caption quality |
+| 2025-12-09 | Prototype context sensitivity tests (Irish slang, movie quotes, reclaimed terms) | Leah | 2026-01-05 | To do | Tie to toxicity definition and false positive harms |
+| 2025-12-09 | Optional: evaluate SORRY-Bench feasibility for robustness extension | Leah | 2026-01-10 | Optional | Include only if it strengthens story without scope creep |

@@ -30,3 +30,13 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Rationale:** Default is adequate for early progress; threshold analysis becomes meaningful on larger datasets and is a strong thesis figure.
 - **Impact / Follow-up:** Implement threshold sweep plots (FPR/FNR vs threshold) on benchmark dataset.
 
+
+## 2025-12-09
+- **Decision:** Converge the dissertation narrative around toxicity detection evaluation, with fairness and robustness as the core analytical lenses.
+- **Rationale:** Keeps scope focused, defensible, and feasible while allowing deep evaluation and strong write-up.
+- **Impact / Follow-up:** Prioritise benchmark dataset selection, threshold/calibration analysis, and clear toxicity definition grounded in literature.
+
+- **Decision:** Make calibration and thresholding a first-class part of the evaluation.
+- **Rationale:** Threshold choice impacts false positive harms and fairness gaps, and produces strong reportable figures.
+- **Impact / Follow-up:** Implement threshold sweep plots (F1/FPR/FNR vs threshold) and calibration curves on benchmark dataset.
+
