@@ -40,3 +40,13 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Rationale:** Threshold choice impacts false positive harms and fairness gaps, and produces strong reportable figures.
 - **Impact / Follow-up:** Implement threshold sweep plots (F1/FPR/FNR vs threshold) and calibration curves on benchmark dataset.
 
+
+## 2026-02-03
+- **Decision:** Transition from extended toy dataset to benchmark dataset(s) as the primary evaluation evidence.
+- **Rationale:** Benchmarks improve credibility and comparability for the second reader and reduce criticism risk.
+- **Impact / Follow-up:** Select 1–2 Hugging Face datasets with group labels; run pipeline and report tables/plots.
+
+- **Decision:** Consider adding a third “comparator” model (prompted LLM judge or other baseline) if it strengthens analysis without scope creep.
+- **Rationale:** Three-model comparisons reduce “A vs B” limitations and can reveal systematic differences.
+- **Impact / Follow-up:** Prototype one additional model path and decide based on feasibility and interpretability.
+

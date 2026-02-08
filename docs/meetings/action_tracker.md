@@ -28,3 +28,9 @@ Rolling list of tasks agreed during supervision meetings and follow-up actions t
 | 2025-12-09 | Read 2 prior dissertations to calibrate expected scope and presentation | Leah | 2025-12-22 | To do | Note structure, depth, and figure/caption quality |
 | 2025-12-09 | Prototype context sensitivity tests (Irish slang, movie quotes, reclaimed terms) | Leah | 2026-01-05 | To do | Tie to toxicity definition and false positive harms |
 | 2025-12-09 | Optional: evaluate SORRY-Bench feasibility for robustness extension | Leah | 2026-01-10 | Optional | Include only if it strengthens story without scope creep |
+| 2026-02-03 | Select and load first benchmark dataset (preferably with group labels) | Leah | 2026-02-10 | To do | Use Hugging Face datasets; avoid likely training overlap if possible |
+| 2026-02-03 | Run full evaluation pipeline on benchmark dataset and generate tables/plots | Leah | 2026-02-17 | To do | Produce report-ready figures (ROC, calibration, parity, threshold sweep) |
+| 2026-02-03 | Prototype third model comparator (prompted LLM judge or other baseline) | Leah | 2026-02-17 | To do | Keep small and defensible; only include if it strengthens narrative |
+| 2026-02-03 | Implement paraphrase/rewording robustness tests | Leah | 2026-02-17 | To do | Compare stability of predictions across meaning-preserving rewrites |
+| 2026-02-03 | Share repo access with Eoin and schedule code walk-through | Leah | 2026-02-10 | To do | Share private repo link; walk through pipeline next meeting |
+| 2026-02-03 | Send draft report to Eoin for feedback (mid–late March) | Leah | 2026-03-20 | Planned | Supervisor feedback ~2 weeks before Apr 10 deadline |
