@@ -32,3 +32,6 @@ results/**/*.csv
 results/**/*.json
 results/**/*.png
 results/**/*.pdf
+
+# Generated datasets (reproducible, but not committed)
+data/generated/
