@@ -24,3 +24,11 @@ results/**/*.png
 *.pt
 *.bin
 *.ckpt
+
+# Experiment outputs (do not commit)
+results/runs/
+results/**/runs/
+results/**/*.csv
+results/**/*.json
+results/**/*.png
+results/**/*.pdf
