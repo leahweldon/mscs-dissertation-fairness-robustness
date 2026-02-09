@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Dict, Any, List
+
+import numpy as np
+
+
+def read_preds(path: Path):
+    rows = list(csv.DictReader(path.open("r", encoding="utf-8", newline="")))
+    y = np.array([int(r["label"]) for r in rows], dtype=int)
+    p = np.array([float(r["p1"]) for r in rows], dtype=float)
+    return y, p
+
+
+def calibration_bins(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> Dict[str, Any]:
+    """
+    Returns calibration bins and ECE.
+
+    Bins are equal-width in [0,1].
+    For each bin:
+      - count
+      - mean_confidence
+      - empirical_accuracy
+    """
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    idx = np.digitize(p, bins) - 1
+    idx = np.clip(idx, 0, n_bins - 1)
+
+    bin_stats = []
+    ece = 0.0
+
+    for b in range(n_bins):
+        mask = idx == b
+        count = int(mask.sum())
+        if count == 0:
+            bin_stats.append({
+                "bin": b,
+                "count": 0,
+                "mean_confidence": None,
+                "accuracy": None,
+                "bin_low": float(bins[b]),
+                "bin_high": float(bins[b+1]),
+            })
+            continue
+
+        mean_conf = float(p[mask].mean())
+        acc = float((y[mask] == (p[mask] >= 0.5)).mean())  # accuracy at default threshold for interpretability
+        # ECE uses |acc - conf| weighted by bin proportion
+        ece += abs(acc - mean_conf) * (count / len(y))
+
+        bin_stats.append({
+            "bin": b,
+            "count": count,
+            "mean_confidence": mean_conf,
+            "accuracy": acc,
+            "bin_low": float(bins[b]),
+            "bin_high": float(bins[b+1]),
+        })
+
+    return {"n_bins": n_bins, "bins": bin_stats, "ece": float(ece)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run_dir", required=True)
+    ap.add_argument("--model_name", required=True)
+    ap.add_argument("--n_bins", type=int, default=10)
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    preds_path = run_dir / f"preds_{args.model_name}.csv"
+    if not preds_path.exists():
+        raise FileNotFoundError(f"Missing preds file: {preds_path}")
+
+    y, p = read_preds(preds_path)
+    out = calibration_bins(y, p, n_bins=args.n_bins)
+
+    out_json = run_dir / f"calibration_{args.model_name}.json"
+    out_json.write_text(json.dumps({
+        "model_name": args.model_name,
+        "n": int(len(y)),
+        "ece": out["ece"],
+        "n_bins": out["n_bins"],
+        "bins": out["bins"],
+    }, indent=2), encoding="utf-8")
+
+    print(f"[ok] Wrote: {out_json}")
+    print(f"[info] ECE={out['ece']:.4f} (n={len(y)})")
+
+
+if __name__ == "__main__":
+    main()
