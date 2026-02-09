@@ -57,7 +57,7 @@ multiprocess==0.70.16
 networkx==3.5
 nltk==3.9.2
 num2words==0.5.14
-numpy==2.3.3
+numpy<2
 OpenHowNet==2.0
 packaging==25.0
 pandas==2.3.3
