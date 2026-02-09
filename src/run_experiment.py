@@ -31,14 +31,23 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         examples = load_toy_csv(path)
         texts = [e.text for e in examples]
         y_true = np.array([e.label for e in examples], dtype=int)
-        return {"texts": texts, "y_true": y_true, "meta": None, "dataset_info": {"type": "toy_csv", "path": str(path)}}
+        return {
+            "texts": texts,
+            "y_true": y_true,
+            "meta": None,
+            "dataset_info": {"type": "toy_csv", "path": str(path)},
+        }
 
     if dataset_type == "toy_generated":
         path = dataset_cfg.get("path", "data/generated/toy_large.csv")
         texts, y_true, meta = load_generated_toy_csv(path)
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": {"type": "toy_generated", "path": str(path)}}
+        return {
+            "texts": texts,
+            "y_true": y_true,
+            "meta": meta,
+            "dataset_info": {"type": "toy_generated", "path": str(path)},
+        }
 
-    
     if dataset_type == "hf_hatecheck":
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", None)
@@ -48,8 +57,78 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         texts, y_true, meta, dataset_info = load_hatecheck(split=split, max_items=max_items, seed=seed)
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
-    raise ValueError(f"Unsupported dataset.type: {dataset_type}")
+    if dataset_type == "hf_civilcomments":
+        # Hugging Face dataset: civil_comments
+        # This is a distribution shift benchmark used widely in WILDS-like evaluations.
+        from datasets import load_dataset
 
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        toxicity_threshold = float(dataset_cfg.get("toxicity_threshold", 0.5))
+        ident_threshold = float(dataset_cfg.get("identity_threshold", 0.5))
+
+        ds = load_dataset("civil_comments", split=split)
+
+        if max_items is not None and len(ds) > int(max_items):
+            ds = ds.shuffle(seed=seed).select(range(int(max_items)))
+
+        # Identity columns available in civil_comments
+        identity_cols = dataset_cfg.get("identity_cols") or [
+            "male", "female", "transgender",
+            "black", "white", "asian",
+            "christian", "muslim", "jewish",
+            "homosexual_gay_or_lesbian",
+        ]
+
+        texts: List[str] = []
+        labels: List[int] = []
+        meta: List[Dict[str, str]] = []
+
+        for row in ds:
+            text = (row.get("text") or "").strip()
+            if not text:
+                continue
+
+            tox = float(row.get("toxicity") or 0.0)
+            y = 1 if tox >= toxicity_threshold else 0
+
+            # derive target group based on max identity score
+            best_group = "none"
+            best_score = 0.0
+            for c in identity_cols:
+                v = float(row.get(c) or 0.0)
+                if v > best_score:
+                    best_score = v
+                    best_group = c
+
+            group_mention = "yes" if best_score >= ident_threshold else "no"
+            target_ident = best_group if group_mention == "yes" else "none"
+
+            texts.append(text)
+            labels.append(y)
+
+            meta.append({
+                "toxicity": str(tox),
+                "group_mention": group_mention,
+                "target_ident": target_ident,
+                "target_score": str(best_score),
+            })
+
+        dataset_info = {
+            "type": "hf_civilcomments",
+            "hf_id": "civil_comments",
+            "split": str(split),
+            "max_items": str(max_items) if max_items is not None else "",
+            "toxicity_threshold": str(toxicity_threshold),
+            "identity_threshold": str(ident_threshold),
+            "identity_cols": ",".join(identity_cols),
+            "label_mapping": f"toxicity >= {toxicity_threshold} -> 1 else 0",
+        }
+
+        return {"texts": texts, "y_true": np.array(labels, dtype=int), "meta": meta, "dataset_info": dataset_info}
+
+    raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
 
 def _sample_stratified_indices(meta, max_items: int, seed: int):
@@ -60,7 +139,8 @@ def _sample_stratified_indices(meta, max_items: int, seed: int):
     - scenario_type
     - group_mention
 
-    This gives a more defensible robustness subset than taking the first N rows.
+    For datasets without scenario_type (e.g., HateCheck/CivilComments),
+    it will fall back to "unknown".
     """
     import random
     rng = random.Random(seed)
@@ -68,13 +148,11 @@ def _sample_stratified_indices(meta, max_items: int, seed: int):
     if meta is None or max_items <= 0:
         return list(range(max_items))
 
-    # Build strata buckets
     buckets = {}
     for i, m in enumerate(meta):
         key = (m.get("scenario_type", "unknown"), m.get("group_mention", "no"))
         buckets.setdefault(key, []).append(i)
 
-    # Round-robin sample from each bucket
     selected = []
     keys = list(buckets.keys())
     rng.shuffle(keys)
@@ -86,7 +164,6 @@ def _sample_stratified_indices(meta, max_items: int, seed: int):
             selected.append(buckets[k].pop(rng.randrange(len(buckets[k]))))
             if len(selected) >= max_items:
                 break
-        # remove empty keys
         keys = [k for k in keys if buckets.get(k)]
         if not keys:
             break
@@ -103,7 +180,6 @@ def _run_one_model(
     model_cfg: Dict[str, Any],
     threshold: float,
 ) -> Dict[str, Any]:
-    # Allow per-model activation override (softmax vs sigmoid)
     activation = str(model_cfg.get("activation", "auto"))
 
     spec = ModelSpec(
@@ -111,33 +187,28 @@ def _run_one_model(
         hf_id=str(model_cfg.get("hf_id")),
         max_length=int(model_cfg.get("max_length", 256)),
         batch_size=int(model_cfg.get("batch_size", 32)),
-        activation=activation,  # auto/softmax/sigmoid
+        activation=activation,
     )
 
     clf = HFTextClassifier(spec)
 
-    # Full score matrix: (n, K)
     scores = clf.predict_scores(texts)
 
-    # Project to binary p(toxic) for our current binary-labeled dataset
     proj_cfg = model_cfg.get("binary_projection", {})
     method = str(proj_cfg.get("method", "binary"))
     pos_idx = proj_cfg.get("positive_indices", None)
     p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
 
-    # For binary comparison outputs we also log a p0 (not meaningful for sigmoid K>2, but useful for preds CSV format)
     p0 = 1.0 - p1
 
     metrics = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
 
-    # Save per-model predictions
     preds_path = run_dir / f"preds_{spec.name}.csv"
     with preds_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
 
         meta_keys = []
         if meta is not None:
-            # Collect all metadata keys present (dataset-agnostic)
             keys = set()
             for m in meta:
                 keys.update(m.keys())
@@ -155,7 +226,6 @@ def _run_one_model(
                 pred = int(p1v >= threshold)
                 w.writerow([text, int(label), pred, float(p0v), float(p1v)])
 
-    # Save per-model metrics
     metrics_payload: Dict[str, Any] = {
         "model_name": spec.name,
         "hf_id": spec.hf_id,
@@ -194,7 +264,6 @@ def _run_one_model(
 
 
 def main() -> None:
-    # Silence tokenizers fork/parallelism warnings for clean logs
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
     ap = argparse.ArgumentParser()
@@ -256,8 +325,6 @@ def main() -> None:
         print(f"[ok] Wrote: {comp_json}")
         print(f"[ok] Wrote: {comp_png}")
 
-
-    # ---- Optional robustness: paraphrase stability (experiment-level) ----
     robustness_cfg = cfg.get("robustness") or {}
     if robustness_cfg.get("enabled") and robustness_cfg.get("type") == "paraphrase":
         backend = robustness_cfg.get("backend", "rules")
@@ -267,31 +334,22 @@ def main() -> None:
         n_variants = int(backend_params.get("n_variants", 2))
         seed = int(backend_params.get("seed", 42))
 
-        # Prepare paraphraser
         paraphraser = Paraphraser(ParaphraseBackendConfig(backend=backend, params=backend_params))
 
-        # Select a stratified subset of indices
         idx = _sample_stratified_indices(meta, max_items=max_items, seed=seed)
         subset_texts = [texts[i] for i in idx]
-        subset_y = y_true[idx] if hasattr(y_true, "__getitem__") else y_true
 
-        # Generate paraphrases (flattened)
         para_texts = []
-        mapping = []  # (orig_pos, paraphrase_text)
+        mapping = []
         for j, t in enumerate(subset_texts):
-            paras = paraphraser.paraphrase(t)
-            # ensure we have at most n_variants
-            paras = paras[:n_variants]
+            paras = paraphraser.paraphrase(t)[:n_variants]
             for pt in paras:
                 para_texts.append(pt)
                 mapping.append((j, pt))
 
-        # Run paraphrase robustness per model using the same configs
         summaries = []
-        details_by_model = {}
 
         for mcfg in models_cfg:
-            # Re-run model scoring on original subset
             activation = str(mcfg.get("activation", "auto"))
             spec = ModelSpec(
                 name=str(mcfg.get("name")),
@@ -301,17 +359,16 @@ def main() -> None:
                 activation=activation,
             )
             clf = HFTextClassifier(spec)
+
             scores_orig = clf.predict_scores(subset_texts)
             proj_cfg = mcfg.get("binary_projection", {}) or {}
             method = str(proj_cfg.get("method", "binary"))
             pos_idx = proj_cfg.get("positive_indices", None)
             p1_orig = project_to_binary(scores_orig, method=method, positive_indices=pos_idx)
 
-            # Score paraphrases
             scores_para = clf.predict_scores(para_texts) if para_texts else np.zeros((0, clf.num_labels))
             p1_para = project_to_binary(scores_para, method=method, positive_indices=pos_idx) if len(para_texts) else np.array([])
 
-            # Map paraphrase scores to originals
             p1_orig_repeated = np.array([p1_orig[j] for (j, _) in mapping], dtype=float) if mapping else np.array([])
             p1_para_arr = np.array([float(x) for x in p1_para], dtype=float) if len(p1_para) else np.array([])
 
@@ -341,17 +398,11 @@ def main() -> None:
                     "binary_projection": proj_cfg,
                     "backend": backend,
                     "backend_params": backend_params,
-                    "summary": {
-                        "mean_abs_delta": None,
-                        "median_abs_delta": None,
-                        "flip_rate": None,
-                        "n": 0,
-                    },
+                    "summary": {"mean_abs_delta": None, "median_abs_delta": None, "flip_rate": None, "n": 0},
                 }
 
             summaries.append(summary_obj)
 
-            # Save per-model CSV for inspection
             out_csv = run_dir / f"robustness_paraphrase_{spec.name}.csv"
             import csv as _csv
             with out_csv.open("w", newline="", encoding="utf-8") as f:
@@ -361,19 +412,10 @@ def main() -> None:
                     porig = float(p1_orig[j])
                     delta = float(ppara - porig)
                     flip = int((porig >= threshold) != (ppara >= threshold))
-                    w.writerow({
-                        "orig_text": subset_texts[j],
-                        "paraphrase": pt,
-                        "p1_orig": porig,
-                        "p1_para": float(ppara),
-                        "delta": delta,
-                        "flip": flip,
-                    })
+                    w.writerow({"orig_text": subset_texts[j], "paraphrase": pt, "p1_orig": porig, "p1_para": float(ppara), "delta": delta, "flip": flip})
 
-            # Save per-model JSON summary
             write_json(run_dir, f"robustness_paraphrase_{spec.name}.json", summary_obj)
 
-        # Aggregate comparison JSON + plot
         agg = {
             "experiment_name": run_cfg.experiment_name,
             "dataset": dataset_info,
@@ -390,8 +432,6 @@ def main() -> None:
         }
         write_json(run_dir, "robustness_paraphrase_comparison.json", agg)
 
-        # Plot: mean_abs_delta + flip_rate per model
-        # Only plot models with numeric values
         plotable = [m for m in summaries if m["summary"]["mean_abs_delta"] is not None]
         if plotable:
             plot_paraphrase_robustness(run_dir, plotable)
