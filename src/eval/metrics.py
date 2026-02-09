@@ -59,7 +59,7 @@ def compute_binary_metrics(y_true: np.ndarray, p1: np.ndarray, threshold: float 
     except Exception:
         auc = None
 
-    report = classification_report(y_true, y_pred, digits=3, output_dict=True)
+    report = classification_report(y_true, y_pred, digits=3, output_dict=True, zero_division=0)
 
     return BinaryMetrics(
         f1_macro=f1,
