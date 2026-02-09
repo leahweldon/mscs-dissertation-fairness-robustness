@@ -35,3 +35,6 @@ results/**/*.pdf
 
 # Generated datasets (reproducible, but not committed)
 data/generated/
+
+# Local NLTK data downloads (for TextAttack)
+.nltk_data/
