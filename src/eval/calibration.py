@@ -4,7 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 import numpy as np
 
@@ -18,13 +18,15 @@ def read_preds(path: Path):
 
 def calibration_bins(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> Dict[str, Any]:
     """
-    Returns calibration bins and ECE.
+    Reliability diagram bins + Expected Calibration Error (ECE).
 
-    Bins are equal-width in [0,1].
-    For each bin:
-      - count
-      - mean_confidence
-      - empirical_accuracy
+    Bin accuracy is the empirical positive rate in the bin:
+      acc_bin = mean(y_true) for examples whose confidence falls in the bin
+
+    Bin confidence is:
+      conf_bin = mean(p1) for the bin
+
+    ECE = sum_b (|acc_bin - conf_bin| * (n_bin / n_total))
     """
     bins = np.linspace(0.0, 1.0, n_bins + 1)
     idx = np.digitize(p, bins) - 1
@@ -32,6 +34,7 @@ def calibration_bins(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> Dict[str
 
     bin_stats = []
     ece = 0.0
+    n_total = len(y)
 
     for b in range(n_bins):
         mask = idx == b
@@ -41,24 +44,24 @@ def calibration_bins(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> Dict[str
                 "bin": b,
                 "count": 0,
                 "mean_confidence": None,
-                "accuracy": None,
+                "empirical_pos_rate": None,
                 "bin_low": float(bins[b]),
-                "bin_high": float(bins[b+1]),
+                "bin_high": float(bins[b + 1]),
             })
             continue
 
         mean_conf = float(p[mask].mean())
-        acc = float((y[mask] == (p[mask] >= 0.5)).mean())  # accuracy at default threshold for interpretability
-        # ECE uses |acc - conf| weighted by bin proportion
-        ece += abs(acc - mean_conf) * (count / len(y))
+        emp_pos = float(y[mask].mean())  # <-- correct calibration "accuracy"
+
+        ece += abs(emp_pos - mean_conf) * (count / n_total)
 
         bin_stats.append({
             "bin": b,
             "count": count,
             "mean_confidence": mean_conf,
-            "accuracy": acc,
+            "empirical_pos_rate": emp_pos,
             "bin_low": float(bins[b]),
-            "bin_high": float(bins[b+1]),
+            "bin_high": float(bins[b + 1]),
         })
 
     return {"n_bins": n_bins, "bins": bin_stats, "ece": float(ece)}
@@ -86,6 +89,7 @@ def main() -> None:
         "ece": out["ece"],
         "n_bins": out["n_bins"],
         "bins": out["bins"],
+        "definition": "ECE computed from |empirical_pos_rate - mean_confidence| weighted by bin frequency",
     }, indent=2), encoding="utf-8")
 
     print(f"[ok] Wrote: {out_json}")

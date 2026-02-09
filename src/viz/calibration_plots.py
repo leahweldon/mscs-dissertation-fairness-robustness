@@ -23,16 +23,18 @@ def main() -> None:
 
     xs = []
     ys = []
+    sizes = []
     for b in bins:
-        if b["count"] and b["mean_confidence"] is not None and b["accuracy"] is not None:
+        if b["count"] and b["mean_confidence"] is not None and b["empirical_pos_rate"] is not None:
             xs.append(b["mean_confidence"])
-            ys.append(b["accuracy"])
+            ys.append(b["empirical_pos_rate"])
+            sizes.append(b["count"])
 
     plt.figure(figsize=(6, 6))
     plt.plot([0, 1], [0, 1], linestyle="--", label="Perfect calibration")
     plt.plot(xs, ys, marker="o", label=args.model_name)
-    plt.xlabel("Mean predicted confidence (p1)")
-    plt.ylabel("Empirical accuracy (threshold=0.5)")
+    plt.xlabel("Mean predicted confidence (p(toxic))")
+    plt.ylabel("Empirical positive rate")
     plt.title(f"Reliability diagram: {args.model_name} (ECE={data['ece']:.3f})")
     plt.ylim(0, 1)
     plt.xlim(0, 1)
