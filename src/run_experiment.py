@@ -137,7 +137,11 @@ def _run_one_model(
 
         meta_keys = []
         if meta is not None:
-            meta_keys = ["group_mention", "group_category", "group_value", "scenario_type", "context_tag", "style_tag", "pair_id", "pair_role", "pair_expectation"]
+            # Collect all metadata keys present (dataset-agnostic)
+            keys = set()
+            for m in meta:
+                keys.update(m.keys())
+            meta_keys = sorted(keys)
 
         header = ["text", "label", "pred", "p0", "p1"] + meta_keys
         w.writerow(header)
