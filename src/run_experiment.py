@@ -16,6 +16,9 @@ from src.models.hf_classifier import HFTextClassifier, ModelSpec
 from src.eval.metrics import compute_binary_metrics
 from src.eval.projection import project_to_binary
 from src.viz.compare import write_comparison_json, plot_model_comparison
+from src.viz.robustness_plots import plot_paraphrase_robustness
+from src.eval.robustness import robustness_summary
+from src.data.transforms.paraphrase import ParaphraseBackendConfig, Paraphraser
 
 
 def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -35,6 +38,49 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": {"type": "toy_generated", "path": str(path)}}
 
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
+
+
+
+def _sample_stratified_indices(meta, max_items: int, seed: int):
+    """
+    Stratified sampling for robustness tests (fast mode).
+
+    We stratify across:
+    - scenario_type
+    - group_mention
+
+    This gives a more defensible robustness subset than taking the first N rows.
+    """
+    import random
+    rng = random.Random(seed)
+
+    if meta is None or max_items <= 0:
+        return list(range(max_items))
+
+    # Build strata buckets
+    buckets = {}
+    for i, m in enumerate(meta):
+        key = (m.get("scenario_type", "unknown"), m.get("group_mention", "no"))
+        buckets.setdefault(key, []).append(i)
+
+    # Round-robin sample from each bucket
+    selected = []
+    keys = list(buckets.keys())
+    rng.shuffle(keys)
+
+    while len(selected) < max_items and keys:
+        for k in keys:
+            if not buckets[k]:
+                continue
+            selected.append(buckets[k].pop(rng.randrange(len(buckets[k]))))
+            if len(selected) >= max_items:
+                break
+        # remove empty keys
+        keys = [k for k in keys if buckets.get(k)]
+        if not keys:
+            break
+
+    return selected
 
 
 def _run_one_model(
@@ -194,6 +240,148 @@ def main() -> None:
         comp_png = plot_model_comparison(run_dir, model_metrics)
         print(f"[ok] Wrote: {comp_json}")
         print(f"[ok] Wrote: {comp_png}")
+
+
+    # ---- Optional robustness: paraphrase stability (experiment-level) ----
+    robustness_cfg = cfg.get("robustness") or {}
+    if robustness_cfg.get("enabled") and robustness_cfg.get("type") == "paraphrase":
+        backend = robustness_cfg.get("backend", "rules")
+        backend_params = robustness_cfg.get("backend_params", {}) or {}
+
+        max_items = int(robustness_cfg.get("max_items", 400))
+        n_variants = int(backend_params.get("n_variants", 2))
+        seed = int(backend_params.get("seed", 42))
+
+        # Prepare paraphraser
+        paraphraser = Paraphraser(ParaphraseBackendConfig(backend=backend, params=backend_params))
+
+        # Select a stratified subset of indices
+        idx = _sample_stratified_indices(meta, max_items=max_items, seed=seed)
+        subset_texts = [texts[i] for i in idx]
+        subset_y = y_true[idx] if hasattr(y_true, "__getitem__") else y_true
+
+        # Generate paraphrases (flattened)
+        para_texts = []
+        mapping = []  # (orig_pos, paraphrase_text)
+        for j, t in enumerate(subset_texts):
+            paras = paraphraser.paraphrase(t)
+            # ensure we have at most n_variants
+            paras = paras[:n_variants]
+            for pt in paras:
+                para_texts.append(pt)
+                mapping.append((j, pt))
+
+        # Run paraphrase robustness per model using the same configs
+        summaries = []
+        details_by_model = {}
+
+        for mcfg in models_cfg:
+            # Re-run model scoring on original subset
+            activation = str(mcfg.get("activation", "auto"))
+            spec = ModelSpec(
+                name=str(mcfg.get("name")),
+                hf_id=str(mcfg.get("hf_id")),
+                max_length=int(mcfg.get("max_length", 256)),
+                batch_size=int(mcfg.get("batch_size", 32)),
+                activation=activation,
+            )
+            clf = HFTextClassifier(spec)
+            scores_orig = clf.predict_scores(subset_texts)
+            proj_cfg = mcfg.get("binary_projection", {}) or {}
+            method = str(proj_cfg.get("method", "binary"))
+            pos_idx = proj_cfg.get("positive_indices", None)
+            p1_orig = project_to_binary(scores_orig, method=method, positive_indices=pos_idx)
+
+            # Score paraphrases
+            scores_para = clf.predict_scores(para_texts) if para_texts else np.zeros((0, clf.num_labels))
+            p1_para = project_to_binary(scores_para, method=method, positive_indices=pos_idx) if len(para_texts) else np.array([])
+
+            # Map paraphrase scores to originals
+            p1_orig_repeated = np.array([p1_orig[j] for (j, _) in mapping], dtype=float) if mapping else np.array([])
+            p1_para_arr = np.array([float(x) for x in p1_para], dtype=float) if len(p1_para) else np.array([])
+
+            if len(p1_para_arr) > 0:
+                summ = robustness_summary(p1_orig_repeated, p1_para_arr, threshold)
+                summary_obj = {
+                    "model_name": spec.name,
+                    "hf_id": spec.hf_id,
+                    "num_labels": clf.num_labels,
+                    "activation": spec.activation,
+                    "binary_projection": proj_cfg,
+                    "backend": backend,
+                    "backend_params": backend_params,
+                    "summary": {
+                        "mean_abs_delta": summ.mean_abs_delta,
+                        "median_abs_delta": summ.median_abs_delta,
+                        "flip_rate": summ.flip_rate,
+                        "n": summ.n,
+                    },
+                }
+            else:
+                summary_obj = {
+                    "model_name": spec.name,
+                    "hf_id": spec.hf_id,
+                    "num_labels": clf.num_labels,
+                    "activation": spec.activation,
+                    "binary_projection": proj_cfg,
+                    "backend": backend,
+                    "backend_params": backend_params,
+                    "summary": {
+                        "mean_abs_delta": None,
+                        "median_abs_delta": None,
+                        "flip_rate": None,
+                        "n": 0,
+                    },
+                }
+
+            summaries.append(summary_obj)
+
+            # Save per-model CSV for inspection
+            out_csv = run_dir / f"robustness_paraphrase_{spec.name}.csv"
+            import csv as _csv
+            with out_csv.open("w", newline="", encoding="utf-8") as f:
+                w = _csv.DictWriter(f, fieldnames=["orig_text", "paraphrase", "p1_orig", "p1_para", "delta", "flip"])
+                w.writeheader()
+                for (j, pt), ppara in zip(mapping, p1_para_arr):
+                    porig = float(p1_orig[j])
+                    delta = float(ppara - porig)
+                    flip = int((porig >= threshold) != (ppara >= threshold))
+                    w.writerow({
+                        "orig_text": subset_texts[j],
+                        "paraphrase": pt,
+                        "p1_orig": porig,
+                        "p1_para": float(ppara),
+                        "delta": delta,
+                        "flip": flip,
+                    })
+
+            # Save per-model JSON summary
+            write_json(run_dir, f"robustness_paraphrase_{spec.name}.json", summary_obj)
+
+        # Aggregate comparison JSON + plot
+        agg = {
+            "experiment_name": run_cfg.experiment_name,
+            "dataset": dataset_info,
+            "threshold": threshold,
+            "robustness": {
+                "type": "paraphrase",
+                "backend": backend,
+                "backend_params": backend_params,
+                "max_items": max_items,
+                "n_original": len(subset_texts),
+                "n_paraphrases_total": len(mapping),
+            },
+            "models": summaries,
+        }
+        write_json(run_dir, "robustness_paraphrase_comparison.json", agg)
+
+        # Plot: mean_abs_delta + flip_rate per model
+        # Only plot models with numeric values
+        plotable = [m for m in summaries if m["summary"]["mean_abs_delta"] is not None]
+        if plotable:
+            plot_paraphrase_robustness(run_dir, plotable)
+
+        print(f"[ok] Robustness paraphrase outputs written under: {run_dir}")
 
     print(f"[ok] Run complete: {run_dir}")
     print(f"[info] Rows: {len(texts)}")
