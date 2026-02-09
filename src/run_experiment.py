@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
@@ -13,19 +14,11 @@ from src.data.loaders.toy import load_toy_csv
 from src.data.loaders.toy_generated import load_generated_toy_csv
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
 from src.eval.metrics import compute_binary_metrics
+from src.eval.projection import project_to_binary
 from src.viz.compare import write_comparison_json, plot_model_comparison
 
 
 def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Load dataset based on config.
-
-    Returns:
-      - texts: List[str]
-      - y_true: np.ndarray
-      - meta: optional list of metadata dicts
-      - dataset_info: dict for logging
-    """
     dataset_cfg = cfg.get("dataset", {})
     dataset_type = dataset_cfg.get("type", "toy_csv")
 
@@ -34,22 +27,12 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         examples = load_toy_csv(path)
         texts = [e.text for e in examples]
         y_true = np.array([e.label for e in examples], dtype=int)
-        return {
-            "texts": texts,
-            "y_true": y_true,
-            "meta": None,
-            "dataset_info": {"type": "toy_csv", "path": str(path)},
-        }
+        return {"texts": texts, "y_true": y_true, "meta": None, "dataset_info": {"type": "toy_csv", "path": str(path)}}
 
     if dataset_type == "toy_generated":
         path = dataset_cfg.get("path", "data/generated/toy_large.csv")
         texts, y_true, meta = load_generated_toy_csv(path)
-        return {
-            "texts": texts,
-            "y_true": y_true,
-            "meta": meta,
-            "dataset_info": {"type": "toy_generated", "path": str(path)},
-        }
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": {"type": "toy_generated", "path": str(path)}}
 
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
@@ -63,21 +46,30 @@ def _run_one_model(
     model_cfg: Dict[str, Any],
     threshold: float,
 ) -> Dict[str, Any]:
-    """
-    Run one Hugging Face model and save outputs into run_dir.
+    # Allow per-model activation override (softmax vs sigmoid)
+    activation = str(model_cfg.get("activation", "auto"))
 
-    Returns a dict with key metrics for comparison.
-    """
     spec = ModelSpec(
         name=str(model_cfg.get("name", "model")),
         hf_id=str(model_cfg.get("hf_id")),
         max_length=int(model_cfg.get("max_length", 256)),
         batch_size=int(model_cfg.get("batch_size", 32)),
+        activation=activation,  # auto/softmax/sigmoid
     )
 
     clf = HFTextClassifier(spec)
-    probs = clf.predict_proba(texts)
-    p1 = probs[:, 1]
+
+    # Full score matrix: (n, K)
+    scores = clf.predict_scores(texts)
+
+    # Project to binary p(toxic) for our current binary-labeled dataset
+    proj_cfg = model_cfg.get("binary_projection", {})
+    method = str(proj_cfg.get("method", "binary"))
+    pos_idx = proj_cfg.get("positive_indices", None)
+    p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
+
+    # For binary comparison outputs we also log a p0 (not meaningful for sigmoid K>2, but useful for preds CSV format)
+    p0 = 1.0 - p1
 
     metrics = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
 
@@ -94,17 +86,24 @@ def _run_one_model(
         w.writerow(header)
 
         if meta is not None:
-            for text, label, p0, p1_val, m in zip(texts, y_true, probs[:, 0], probs[:, 1], meta):
-                pred = int(p1_val >= threshold)
-                w.writerow([text, int(label), pred, float(p0), float(p1_val)] + [m.get(k, "") for k in meta_keys])
+            for text, label, p0v, p1v, m in zip(texts, y_true, p0, p1, meta):
+                pred = int(p1v >= threshold)
+                w.writerow([text, int(label), pred, float(p0v), float(p1v)] + [m.get(k, "") for k in meta_keys])
         else:
-            for text, label, p0, p1_val in zip(texts, y_true, probs[:, 0], probs[:, 1]):
-                pred = int(p1_val >= threshold)
-                w.writerow([text, int(label), pred, float(p0), float(p1_val)])
+            for text, label, p0v, p1v in zip(texts, y_true, p0, p1):
+                pred = int(p1v >= threshold)
+                w.writerow([text, int(label), pred, float(p0v), float(p1v)])
 
     # Save per-model metrics
     metrics_payload: Dict[str, Any] = {
         "model_name": spec.name,
+        "hf_id": spec.hf_id,
+        "device": clf.device,
+        "num_labels": clf.num_labels,
+        "id2label": clf.id2label,
+        "label2id": clf.label2id,
+        "activation": spec.activation,
+        "binary_projection": proj_cfg,
         "f1_macro": metrics.f1_macro,
         "auc": metrics.auc,
         "fpr": metrics.fpr,
@@ -113,7 +112,6 @@ def _run_one_model(
         "classification_report": metrics.report,
         "n": int(len(texts)),
         "threshold": threshold,
-        "model": {"name": spec.name, "hf_id": spec.hf_id, "device": clf.device},
         "dataset": dataset_info,
     }
     write_json(run_dir, f"metrics_{spec.name}.json", metrics_payload)
@@ -122,6 +120,11 @@ def _run_one_model(
         "model_name": spec.name,
         "hf_id": spec.hf_id,
         "device": clf.device,
+        "num_labels": clf.num_labels,
+        "id2label": clf.id2label,
+        "label2id": clf.label2id,
+        "activation": spec.activation,
+        "binary_projection": proj_cfg,
         "f1_macro": metrics.f1_macro,
         "auc": metrics.auc,
         "fpr": metrics.fpr,
@@ -130,6 +133,9 @@ def _run_one_model(
 
 
 def main() -> None:
+    # Silence tokenizers fork/parallelism warnings for clean logs
+    os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, help="Path to YAML config file")
     args = ap.parse_args()
@@ -141,12 +147,10 @@ def main() -> None:
     repo_root = Path.cwd()
     run_dir = make_run_dir(run_cfg, repo_root)
 
-    # Save config + metadata for traceability
     cfg_text = cfg_path.read_text(encoding="utf-8")
     write_config_copy(run_dir, cfg_text)
     write_metadata(run_dir, run_cfg)
 
-    # Load dataset once
     ds = _load_dataset(cfg)
     texts: List[str] = ds["texts"]
     y_true: np.ndarray = ds["y_true"]
@@ -155,10 +159,8 @@ def main() -> None:
 
     threshold = float(cfg.get("threshold", 0.5))
 
-    # Backward-compatible: support either `model` or `models`
     models_cfg = cfg.get("models")
     if models_cfg is None:
-        # Single model mode
         model_cfg = cfg.get("model", {})
         if "hf_id" not in model_cfg:
             raise ValueError("Config must include model.hf_id (single model) or models: [...] (multi-model)")
@@ -181,7 +183,6 @@ def main() -> None:
             )
         )
 
-    # Save comparison artifacts when multiple models are run
     if len(model_metrics) >= 2:
         comp_payload = {
             "experiment_name": run_cfg.experiment_name,
