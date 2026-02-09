@@ -12,6 +12,7 @@ from src.core.config import load_yaml, parse_run_config
 from src.core.logging import make_run_dir, write_config_copy, write_metadata, write_json
 from src.data.loaders.toy import load_toy_csv
 from src.data.loaders.toy_generated import load_generated_toy_csv
+from src.data.loaders.hatecheck import load_hatecheck
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
 from src.eval.metrics import compute_binary_metrics
 from src.eval.projection import project_to_binary
@@ -36,6 +37,16 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         path = dataset_cfg.get("path", "data/generated/toy_large.csv")
         texts, y_true, meta = load_generated_toy_csv(path)
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": {"type": "toy_generated", "path": str(path)}}
+
+    
+    if dataset_type == "hf_hatecheck":
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        if max_items is not None:
+            max_items = int(max_items)
+        texts, y_true, meta, dataset_info = load_hatecheck(split=split, max_items=max_items, seed=seed)
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
