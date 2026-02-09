@@ -1,0 +1,3 @@
+experiment_name: exp00_scaffold
+output_root: results/runs
+seed: 42
