@@ -1,0 +1,20 @@
+experiment_name: exp04_compare_hap_roberta_toy_large
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: toy_generated
+  path: data/generated/toy_large.csv
+
+threshold: 0.5
+
+models:
+  - name: hap38m
+    hf_id: ibm-granite/granite-guardian-hap-38m
+    batch_size: 32
+    max_length: 256
+
+  - name: roberta_toxicity
+    hf_id: s-nlp/roberta_toxicity_classifier
+    batch_size: 32
+    max_length: 256
