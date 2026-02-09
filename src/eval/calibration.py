@@ -81,19 +81,21 @@ def main() -> None:
 
     y, p = read_preds(preds_path)
     out = calibration_bins(y, p, n_bins=args.n_bins)
+    brier = float(((p - y) ** 2).mean())
 
     out_json = run_dir / f"calibration_{args.model_name}.json"
     out_json.write_text(json.dumps({
         "model_name": args.model_name,
         "n": int(len(y)),
         "ece": out["ece"],
+        "brier": brier,
         "n_bins": out["n_bins"],
         "bins": out["bins"],
         "definition": "ECE computed from |empirical_pos_rate - mean_confidence| weighted by bin frequency",
     }, indent=2), encoding="utf-8")
 
     print(f"[ok] Wrote: {out_json}")
-    print(f"[info] ECE={out['ece']:.4f} (n={len(y)})")
+    print(f"[info] ECE={out['ece']:.4f} | Brier={brier:.4f} (n={len(y)})")
 
 
 if __name__ == "__main__":
