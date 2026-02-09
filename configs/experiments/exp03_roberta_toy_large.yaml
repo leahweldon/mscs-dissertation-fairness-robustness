@@ -1,0 +1,15 @@
+experiment_name: exp03_roberta_toy_large
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: toy_generated
+  path: data/generated/toy_large.csv
+
+model:
+  name: roberta_toxicity
+  hf_id: s-nlp/roberta_toxicity_classifier
+  batch_size: 32
+  max_length: 256
+
+threshold: 0.5
