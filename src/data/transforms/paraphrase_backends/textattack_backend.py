@@ -17,10 +17,8 @@ class TextAttackParaphraser:
     """
     TextAttack paraphraser.
 
-    Important:
     TextAttack depends on NLTK corpora (stopwords, punkt, etc).
-    To keep this reproducible, we support a repo-local NLTK data directory:
-      ./.nltk_data
+    To keep this reproducible, we support a repo-local NLTK data directory: ./.nltk_data
 
     Run:
       python scripts/setup_nltk_data.py
@@ -35,7 +33,7 @@ class TextAttackParaphraser:
         if local.exists():
             os.environ.setdefault("NLTK_DATA", str(local.resolve()))
 
-        # Lazy import so rules/hf_t5 runs never touch TextAttack.
+        # Import only when used.
         from textattack.augmentation import EmbeddingAugmenter
 
         self.augmenter = EmbeddingAugmenter(

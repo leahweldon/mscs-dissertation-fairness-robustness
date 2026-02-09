@@ -38,3 +38,6 @@ data/generated/
 
 # Local NLTK data downloads (for TextAttack)
 .nltk_data/
+
+# Local NLTK data downloads (for TextAttack)
+.nltk_data/
