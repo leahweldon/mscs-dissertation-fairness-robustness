@@ -31,10 +31,11 @@ def main() -> None:
         raise FileNotFoundError(f"Missing: {scores_path} (run multilabel_report first)")
 
     preds = pd.read_csv(preds_path)
+    preds["row_id"] = preds.index.astype(int)
     scores = pd.read_csv(scores_path)
 
     # Align by text (safe enough for our exported subset)
-    merged = preds.merge(scores, on="text", how="inner")
+    merged = preds.merge(scores, on="row_id", how="inner")
     if len(merged) < 50:
         raise ValueError("Too few merged rows. Ensure multilabel_scores was generated from the same run_dir preds text subset.")
 
