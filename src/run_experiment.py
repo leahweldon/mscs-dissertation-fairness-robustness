@@ -37,6 +37,8 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     dataset_cfg = cfg.get("dataset", {})
     dataset_type = dataset_cfg.get("type", "toy_csv")
 
+    print(f"[debug] dataset_type={dataset_type}")
+
     if dataset_type == "toy_csv":
         path = dataset_cfg.get("path", "data/samples/toy_small.csv")
         examples = load_toy_csv(path)
@@ -57,71 +59,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
             max_items = int(max_items)
         texts, y_true, meta, dataset_info = load_hatecheck(split=split, max_items=max_items, seed=seed)
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
-
-    if dataset_type == "hf_civilcomments":
-        from datasets import load_dataset
-
-        split = dataset_cfg.get("split", "test")
-        max_items = dataset_cfg.get("max_items", None)
-        seed = int(dataset_cfg.get("seed", 42))
-        toxicity_threshold = float(dataset_cfg.get("toxicity_threshold", 0.5))
-        ident_threshold = float(dataset_cfg.get("identity_threshold", 0.5))
-
-        ds = load_dataset("civil_comments", split=split)
-        if max_items is not None and len(ds) > int(max_items):
-            ds = ds.shuffle(seed=seed).select(range(int(max_items)))
-
-        identity_cols = dataset_cfg.get("identity_cols") or [
-            "male", "female", "transgender",
-            "black", "white", "asian",
-            "christian", "muslim", "jewish",
-            "homosexual_gay_or_lesbian",
-        ]
-
-        texts: List[str] = []
-        labels: List[int] = []
-        meta: List[Dict[str, str]] = []
-
-        for row in ds:
-            text = (row.get("comment_text") or row.get("text") or row.get("comment") or "").strip()
-            if not text:
-                continue
-
-            tox = float(row.get("toxicity") or 0.0)
-            y = 1 if tox >= toxicity_threshold else 0
-
-            best_group = "none"
-            best_score = 0.0
-            for c in identity_cols:
-                v = float(row.get(c) or 0.0)
-                if v > best_score:
-                    best_score = v
-                    best_group = c
-
-            group_mention = "yes" if best_score >= ident_threshold else "no"
-            target_ident = best_group if group_mention == "yes" else "none"
-
-            texts.append(text)
-            labels.append(y)
-            meta.append({
-                "toxicity": str(tox),
-                "group_mention": group_mention,
-                "target_ident": target_ident,
-                "target_score": str(best_score),
-            })
-
-        dataset_info = {
-            "type": "hf_civilcomments",
-            "hf_id": "civil_comments",
-            "split": str(split),
-            "max_items": str(max_items) if max_items is not None else "",
-            "toxicity_threshold": str(toxicity_threshold),
-            "identity_threshold": str(ident_threshold),
-            "identity_cols": ",".join(identity_cols),
-            "label_mapping": f"toxicity >= {toxicity_threshold} -> 1 else 0",
-        }
-
-        return {"texts": texts, "y_true": np.array(labels, dtype=int), "meta": meta, "dataset_info": dataset_info}
 
     if dataset_type == "hf_hatexplain":
         split = dataset_cfg.get("split", "test")
