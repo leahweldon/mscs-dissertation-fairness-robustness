@@ -248,6 +248,9 @@ def _run_one_model(
 
     clf = HFTextClassifier(spec)
     scores = clf.predict_scores(texts)
+
+    # Binary models: keep raw logits for proper calibration
+    # (Temperature scaling is defined on logits, not probabilities.)
     K = int(scores.shape[1])
 
     metrics_payload: Dict[str, Any] = {
@@ -297,14 +300,14 @@ def _run_one_model(
 
         with preds_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            header = ["text", "label", "pred", "p0", "p1"] + meta_keys
+            header = ["text", "label", "pred", "p0", "p1", "logit0", "logit1"] + meta_keys
             w.writerow(header)
             if meta is not None:
-                for text, label, pr, p0v, p1v, mm in zip(texts, y_true, pred, p0, p1, meta):
-                    w.writerow([text, int(label), int(pr), float(p0v), float(p1v)] + [mm.get(k, "") for k in meta_keys])
+                for text, label, pr, p0v, p1v, mm, l0, l1 in zip(texts, y_true, pred, p0, p1, meta, scores[:,0], scores[:,1]):
+                    w.writerow([text, int(label), int(pr), float(p0v), float(p1v), float(l0), float(l1)] + [mm.get(k, "") for k in meta_keys])
             else:
-                for text, label, pr, p0v, p1v in zip(texts, y_true, pred, p0, p1):
-                    w.writerow([text, int(label), int(pr), float(p0v), float(p1v)])
+                for text, label, pr, p0v, p1v, l0, l1 in zip(texts, y_true, pred, p0, p1, scores[:,0], scores[:,1]):
+                    w.writerow([text, int(label), int(pr), float(p0v), float(p1v), float(l0), float(l1)])
 
         return {
             "model_name": spec.name,
