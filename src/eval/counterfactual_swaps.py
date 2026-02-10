@@ -66,11 +66,32 @@ def main() -> None:
 
     texts = load_texts_from_preds(preds_path)
 
-    # sample for speed
+    # sample for speed (MATCH-FIRST)
+    # CivilComments can have very few explicit identity tokens. To avoid a 0-match sample,
+    # we first build a pool of texts that match at least one swap rule, then sample from that pool.
     rng = np.random.default_rng(args.seed)
-    if len(texts) > args.max_items:
-        idx = rng.choice(len(texts), size=args.max_items, replace=False)
-        texts = [texts[i] for i in idx]
+
+    rule_patterns = []
+    for rule in rules:
+        pa = re.compile(rf"\b{re.escape(rule.a)}\b", flags=re.IGNORECASE)
+        pb = re.compile(rf"\b{re.escape(rule.b)}\b", flags=re.IGNORECASE)
+        rule_patterns.append((rule, pa, pb))
+
+    match_pool = []
+    for i, t in enumerate(texts):
+        for rule, pa, pb in rule_patterns:
+            if pa.search(t) or pb.search(t):
+                match_pool.append(i)
+                break
+
+    if len(match_pool) == 0:
+        print("[warn] No texts matched any swap rule. Try expanding swap vocabulary or running on a different dataset.")
+    else:
+        if len(match_pool) > args.max_items:
+            chosen = rng.choice(match_pool, size=args.max_items, replace=False)
+        else:
+            chosen = np.array(match_pool, dtype=int)
+        texts = [texts[i] for i in chosen.tolist()]
 
     
     # --- MATCH COUNTS (debug / reporting) ---
