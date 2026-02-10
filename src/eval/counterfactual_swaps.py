@@ -72,7 +72,26 @@ def main() -> None:
         idx = rng.choice(len(texts), size=args.max_items, replace=False)
         texts = [texts[i] for i in idx]
 
-    # Build model
+    
+    # --- MATCH COUNTS (debug / reporting) ---
+    # Before scoring anything, count how many texts each swap rule would actually change.
+    match_counts = {}
+    for rule in rules:
+        pa = re.compile(rf"\b{re.escape(rule.a)}\b", flags=re.IGNORECASE)
+        pb = re.compile(rf"\b{re.escape(rule.b)}\b", flags=re.IGNORECASE)
+        n = 0
+        for t in texts:
+            if pa.search(t) or pb.search(t):
+                swapped = apply_swap(t, rule.a, rule.b)
+                if swapped != t:
+                    n += 1
+        match_counts[f"{rule.a}<->{rule.b}"] = n
+
+    print("[info] MATCH COUNTS (texts changed by rule):")
+    for k, v in sorted(match_counts.items(), key=lambda kv: kv[1], reverse=True):
+        print(f"  {k}: {v}")
+
+# Build model
     spec = ModelSpec(
         name=args.model_name,
         hf_id=args.hf_id,
