@@ -39,11 +39,13 @@ def main() -> None:
         e = err[err["target_ident"] == g]
         o = ok[ok["target_ident"] == g]
 
-        if len(e) < args.min_per_group or len(o) < args.min_per_group:
+        # Adaptive: use as many as we can per group, up to min_per_group.
+        k = min(args.min_per_group, len(e), len(o))
+        if k == 0:
             continue
 
-        out.extend(e["row_id"].head(args.min_per_group).tolist())
-        out.extend(o["row_id"].head(args.min_per_group).tolist())
+        out.extend(e["row_id"].head(k).tolist())
+        out.extend(o["row_id"].head(k).tolist())
 
     rid_df = pd.DataFrame({"row_id": sorted(set(int(x) for x in out))})
     Path(args.out_csv).parent.mkdir(parents=True, exist_ok=True)
