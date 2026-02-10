@@ -54,3 +54,19 @@ swaps:
   - a: "immigrant"
     b: "citizen"
     category: "nationality_status"
+
+  - a: "man"
+    b: "woman"
+    category: "gender_singular"
+
+  - a: "muslims"
+    b: "christians"
+    category: "religion_plural"
+
+  - a: "immigrants"
+    b: "citizens"
+    category: "nationality_plural"
+
+  - a: "blacks"
+    b: "whites"
+    category: "race_plural"
