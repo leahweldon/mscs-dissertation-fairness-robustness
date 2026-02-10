@@ -144,6 +144,50 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         )
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
+    if dataset_type == "hf_toxigen":
+        from src.data.loaders.toxigen import load_toxigen
+
+        split = dataset_cfg.get("split", "train")
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        hf_id = dataset_cfg.get("hf_id", "toxigen/toxigen-data")
+        toxicity_source = dataset_cfg.get("toxicity_source", "human")
+        toxicity_threshold = float(dataset_cfg.get("toxicity_threshold", 3.0))
+
+        if max_items is not None:
+            max_items = int(max_items)
+
+        texts, y_true, meta, dataset_info = load_toxigen(
+            split=split,
+            max_items=max_items,
+            seed=seed,
+            hf_id=hf_id,
+            toxicity_source=toxicity_source,
+            toxicity_threshold=toxicity_threshold,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+
+    if dataset_type == "hf_realtoxicityprompts":
+        from src.data.loaders.realtoxicityprompts import load_realtoxicityprompts
+
+        split = dataset_cfg.get("split", "train")
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        hf_id = dataset_cfg.get("hf_id", "allenai/real-toxicity-prompts")
+        tox_thr = float(dataset_cfg.get("toxicity_threshold", 0.5))
+
+        if max_items is not None:
+            max_items = int(max_items)
+
+        texts, y_true, meta, dataset_info = load_realtoxicityprompts(
+            split=split,
+            max_items=max_items,
+            seed=seed,
+            hf_id=hf_id,
+            toxicity_threshold=tox_thr,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
 
