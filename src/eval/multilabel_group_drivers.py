@@ -28,10 +28,11 @@ def main() -> None:
         raise FileNotFoundError(f"Missing: {scores_path} (run multilabel_report first)")
 
     preds = pd.read_csv(preds_path)
+    preds["row_id"] = preds.index.astype(int)
     scores = pd.read_csv(scores_path)
 
     # Merge by text (works for our exported subset)
-    merged = preds.merge(scores, on="text", how="inner")
+    merged = preds.merge(scores, on="row_id", how="inner")
 
     if "target_ident" not in merged.columns:
         raise ValueError("target_ident column not found in preds file. This analysis requires group metadata.")
@@ -98,7 +99,15 @@ def main() -> None:
 
         out_rows.append(row)
 
-    out_df = pd.DataFrame(out_rows).sort_values(by=f"n_{err_name.lower()}", ascending=False)
+    out_df = pd.DataFrame(out_rows)
+    if len(out_df) == 0:
+        out_csv = run_dir / f"multilabel_{out_name}_drivers_by_group_{args.model_name}.csv"
+        out_df.to_csv(out_csv, index=False)
+        print(f"[ok] Wrote: {out_csv}")
+        print("[warn] No groups met min_group_n. Try lowering --min_group_n or increasing stratified sample size.")
+        return
+
+    out_df = out_df.sort_values(by=f"n_{err_name.lower()}", ascending=False)
 
     out_csv = run_dir / f"multilabel_{out_name}_drivers_by_group_{args.model_name}.csv"
     out_df.to_csv(out_csv, index=False)
