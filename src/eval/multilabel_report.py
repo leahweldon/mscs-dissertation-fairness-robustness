@@ -4,17 +4,58 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 import numpy as np
+import pandas as pd
 
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
 
 
-def read_texts_from_preds(preds_path: Path, max_items: int) -> List[str]:
-    rows = list(csv.DictReader(preds_path.open("r", encoding="utf-8", newline="")))
-    texts = [r["text"] for r in rows]
-    return texts[:max_items]
+def stratified_sample(
+    df: pd.DataFrame,
+    max_items: int,
+    stratify_col: Optional[str],
+    min_per_group: int,
+    include_none: bool,
+    seed: int,
+) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+
+    if stratify_col is None or stratify_col not in df.columns:
+        # fallback: random sample
+        if len(df) > max_items:
+            idx = rng.choice(len(df), size=max_items, replace=False)
+            return df.iloc[idx].copy()
+        return df.copy()
+
+    groups = df[stratify_col].astype(str)
+    unique = sorted(set(groups))
+
+    picked = []
+
+    for g in unique:
+        if (not include_none) and g == "none":
+            continue
+        sub = df[groups == g]
+        if len(sub) == 0:
+            continue
+        k = min(min_per_group, len(sub))
+        idx = rng.choice(sub.index.values, size=k, replace=False)
+        picked.append(df.loc[idx])
+
+    if not picked:
+        # fallback random
+        return stratified_sample(df, max_items, None, min_per_group, include_none, seed)
+
+    out = pd.concat(picked, axis=0)
+
+    # If too many, downsample to max_items while preserving group mix
+    if len(out) > max_items:
+        idx = rng.choice(out.index.values, size=max_items, replace=False)
+        out = out.loc[idx]
+
+    return out.copy()
 
 
 def main() -> None:
@@ -26,6 +67,13 @@ def main() -> None:
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--max_length", type=int, default=256)
     ap.add_argument("--activation", default="sigmoid")
+
+    # New: stratified sampling controls
+    ap.add_argument("--stratify_col", default=None, help="Column in preds file to stratify sample by (e.g., target_ident)")
+    ap.add_argument("--min_per_group", type=int, default=60, help="Minimum samples per group if available")
+    ap.add_argument("--include_none", action="store_true", help="Include target_ident=none in stratified sample")
+    ap.add_argument("--seed", type=int, default=42)
+
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -33,7 +81,18 @@ def main() -> None:
     if not preds_path.exists():
         raise FileNotFoundError(f"Missing: {preds_path}")
 
-    texts = read_texts_from_preds(preds_path, args.max_items)
+    preds = pd.read_csv(preds_path)
+
+    sampled = stratified_sample(
+        preds,
+        max_items=args.max_items,
+        stratify_col=args.stratify_col,
+        min_per_group=args.min_per_group,
+        include_none=args.include_none,
+        seed=args.seed,
+    )
+
+    texts = sampled["text"].astype(str).tolist()
 
     spec = ModelSpec(
         name=args.model_name,
@@ -49,7 +108,6 @@ def main() -> None:
     id2label = clf.id2label or {i: f"label_{i}" for i in range(K)}
     labels = [id2label[i] for i in range(K)]
 
-    # Write per-label scores CSV
     out_csv = run_dir / f"multilabel_scores_{args.model_name}.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -57,17 +115,21 @@ def main() -> None:
         for t, row in zip(texts, scores):
             w.writerow([t] + [float(x) for x in row.tolist()])
 
-    # Summary stats
     means = scores.mean(axis=0)
-    top_idx = np.argsort(-means)[:min(10, K)]
+    top_idx = np.argsort(-means)[: min(10, K)]
     summary = {
         "model_name": args.model_name,
         "hf_id": args.hf_id,
         "n": len(texts),
         "num_labels": int(K),
-        "top_labels_by_mean_score": [
-            {"label": labels[i], "mean_score": float(means[i])} for i in top_idx
-        ],
+        "sampling": {
+            "max_items": args.max_items,
+            "stratify_col": args.stratify_col,
+            "min_per_group": args.min_per_group,
+            "include_none": bool(args.include_none),
+            "seed": args.seed,
+        },
+        "top_labels_by_mean_score": [{"label": labels[i], "mean_score": float(means[i])} for i in top_idx],
     }
 
     out_json = run_dir / f"multilabel_summary_{args.model_name}.json"
