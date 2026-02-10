@@ -188,7 +188,25 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         )
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
-    raise ValueError(f"Unsupported dataset.type: {dataset_type}")
+    
+    if dataset_type in ("hf_civilcomments", "civilcomments", "civil_comments"):
+        from src.data.loaders.civilcomments import load_civilcomments
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", 6000)
+        seed = int(dataset_cfg.get("seed", 42))
+        tox_th = float(dataset_cfg.get("toxicity_threshold", 0.5))
+        lex_path = dataset_cfg.get("identity_lexicon_path", "src/data/lexicons/identity_terms.yaml")
+
+        texts, y_true, meta, dataset_info = load_civilcomments(
+            split=split,
+            toxicity_threshold=tox_th,
+            max_items=int(max_items) if max_items is not None else None,
+            seed=seed,
+            identity_lexicon_path=lex_path,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+
+raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
 
 # -------------------------
