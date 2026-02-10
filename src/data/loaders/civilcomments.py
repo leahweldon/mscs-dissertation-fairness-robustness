@@ -17,6 +17,7 @@ def load_civilcomments(
     seed: int = 42,
     identity_lexicon_path: str = "src/data/lexicons/identity_terms.yaml",
 ) -> Tuple[List[str], np.ndarray, List[Dict[str, Any]], Dict[str, Any]]:
+    print("[debug] civilcomments loader: TEXT-LEXICON TAGGING ENABLED")
     """
     Load CivilComments and produce:
       - texts: List[str]
