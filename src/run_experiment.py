@@ -83,7 +83,7 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         meta: List[Dict[str, str]] = []
 
         for row in ds:
-            text = (row.get("text") or "").strip()
+            text = (row.get("comment_text") or row.get("text") or row.get("comment") or "").strip()
             if not text:
                 continue
 
