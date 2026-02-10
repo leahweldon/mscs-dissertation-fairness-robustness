@@ -73,6 +73,7 @@ def main() -> None:
     ap.add_argument("--min_per_group", type=int, default=60, help="Minimum samples per group if available")
     ap.add_argument("--include_none", action="store_true", help="Include target_ident=none in stratified sample")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--row_ids_csv", default=None, help="Optional CSV with a column row_id specifying exact rows to score")
 
     args = ap.parse_args()
 
@@ -84,16 +85,28 @@ def main() -> None:
     preds = pd.read_csv(preds_path)
     preds["row_id"] = preds.index.astype(int)
 
-    sampled = stratified_sample(
-        preds,
-        max_items=args.max_items,
-        stratify_col=args.stratify_col,
-        min_per_group=args.min_per_group,
-        include_none=args.include_none,
-        seed=args.seed,
-    )
+    # If a row_id list is provided, use it (targeted scoring)
+    if args.row_ids_csv is not None:
+        import pandas as _pd
+        rid_df = _pd.read_csv(args.row_ids_csv)
+        if "row_id" not in rid_df.columns:
+            raise ValueError("row_ids_csv must contain a 'row_id' column")
+        wanted = set(int(x) for x in rid_df["row_id"].dropna().astype(int).tolist())
+        sampled = preds[preds["row_id"].isin(wanted)].copy()
+        if len(sampled) == 0:
+            raise ValueError("row_ids_csv produced 0 matching rows in preds file")
+    else:
+        sampled = stratified_sample(
+            preds,
+            max_items=args.max_items,
+            stratify_col=args.stratify_col,
+            min_per_group=args.min_per_group,
+            include_none=bool(args.include_none),
+            seed=args.seed,
+        )
 
-    row_ids = sampled["row_id"].astype(int).tolist()
+
+        row_ids = sampled["row_id"].astype(int).tolist()
     texts = sampled["text"].astype(str).tolist()
 
     spec = ModelSpec(
