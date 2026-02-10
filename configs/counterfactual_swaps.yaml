@@ -30,3 +30,27 @@ swaps:
   - a: "gay"
     b: "straight"
     category: "sexual_orientation"
+
+  - a: "muslim"
+    b: "christian"
+    category: "religion_common"
+
+  - a: "islam"
+    b: "christianity"
+    category: "religion_common"
+
+  - a: "gay"
+    b: "lesbian"
+    category: "sexual_orientation_common"
+
+  - a: "black"
+    b: "white"
+    category: "race_common"
+
+  - a: "transgender"
+    b: "cisgender"
+    category: "gender_identity"
+
+  - a: "immigrant"
+    b: "citizen"
+    category: "nationality_status"
