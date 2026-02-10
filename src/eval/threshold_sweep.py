@@ -38,6 +38,7 @@ def main() -> None:
     ap.add_argument("--run_dir", required=True)
     ap.add_argument("--model_name", required=True)
     ap.add_argument("--steps", type=int, default=101)
+    ap.add_argument("--prob_col", default="p1", help="Probability column to use (e.g., p1 or p1_temp)")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
