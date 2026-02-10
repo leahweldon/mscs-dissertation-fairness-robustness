@@ -206,7 +206,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         )
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
-raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
 
 # -------------------------
