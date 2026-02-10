@@ -48,7 +48,32 @@ def main() -> None:
     fn = merged[(y == 1) & (pred == 0)]
     tp = merged[(y == 1) & (pred == 1)]
 
-    label_cols = [c for c in scores.columns if c != "text"]
+    # Determine score columns robustly.
+    # We want the per-label columns coming from multilabel_scores_<model>.csv.
+    # After merge, pandas may suffix duplicate column names (e.g., toxicity_x vs toxicity_y).
+    # Strategy:
+    # 1) Prefer columns that exist in the scores file (excluding text)
+    # 2) If a column got suffixed in the merged df, pick the suffixed version that exists
+    score_base_cols = [c for c in scores.columns if c != "text"]
+
+    label_cols = []
+    for c in score_base_cols:
+        if c in merged.columns:
+            label_cols.append(c)
+        elif f"{c}_y" in merged.columns:
+            label_cols.append(f"{c}_y")
+        elif f"{c}_x" in merged.columns:
+            # fallback, but should be rare for score columns
+            label_cols.append(f"{c}_x")
+
+    # Filter to numeric-ish columns only
+    keep = []
+    for c in label_cols:
+        if c in ("label", "pred", "p0", "p1"):
+            continue
+        keep.append(c)
+    label_cols = keep
+
     if not label_cols:
         raise ValueError("No label score columns found in multilabel_scores CSV.")
 
