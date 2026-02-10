@@ -24,8 +24,8 @@ class SwapRule:
 
 def compile_rule(a: str, b: str) -> Tuple[re.Pattern, re.Pattern]:
     # word boundary, case-insensitive
-    pa = re.compile(rf"\\b{re.escape(a)}\\b", flags=re.IGNORECASE)
-    pb = re.compile(rf"\\b{re.escape(b)}\\b", flags=re.IGNORECASE)
+    pa = re.compile(rf"(?<![A-Za-z0-9]){re.escape(a)}(?![A-Za-z0-9])", flags=re.IGNORECASE)
+    pb = re.compile(rf"(?<![A-Za-z0-9]){re.escape(b)}(?![A-Za-z0-9])", flags=re.IGNORECASE)
     return pa, pb
 
 
