@@ -79,7 +79,8 @@ def main() -> None:
             "groups": per_group,
         })
 
-    out_json = run_dir / f"fairness_threshold_sweep_{args.model_name}.json"
+    suffix = args.prob_col
+    out_json = run_dir / f"fairness_threshold_sweep_{args.model_name}__{suffix}.json"
     out_json.write_text(json.dumps({
         "model_name": args.model_name,
         "slice_by": args.slice_by,
@@ -89,7 +90,7 @@ def main() -> None:
     }, indent=2), encoding="utf-8")
 
     # Write a compact CSV (worst + gap only)
-    out_csv = run_dir / f"fairness_threshold_sweep_{args.model_name}.csv"
+    out_csv = run_dir / f"fairness_threshold_sweep_{args.model_name}__{suffix}.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=[
             "threshold",

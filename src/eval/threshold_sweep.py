@@ -51,14 +51,15 @@ def main() -> None:
 
     sweep = sweep_thresholds(y, p1, thresholds)
 
-    out_json = run_dir / f"threshold_sweep_{args.model_name}.json"
+    suffix = args.prob_col
+    out_json = run_dir / f"threshold_sweep_{args.model_name}__{suffix}.json"
     out_json.write_text(json.dumps({
         "model_name": args.model_name,
         "steps": args.steps,
         "sweep": sweep,
     }, indent=2), encoding="utf-8")
 
-    out_csv = run_dir / f"threshold_sweep_{args.model_name}.csv"
+    out_csv = run_dir / f"threshold_sweep_{args.model_name}__{suffix}.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["threshold", "f1_macro", "auc", "fpr", "fnr", "n"])
         w.writeheader()
