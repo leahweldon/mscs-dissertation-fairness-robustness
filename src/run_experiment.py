@@ -417,6 +417,7 @@ def main() -> None:
     texts: List[str] = ds["texts"]
     y_true: np.ndarray = ds["y_true"]
     meta = ds["meta"]
+    meta_keys = sorted({k for m in (meta or []) for k in m.keys()})
     dataset_info: Dict[str, Any] = ds["dataset_info"]
 
     task_cfg = cfg.get("task") or {}
