@@ -32,6 +32,8 @@ def main() -> None:
         dataset_type = dataset.get("type", "unknown")
         dataset_id = dataset.get("hf_id") or dataset.get("path") or dataset_type
 
+        threshold = comp_data.get("threshold", None)
+
         for m in comp_data.get("models", []):
             rows.append({
                 "run_dir": str(run_dir),
@@ -40,7 +42,7 @@ def main() -> None:
                 "model": m.get("model_name"),
                 "hf_id": m.get("hf_id"),
                 "n": m.get("n"),
-                "threshold": comp_data.get("threshold"),
+                "threshold": threshold,
                 "f1_macro": m.get("f1_macro"),
                 "auc": m.get("auc"),
                 "fpr": m.get("fpr"),
