@@ -1,0 +1,23 @@
+experiment_name: exp12_hatexplain_3class
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_hatexplain
+  split: test
+  max_items: 3000
+  seed: 42
+  hf_id: TomData/hateXplain
+  label_mode: 3class
+
+task:
+  type: multiclass
+  num_classes: 3
+  class_names: ["normal", "offensive", "hate"]
+
+models:
+  - name: hatexplain_bert_3class
+    hf_id: Hate-speech-CNERG/bert-base-uncased-hatexplain
+    batch_size: 32
+    max_length: 256
+    activation: softmax

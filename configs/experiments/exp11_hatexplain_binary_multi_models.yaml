@@ -1,0 +1,44 @@
+experiment_name: exp11_hatexplain_binary_multi_models
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_hatexplain
+  split: test
+  max_items: 3000
+  seed: 42
+  hf_id: TomData/hateXplain
+  label_mode: binary
+
+task:
+  type: binary
+  threshold: 0.5
+
+models:
+  - name: hap38m
+    hf_id: ibm-granite/granite-guardian-hap-38m
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+  - name: roberta_toxicity
+    hf_id: s-nlp/roberta_toxicity_classifier
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+  - name: detoxify_unbiased
+    hf_id: unitary/unbiased-toxic-roberta
+    batch_size: 16
+    max_length: 256
+    activation: sigmoid
+    binary_projection: { method: any }
+
+  - name: distilbert_toxic
+    hf_id: unitary/toxic-bert
+    batch_size: 32
+    max_length: 256
+    activation: sigmoid
+    binary_projection: { method: any }

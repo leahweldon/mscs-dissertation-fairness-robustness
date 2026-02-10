@@ -1,9 +1,7 @@
-# src/run_experiment.py
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
@@ -16,6 +14,7 @@ from src.core.logging import make_run_dir, write_config_copy, write_metadata, wr
 from src.data.loaders.toy import load_toy_csv
 from src.data.loaders.toy_generated import load_generated_toy_csv
 from src.data.loaders.hatecheck import load_hatecheck
+from src.data.loaders.hatexplain import load_hatexplain
 
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
 from src.models.prediction import scores_to_pred
@@ -60,8 +59,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
     if dataset_type == "hf_civilcomments":
-        # Hugging Face dataset: civil_comments
-        # We derive a binary label from toxicity score threshold and derive target_ident via identity columns.
         from datasets import load_dataset
 
         split = dataset_cfg.get("split", "test")
@@ -106,7 +103,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
 
             texts.append(text)
             labels.append(y)
-
             meta.append({
                 "toxicity": str(tox),
                 "group_mention": group_mention,
@@ -127,6 +123,27 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
 
         return {"texts": texts, "y_true": np.array(labels, dtype=int), "meta": meta, "dataset_info": dataset_info}
 
+    if dataset_type == "hf_hatexplain":
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        label_mode = dataset_cfg.get("label_mode", "binary")
+        hf_id = dataset_cfg.get("hf_id", "TomData/hateXplain")
+        revision = dataset_cfg.get("revision", None)
+
+        if max_items is not None:
+            max_items = int(max_items)
+
+        texts, y_true, meta, dataset_info = load_hatexplain(
+            split=split,
+            label_mode=label_mode,
+            max_items=max_items,
+            seed=seed,
+            hf_id=hf_id,
+            revision=revision,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 
 
@@ -134,12 +151,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
 # Robustness sampling helper
 # -------------------------
 def _sample_stratified_indices(meta, max_items: int, seed: int):
-    """
-    Stratified sampling for robustness tests (fast mode).
-    Stratify on:
-    - scenario_type (toy dataset) or unknown (benchmarks)
-    - group_mention (if present)
-    """
     import random
     rng = random.Random(seed)
 
@@ -169,9 +180,6 @@ def _sample_stratified_indices(meta, max_items: int, seed: int):
     return selected
 
 
-# -------------------------
-# Per-model runner
-# -------------------------
 def _run_one_model(
     *,
     run_dir: Path,
@@ -182,15 +190,6 @@ def _run_one_model(
     model_cfg: Dict[str, Any],
     task_cfg: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """
-    Runs one HF model under a given task configuration.
-
-    task_cfg supports:
-      - type: "binary" or "multiclass"
-      - num_classes: int (required for multiclass)
-      - class_names: optional list[str] (for reporting)
-      - threshold: float (binary)
-    """
     task_type = str(task_cfg.get("type", "binary")).lower()
     threshold = float(task_cfg.get("threshold", 0.5))
 
@@ -204,10 +203,9 @@ def _run_one_model(
     )
 
     clf = HFTextClassifier(spec)
-    scores = clf.predict_scores(texts)  # (n, K)
+    scores = clf.predict_scores(texts)
     K = int(scores.shape[1])
 
-    # ---- Predictions + metrics by task type ----
     metrics_payload: Dict[str, Any] = {
         "model_name": spec.name,
         "hf_id": spec.hf_id,
@@ -223,6 +221,14 @@ def _run_one_model(
 
     preds_path = run_dir / f"preds_{spec.name}.csv"
 
+    # Collect meta keys (dataset-agnostic)
+    meta_keys: List[str] = []
+    if meta is not None:
+        keys = set()
+        for mm in meta:
+            keys.update(mm.keys())
+        meta_keys = sorted(keys)
+
     if task_type == "binary":
         proj_cfg = model_cfg.get("binary_projection", {}) or {}
         method = str(proj_cfg.get("method", "binary"))
@@ -234,7 +240,6 @@ def _run_one_model(
 
         m = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
 
-        # metrics json
         metrics_payload.update({
             "binary_projection": proj_cfg,
             "f1_macro": m.f1_macro,
@@ -246,19 +251,10 @@ def _run_one_model(
         })
         write_json(run_dir, f"metrics_{spec.name}.json", metrics_payload)
 
-        # preds csv
-        meta_keys: List[str] = []
-        if meta is not None:
-            keys = set()
-            for mm in meta:
-                keys.update(mm.keys())
-            meta_keys = sorted(keys)
-
         with preds_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             header = ["text", "label", "pred", "p0", "p1"] + meta_keys
             w.writerow(header)
-
             if meta is not None:
                 for text, label, pr, p0v, p1v, mm in zip(texts, y_true, pred, p0, p1, meta):
                     w.writerow([text, int(label), int(pr), float(p0v), float(p1v)] + [mm.get(k, "") for k in meta_keys])
@@ -276,7 +272,6 @@ def _run_one_model(
             "fnr": m.fnr,
         }
 
-    # ---- MULTICLASS ----
     if task_type == "multiclass":
         num_classes = task_cfg.get("num_classes", None)
         if num_classes is None:
@@ -285,40 +280,30 @@ def _run_one_model(
 
         if K != num_classes:
             raise ValueError(
-                f"Multiclass task expects num_classes={num_classes}, but model produced K={K} scores "
-                f"(model={spec.hf_id}). Either change task.num_classes or pick a model with matching label count."
+                f"Multiclass expects num_classes={num_classes}, but model produced K={K} scores (model={spec.hf_id})."
             )
 
         y_pred = scores_to_pred(scores)
-        mm = compute_multiclass_metrics(y_true=y_true, y_pred=y_pred, num_classes=num_classes)
+        mmc = compute_multiclass_metrics(y_true=y_true, y_pred=y_pred, num_classes=num_classes)
 
         metrics_payload.update({
-            "accuracy": mm.accuracy,
-            "f1_macro": mm.f1_macro,
-            "confusion": mm.confusion,
-            "classification_report": mm.report,
+            "accuracy": mmc.accuracy,
+            "f1_macro": mmc.f1_macro,
+            "confusion": mmc.confusion,
+            "classification_report": mmc.report,
             "num_classes": num_classes,
             "class_names": task_cfg.get("class_names", None),
         })
         write_json(run_dir, f"metrics_{spec.name}.json", metrics_payload)
-
-        # preds csv: store full per-class scores (Option 1)
-        meta_keys: List[str] = []
-        if meta is not None:
-            keys = set()
-            for mm2 in meta:
-                keys.update(mm2.keys())
-            meta_keys = sorted(keys)
 
         score_cols = [f"score_{i}" for i in range(num_classes)]
         with preds_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             header = ["text", "label", "pred_class"] + score_cols + meta_keys
             w.writerow(header)
-
             if meta is not None:
-                for text, label, pr, sc, mm2 in zip(texts, y_true, y_pred, scores, meta):
-                    w.writerow([text, int(label), int(pr)] + [float(x) for x in sc.tolist()] + [mm2.get(k, "") for k in meta_keys])
+                for text, label, pr, sc, mm in zip(texts, y_true, y_pred, scores, meta):
+                    w.writerow([text, int(label), int(pr)] + [float(x) for x in sc.tolist()] + [mm.get(k, "") for k in meta_keys])
             else:
                 for text, label, pr, sc in zip(texts, y_true, y_pred, scores):
                     w.writerow([text, int(label), int(pr)] + [float(x) for x in sc.tolist()])
@@ -327,19 +312,14 @@ def _run_one_model(
             "model_name": spec.name,
             "hf_id": spec.hf_id,
             "task_type": "multiclass",
-            "accuracy": mm.accuracy,
-            "f1_macro": mm.f1_macro,
+            "accuracy": mmc.accuracy,
+            "f1_macro": mmc.f1_macro,
         }
 
     raise ValueError(f"Unsupported task.type: {task_type}")
 
 
 def _plot_multiclass_comparison(run_dir: Path, model_metrics: List[Dict[str, Any]]) -> Path:
-    """
-    Minimal plot for multiclass comparisons:
-    - F1 macro
-    - accuracy
-    """
     import matplotlib.pyplot as plt
 
     names = [m["model_name"] for m in model_metrics]
@@ -391,7 +371,6 @@ def main() -> None:
     meta = ds["meta"]
     dataset_info: Dict[str, Any] = ds["dataset_info"]
 
-    # Task config (binary default for backward compatibility)
     task_cfg = cfg.get("task") or {}
     if "type" not in task_cfg:
         task_cfg["type"] = "binary"
@@ -402,14 +381,13 @@ def main() -> None:
     if models_cfg is None:
         model_cfg = cfg.get("model", {})
         if "hf_id" not in model_cfg:
-            raise ValueError("Config must include model.hf_id (single model) or models: [...] (multi-model)")
+            raise ValueError("Config must include model.hf_id or models: [...]")
         models_cfg = [model_cfg]
 
     model_metrics: List[Dict[str, Any]] = []
     for mcfg in models_cfg:
         if "hf_id" not in mcfg or "name" not in mcfg:
             raise ValueError("Each model entry must include `name` and `hf_id`")
-
         print(f"[info] Running model: {mcfg['name']} ({mcfg['hf_id']})")
         mm = _run_one_model(
             run_dir=run_dir,
@@ -422,7 +400,6 @@ def main() -> None:
         )
         model_metrics.append(mm)
 
-    # Comparison artifacts
     if len(model_metrics) >= 2:
         comp_payload = {
             "experiment_name": run_cfg.experiment_name,
@@ -433,20 +410,18 @@ def main() -> None:
         comp_json = write_comparison_json(run_dir, comp_payload)
         print(f"[ok] Wrote: {comp_json}")
 
-        # Use existing binary plotter only for binary runs
         if str(task_cfg.get("type", "binary")).lower() == "binary":
             comp_png = plot_model_comparison(run_dir, model_metrics)
-            print(f"[ok] Wrote: {comp_png}")
         else:
             comp_png = _plot_multiclass_comparison(run_dir, model_metrics)
-            print(f"[ok] Wrote: {comp_png}")
 
-    # Robustness: only supported for binary tasks right now (we extend later)
+        print(f"[ok] Wrote: {comp_png}")
+
     robustness_cfg = cfg.get("robustness") or {}
     if robustness_cfg.get("enabled") and robustness_cfg.get("type") == "paraphrase":
         task_type = str(task_cfg.get("type", "binary")).lower()
         if task_type != "binary":
-            raise ValueError("Paraphrase robustness is currently implemented for binary tasks only. Run binary task.type first.")
+            raise ValueError("Paraphrase robustness currently supports binary tasks only.")
 
         threshold = float(task_cfg.get("threshold", 0.5))
         backend = robustness_cfg.get("backend", "rules")
@@ -517,25 +492,6 @@ def main() -> None:
                 }
 
             summaries.append(summary_obj)
-
-            out_csv = run_dir / f"robustness_paraphrase_{spec.name}.csv"
-            import csv as _csv
-            with out_csv.open("w", newline="", encoding="utf-8") as f:
-                w = _csv.DictWriter(f, fieldnames=["orig_text", "paraphrase", "p1_orig", "p1_para", "delta", "flip"])
-                w.writeheader()
-                for (j, pt), ppara in zip(mapping, p1_para_arr):
-                    porig = float(p1_orig[j])
-                    delta = float(ppara - porig)
-                    flip = int((porig >= threshold) != (ppara >= threshold))
-                    w.writerow({
-                        "orig_text": subset_texts[j],
-                        "paraphrase": pt,
-                        "p1_orig": porig,
-                        "p1_para": float(ppara),
-                        "delta": delta,
-                        "flip": flip,
-                    })
-
             write_json(run_dir, f"robustness_paraphrase_{spec.name}.json", summary_obj)
 
         agg = {
