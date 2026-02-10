@@ -82,6 +82,7 @@ def main() -> None:
         raise FileNotFoundError(f"Missing: {preds_path}")
 
     preds = pd.read_csv(preds_path)
+    preds["row_id"] = preds.index.astype(int)
 
     sampled = stratified_sample(
         preds,
@@ -92,6 +93,7 @@ def main() -> None:
         seed=args.seed,
     )
 
+    row_ids = sampled["row_id"].astype(int).tolist()
     texts = sampled["text"].astype(str).tolist()
 
     spec = ModelSpec(
@@ -111,9 +113,9 @@ def main() -> None:
     out_csv = run_dir / f"multilabel_scores_{args.model_name}.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["text"] + labels)
-        for t, row in zip(texts, scores):
-            w.writerow([t] + [float(x) for x in row.tolist()])
+        w.writerow(["row_id", "text"] + labels)
+        for rid, t, row in zip(row_ids, texts, scores):
+            w.writerow([int(rid), t] + [float(x) for x in row.tolist()])
 
     means = scores.mean(axis=0)
     top_idx = np.argsort(-means)[: min(10, K)]
