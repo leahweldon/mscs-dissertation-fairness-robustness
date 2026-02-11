@@ -92,17 +92,25 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     # ---- CivilComments WILDS
     if dataset_type == "hf_civilcomments_wilds":
         from src.data.loaders.civilcomments_wilds import load_civilcomments_wilds
+
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", 8000)
         seed = int(dataset_cfg.get("seed", 42))
-        lex_path = dataset_cfg.get("identity_lexicon_path",
-                                   "src/data/lexicons/identity_terms.yaml")
+
+        hf_id = dataset_cfg.get("hf_id", "shlomihod/civil-comments-wilds")
+        csv_filename = dataset_cfg.get("csv_filename", "all_data_with_identities.csv")
+
+        label_threshold = float(dataset_cfg.get("label_threshold", 0.5))
+        identity_threshold = float(dataset_cfg.get("identity_threshold", 0.5))
 
         texts, y_true, meta, dataset_info = load_civilcomments_wilds(
             split=split,
             max_items=int(max_items) if max_items is not None else None,
             seed=seed,
-            identity_lexicon_path=lex_path,
+            hf_id=hf_id,
+            csv_filename=csv_filename,
+            label_threshold=label_threshold,
+            identity_threshold=identity_threshold,
         )
         return {"texts": texts, "y_true": y_true, "meta": meta,
                 "dataset_info": dataset_info}
