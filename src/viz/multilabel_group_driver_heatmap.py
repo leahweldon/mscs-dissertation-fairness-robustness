@@ -18,6 +18,9 @@ def main() -> None:
 
     df = pd.read_csv(args.csv_path)
     if df.empty:
+        print("[warn] CSV has no rows; no groups met thresholds. Skipping heatmap.")
+        return
+    if df.empty:
         raise SystemExit("CSV is empty. Not enough groups met min thresholds.")
 
     # Keep largest groups by FP count if available
