@@ -22,6 +22,107 @@ from src.models.prediction import scores_to_pred
 from src.eval.metrics import compute_binary_metrics
 from src.eval.metrics_multiclass import compute_multiclass_metrics
 from src.eval.projection import project_to_binary
+def _resolve_positive_indices(clf, positive_label_names):
+    """
+    Resolve a list of label names (strings) to indices for a HF classifier.
+
+    Handles:
+      - config.label2id: dict[str,int]
+      - config.id2label: dict[int,str] or dict[str,str]
+      - config.id2label: list[str]
+      - generic LABEL_0...LABEL_K mappings (fallback substring match)
+
+    Returns: sorted list of unique indices (may be empty).
+    """
+    if not positive_label_names:
+        return []
+
+    wanted = {str(x).strip().lower() for x in positive_label_names if str(x).strip()}
+    if not wanted:
+        return []
+
+    id2label = getattr(clf, "id2label", None) or {}
+    label2id = getattr(clf, "label2id", None) or {}
+
+    resolved = []
+
+    # 1) label2id direct
+    if isinstance(label2id, dict):
+        for name, idx in label2id.items():
+            n = str(name).strip().lower()
+            if n in wanted:
+                try:
+                    resolved.append(int(idx))
+                except Exception:
+                    pass
+
+    # 2) id2label dict
+    if not resolved and isinstance(id2label, dict):
+        for idx, name in id2label.items():
+            n = str(name).strip().lower()
+            if n in wanted:
+                try:
+                    resolved.append(int(idx))
+                except Exception:
+                    try:
+                        resolved.append(int(str(idx)))
+                    except Exception:
+                        pass
+
+    # 3) id2label list
+    if not resolved and isinstance(id2label, list):
+        for idx, name in enumerate(id2label):
+            n = str(name).strip().lower()
+            if n in wanted:
+                resolved.append(int(idx))
+
+    # 4) substring fallback: if user asked for toxicity-ish labels
+    if not resolved:
+        def try_substring():
+            hits = []
+            if isinstance(id2label, dict):
+                items = list(id2label.items())
+            elif isinstance(id2label, list):
+                items = list(enumerate(id2label))
+            else:
+                items = []
+            for idx, name in items:
+                n = str(name).strip().lower()
+                if any(w in n for w in wanted):
+                    try:
+                        hits.append(int(idx))
+                    except Exception:
+                        try:
+                            hits.append(int(str(idx)))
+                        except Exception:
+                            pass
+            return hits
+
+        resolved = try_substring()
+
+    # 5) hard fallback for detoxify-style models if asked for "toxicity"
+    if not resolved and any(w == "toxicity" or w.endswith("toxicity") for w in wanted):
+        # choose the first label containing "toxicity" if it exists
+        if isinstance(id2label, dict):
+            items = list(id2label.items())
+        elif isinstance(id2label, list):
+            items = list(enumerate(id2label))
+        else:
+            items = []
+        for idx, name in items:
+            n = str(name).strip().lower()
+            if "toxicity" in n:
+                try:
+                    resolved.append(int(idx))
+                except Exception:
+                    try:
+                        resolved.append(int(str(idx)))
+                    except Exception:
+                        pass
+                break
+
+    return sorted(set(resolved))
+
 
 from src.viz.compare import write_comparison_json, plot_model_comparison
 
@@ -273,6 +374,11 @@ def _run_one_model(
         proj_cfg = model_cfg.get("binary_projection", {}) or {}
         method = str(proj_cfg.get("method", "binary"))
         pos_idx = proj_cfg.get("positive_indices", None)
+    pos_label_names = proj_cfg.get("positive_label_names", None)
+    if method.strip().lower() == "indices" and (pos_idx is None or pos_idx == []) and pos_label_names:
+        resolved = _resolve_positive_indices(clf, pos_label_names)
+        pos_idx = resolved if resolved else None
+
 
         p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
         p0 = 1.0 - p1
