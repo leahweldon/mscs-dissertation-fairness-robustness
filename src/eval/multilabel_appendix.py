@@ -8,7 +8,12 @@ import pandas as pd
 def _read_csv(path: Path):
     if not path.exists() or path.stat().st_size == 0:
         return None
-    return pd.read_csv(path)
+    try:
+        return pd.read_csv(path)
+    except Exception:
+        # Handles EmptyDataError and any malformed CSV edge cases
+        return None
+
 
 
 def main() -> None:
