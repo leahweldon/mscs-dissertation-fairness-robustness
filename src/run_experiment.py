@@ -374,13 +374,18 @@ def _run_one_model(
         proj_cfg = model_cfg.get("binary_projection", {}) or {}
         method = str(proj_cfg.get("method", "binary"))
         pos_idx = proj_cfg.get("positive_indices", None)
+        # ---- Binary projection configuration (supports binary + multi-label models) ----
+    proj_cfg = model_cfg.get("binary_projection", {}) or {}
+    method = str(proj_cfg.get("method", "binary")).strip().lower()
+    pos_idx = proj_cfg.get("positive_indices", None)
+
+    # Optional: resolve label names -> indices (e.g., detoxify toxicity head)
     pos_label_names = proj_cfg.get("positive_label_names", None)
-    if method.strip().lower() == "indices" and (pos_idx is None or pos_idx == []) and pos_label_names:
+    if method == "indices" and (pos_idx is None or pos_idx == []) and pos_label_names:
         resolved = _resolve_positive_indices(clf, pos_label_names)
         pos_idx = resolved if resolved else None
 
-
-        p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
+p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
         p0 = 1.0 - p1
         pred = (p1 >= threshold).astype(int)
 
