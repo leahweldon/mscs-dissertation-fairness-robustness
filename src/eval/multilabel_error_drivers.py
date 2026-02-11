@@ -9,12 +9,26 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-def _score_columns(scores_df: pd.DataFrame) -> List[str]:
-    # Everything except row_id/text is treated as a score column
-    cols = [c for c in scores_df.columns if c not in ("row_id", "text")]
-    # Remove any obvious non-score leakage
-    cols = [c for c in cols if c not in ("label", "pred", "p0", "p1", "target_ident", "group_mention")]
-    return cols
+def _resolve_score_columns(merged: pd.DataFrame, scores_df: pd.DataFrame) -> List[str]:
+    """Resolve score columns after merge (handle _x/_y suffixes)."""
+    base_cols = [c for c in scores_df.columns if c not in ("row_id", "text")]
+    # Remove obvious non-score leakage
+    drop = {"row_id", "text", "label", "pred", "p0", "p1", "target_ident", "group_mention"}
+    base_cols = [c for c in base_cols if c not in drop]
+
+    resolved: List[str] = []
+    for c in base_cols:
+        if c in merged.columns:
+            resolved.append(c)
+        elif f"{c}_y" in merged.columns:
+            resolved.append(f"{c}_y")
+        elif f"{c}_x" in merged.columns:
+            resolved.append(f"{c}_x")
+
+    # Final safety filter
+    resolved = [c for c in resolved if c not in drop]
+    return resolved
+
 
 
 def _compute_drivers(err_df: pd.DataFrame, ok_df: pd.DataFrame, score_cols: List[str], top_k: int) -> pd.DataFrame:
@@ -78,7 +92,7 @@ def main() -> None:
         raise ValueError("multilabel_scores CSV must include row_id. Re-run multilabel_report after row_id patch.")
 
     merged = preds.merge(scores, on="row_id", how="inner")
-    score_cols = _score_columns(scores)
+    score_cols = _resolve_score_columns(merged, scores)
 
     if not score_cols:
         raise ValueError("No multilabel score columns found (after filtering).")
