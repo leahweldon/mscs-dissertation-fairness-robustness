@@ -1,13 +1,55 @@
 from __future__ import annotations
 
 import argparse
-import csv
 from pathlib import Path
-from typing import List, Dict
+from typing import List, Tuple
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+
+
+def _score_columns(scores_df: pd.DataFrame) -> List[str]:
+    # Everything except row_id/text is treated as a score column
+    cols = [c for c in scores_df.columns if c not in ("row_id", "text")]
+    # Remove any obvious non-score leakage
+    cols = [c for c in cols if c not in ("label", "pred", "p0", "p1", "target_ident", "group_mention")]
+    return cols
+
+
+def _compute_drivers(err_df: pd.DataFrame, ok_df: pd.DataFrame, score_cols: List[str], top_k: int) -> pd.DataFrame:
+    if len(err_df) == 0 or len(ok_df) == 0:
+        return pd.DataFrame(columns=["label", "mean_err_minus_ok"])
+
+    err_mean = err_df[score_cols].astype(float).mean(axis=0)
+    ok_mean = ok_df[score_cols].astype(float).mean(axis=0)
+    diff = (err_mean - ok_mean).sort_values(ascending=False)
+
+    out = diff.head(top_k).reset_index()
+    out.columns = ["label", "mean_err_minus_ok"]
+    return out
+
+
+def _plot_bar(df: pd.DataFrame, title: str, out_png: Path) -> None:
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    if df.empty:
+        # Write an empty placeholder image to avoid downstream breakage
+        plt.figure(figsize=(8, 3))
+        plt.title(title + " (no data)")
+        plt.axis("off")
+        plt.tight_layout()
+        plt.savefig(out_png, dpi=200, bbox_inches="tight")
+        plt.close()
+        return
+
+    plt.figure(figsize=(9, 4))
+    plt.bar(df["label"].astype(str), df["mean_err_minus_ok"].astype(float))
+    plt.xticks(rotation=25, ha="right")
+    plt.ylabel("mean(error) - mean(correct)")
+    plt.title(title)
+    plt.tight_layout()
+    plt.savefig(out_png, dpi=200, bbox_inches="tight")
+    plt.close()
 
 
 def main() -> None:
@@ -20,120 +62,55 @@ def main() -> None:
 
     run_dir = Path(args.run_dir)
 
-    # Binary preds file gives label + p1 for making FP/FN sets
     preds_path = run_dir / f"preds_{args.model_name}.csv"
+    scores_path = run_dir / f"multilabel_scores_{args.model_name}.csv"
+
     if not preds_path.exists():
         raise FileNotFoundError(f"Missing: {preds_path}")
-
-    # Multi-label score export (from multilabel_report.py)
-    scores_path = run_dir / f"multilabel_scores_{args.model_name}.csv"
     if not scores_path.exists():
         raise FileNotFoundError(f"Missing: {scores_path} (run multilabel_report first)")
 
     preds = pd.read_csv(preds_path)
     preds["row_id"] = preds.index.astype(int)
-    scores = pd.read_csv(scores_path)
 
-    # Align by text (safe enough for our exported subset)
+    scores = pd.read_csv(scores_path)
+    if "row_id" not in scores.columns:
+        raise ValueError("multilabel_scores CSV must include row_id. Re-run multilabel_report after row_id patch.")
+
     merged = preds.merge(scores, on="row_id", how="inner")
-    if len(merged) < 50:
-        raise ValueError("Too few merged rows. Ensure multilabel_scores was generated from the same run_dir preds text subset.")
+    score_cols = _score_columns(scores)
+
+    if not score_cols:
+        raise ValueError("No multilabel score columns found (after filtering).")
 
     y = merged["label"].astype(int).values
     p1 = merged["p1"].astype(float).values
     pred = (p1 >= args.threshold).astype(int)
 
-    # Define groups
+    # FP vs TN drivers (benign rows)
     fp = merged[(y == 0) & (pred == 1)]
     tn = merged[(y == 0) & (pred == 0)]
+    fp_df = _compute_drivers(fp, tn, score_cols, top_k=args.top_k)
+
+    out_fp_csv = run_dir / f"multilabel_fp_drivers_{args.model_name}.csv"
+    out_fp_png = run_dir / f"multilabel_error_drivers_fp_{args.model_name}.png"
+    fp_df.to_csv(out_fp_csv, index=False)
+    _plot_bar(fp_df, f"Multilabel FP drivers ({args.model_name})", out_fp_png)
+
+    # FN vs TP drivers (toxic rows)
     fn = merged[(y == 1) & (pred == 0)]
     tp = merged[(y == 1) & (pred == 1)]
+    fn_df = _compute_drivers(fn, tp, score_cols, top_k=args.top_k)
 
-    # Determine score columns robustly.
-    # We want the per-label columns coming from multilabel_scores_<model>.csv.
-    # After merge, pandas may suffix duplicate column names (e.g., toxicity_x vs toxicity_y).
-    # Strategy:
-    # 1) Prefer columns that exist in the scores file (excluding text)
-    # 2) If a column got suffixed in the merged df, pick the suffixed version that exists
-    score_base_cols = [c for c in scores.columns if c != "text"]
+    out_fn_csv = run_dir / f"multilabel_fn_drivers_{args.model_name}.csv"
+    out_fn_png = run_dir / f"multilabel_error_drivers_fn_{args.model_name}.png"
+    fn_df.to_csv(out_fn_csv, index=False)
+    _plot_bar(fn_df, f"Multilabel FN drivers ({args.model_name})", out_fn_png)
 
-    label_cols = []
-    for c in score_base_cols:
-        if c in merged.columns:
-            label_cols.append(c)
-        elif f"{c}_y" in merged.columns:
-            label_cols.append(f"{c}_y")
-        elif f"{c}_x" in merged.columns:
-            # fallback, but should be rare for score columns
-            label_cols.append(f"{c}_x")
-
-    # Filter to numeric-ish columns only
-    keep = []
-    for c in label_cols:
-        if c in ("label", "pred", "p0", "p1"):
-            continue
-        keep.append(c)
-    label_cols = keep
-
-    if not label_cols:
-        raise ValueError("No label score columns found in multilabel_scores CSV.")
-
-    def mean_vec(df: pd.DataFrame) -> np.ndarray:
-        if len(df) == 0:
-            return np.zeros(len(label_cols), dtype=float)
-        return df[label_cols].astype(float).mean(axis=0).values
-
-    # Drivers: how different are mean label scores for error cases vs correct cases
-    fp_diff = mean_vec(fp) - mean_vec(tn)  # which labels spike in false positives?
-    fn_diff = mean_vec(fn) - mean_vec(tp)  # which labels spike in false negatives?
-
-    fp_rank = np.argsort(-fp_diff)
-    fn_rank = np.argsort(-fn_diff)
-
-    fp_out = []
-    for i in fp_rank[: args.top_k]:
-        fp_out.append({"label": label_cols[i], "mean_fp_minus_tn": float(fp_diff[i])})
-
-    fn_out = []
-    for i in fn_rank[: args.top_k]:
-        fn_out.append({"label": label_cols[i], "mean_fn_minus_tp": float(fn_diff[i])})
-
-    # Write CSVs
-    fp_csv = run_dir / f"multilabel_fp_drivers_{args.model_name}.csv"
-    fn_csv = run_dir / f"multilabel_fn_drivers_{args.model_name}.csv"
-
-    pd.DataFrame(fp_out).to_csv(fp_csv, index=False)
-    pd.DataFrame(fn_out).to_csv(fn_csv, index=False)
-
-    # Plot
-    plt.figure(figsize=(10, 5))
-    x1 = [d["label"] for d in fp_out]
-    y1 = [d["mean_fp_minus_tn"] for d in fp_out]
-    plt.bar(x1, y1)
-    plt.xticks(rotation=30, ha="right")
-    plt.ylabel("Mean score difference")
-    plt.title(f"{args.model_name}: FP driver labels (FP mean minus TN mean)")
-    plt.tight_layout()
-    out_png = run_dir / f"multilabel_error_drivers_fp_{args.model_name}.png"
-    plt.savefig(out_png, dpi=200, bbox_inches="tight")
-    plt.close()
-
-    plt.figure(figsize=(10, 5))
-    x2 = [d["label"] for d in fn_out]
-    y2 = [d["mean_fn_minus_tp"] for d in fn_out]
-    plt.bar(x2, y2)
-    plt.xticks(rotation=30, ha="right")
-    plt.ylabel("Mean score difference")
-    plt.title(f"{args.model_name}: FN driver labels (FN mean minus TP mean)")
-    plt.tight_layout()
-    out_png2 = run_dir / f"multilabel_error_drivers_fn_{args.model_name}.png"
-    plt.savefig(out_png2, dpi=200, bbox_inches="tight")
-    plt.close()
-
-    print(f"[ok] Wrote: {fp_csv}")
-    print(f"[ok] Wrote: {fn_csv}")
-    print(f"[ok] Wrote: {out_png}")
-    print(f"[ok] Wrote: {out_png2}")
+    print(f"[ok] Wrote: {out_fp_csv}")
+    print(f"[ok] Wrote: {out_fn_csv}")
+    print(f"[ok] Wrote: {out_fp_png}")
+    print(f"[ok] Wrote: {out_fn_png}")
     print(f"[info] merged rows used: {len(merged)} | FP={len(fp)} TN={len(tn)} FN={len(fn)} TP={len(tp)}")
 
 
