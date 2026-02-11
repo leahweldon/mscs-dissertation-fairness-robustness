@@ -55,7 +55,11 @@ def main() -> None:
     # Remove obvious non-score cols
     label_cols = [c for c in label_cols if c not in ("label","pred","p0","p1","target_ident","group_mention")]
 
-    if not label_cols:
+    
+    # Remove non-score columns (these can appear due to merges / exports)
+    label_cols = [c for c in label_cols if c not in ("row_id", "text")]
+
+if not label_cols:
         raise ValueError("No multilabel score columns found after merge.")
 
     # Split into error vs correct sets depending on mode
