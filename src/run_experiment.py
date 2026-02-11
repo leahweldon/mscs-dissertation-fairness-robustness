@@ -322,16 +322,25 @@ def _run_one_model(
     run_dir: Path,
     texts: List[str],
     y_true: np.ndarray,
-    meta: Optional[List[Dict[str, str]]],
+    meta: Optional[List[Dict[str, Any]]],
     meta_keys: Optional[List[str]],
     dataset_info: Dict[str, Any],
     model_cfg: Dict[str, Any],
     task_cfg: Dict[str, Any],
 ) -> Dict[str, Any]:
-    task_type = str(task_cfg.get("type", "binary")).lower()
+    """
+    Run one model over a dataset and write:
+      - preds_<model>.csv
+      - metrics_<model>.json
+
+    Supports:
+      - task.type = "classification_binary"
+      - task.type = "classification_multiclass"
+    """
+    task_type = str(task_cfg.get("type", "classification_binary")).strip().lower()
     threshold = float(task_cfg.get("threshold", 0.5))
 
-    activation = str(model_cfg.get("activation", "auto"))
+    activation = str(model_cfg.get("activation", "auto")).strip().lower()
     spec = ModelSpec(
         name=str(model_cfg.get("name", "model")),
         hf_id=str(model_cfg.get("hf_id")),
@@ -341,12 +350,16 @@ def _run_one_model(
     )
 
     clf = HFTextClassifier(spec)
-    scores = clf.predict_scores(texts)
-
-    # Binary models: keep raw logits for proper calibration
-    # (Temperature scaling is defined on logits, not probabilities.)
+    scores = clf.predict_scores(texts)  # (n, K)
     K = int(scores.shape[1])
 
+    # Use dataset-level meta schema if provided; otherwise derive from meta
+    if meta_keys is None:
+        meta_keys = sorted({k for m in (meta or []) for k in m.keys()})
+    else:
+        meta_keys = list(meta_keys)
+
+    # Base metrics payload
     metrics_payload: Dict[str, Any] = {
         "model_name": spec.name,
         "hf_id": spec.hf_id,
@@ -362,68 +375,71 @@ def _run_one_model(
 
     preds_path = run_dir / f"preds_{spec.name}.csv"
 
-    # Collect meta keys (dataset-agnostic)
-    meta_keys: List[str] = []
-    if meta is not None:
-        keys = set()
-        for mm in meta:
-            keys.update(mm.keys())
-        meta_keys = sorted(keys)
-
-    if task_type == "binary":
+    # -----------------------
+    # Binary classification
+    # -----------------------
+    if task_type in ("classification_binary", "binary"):
         proj_cfg = model_cfg.get("binary_projection", {}) or {}
-        method = str(proj_cfg.get("method", "binary"))
+        method = str(proj_cfg.get("method", "binary")).strip().lower()
         pos_idx = proj_cfg.get("positive_indices", None)
-        # ---- Binary projection configuration (supports binary + multi-label models) ----
-    proj_cfg = model_cfg.get("binary_projection", {}) or {}
-    method = str(proj_cfg.get("method", "binary")).strip().lower()
-    pos_idx = proj_cfg.get("positive_indices", None)
 
-    # Optional: resolve label names -> indices (e.g., detoxify toxicity head)
-    pos_label_names = proj_cfg.get("positive_label_names", None)
-    if method == "indices" and (pos_idx is None or pos_idx == []) and pos_label_names:
-        resolved = _resolve_positive_indices(clf, pos_label_names)
-        pos_idx = resolved if resolved else None
+        # Optional: resolve label names -> indices (useful for sigmoid multi-label models)
+        pos_label_names = proj_cfg.get("positive_label_names", None)
+        if method == "indices" and (pos_idx is None or pos_idx == []) and pos_label_names:
+            resolved = _resolve_positive_indices(clf, pos_label_names)
+            pos_idx = resolved if resolved else None
 
-p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
-p0 = 1.0 - p1
+        p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
+        p0 = 1.0 - p1
         pred = (p1 >= threshold).astype(int)
 
-        m = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
+        m_bin = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
 
         metrics_payload.update({
             "binary_projection": proj_cfg,
-            "f1_macro": m.f1_macro,
-            "auc": m.auc,
-            "fpr": m.fpr,
-            "fnr": m.fnr,
-            "confusion": m.confusion,
-            "classification_report": m.report,
+            "threshold": threshold,
+            "f1_macro": m_bin.f1_macro,
+            "auc": m_bin.auc,
+            "fpr": m_bin.fpr,
+            "fnr": m_bin.fnr,
+            "confusion": m_bin.confusion,
+            "classification_report": m_bin.report,
         })
         write_json(run_dir, f"metrics_{spec.name}.json", metrics_payload)
+
+        # Log first two score cols for calibration (logits/probs depending on activation)
+        logit0 = scores[:, 0] if K >= 1 else [0.0] * len(texts)
+        logit1 = scores[:, 1] if K >= 2 else [0.0] * len(texts)
 
         with preds_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             header = ["text", "label", "pred", "p0", "p1", "logit0", "logit1"] + meta_keys
             w.writerow(header)
+
             if meta is not None:
-                for text, label, pr, p0v, p1v, mm, l0, l1 in zip(texts, y_true, pred, p0, p1, meta, scores[:,0], scores[:,1]):
+                for text, label, pr, p0v, p1v, l0, l1, mm in zip(texts, y_true, pred, p0, p1, logit0, logit1, meta):
                     w.writerow([text, int(label), int(pr), float(p0v), float(p1v), float(l0), float(l1)] + [mm.get(k, "") for k in meta_keys])
             else:
-                for text, label, pr, p0v, p1v, l0, l1 in zip(texts, y_true, pred, p0, p1, scores[:,0], scores[:,1]):
+                for text, label, pr, p0v, p1v, l0, l1 in zip(texts, y_true, pred, p0, p1, logit0, logit1):
                     w.writerow([text, int(label), int(pr), float(p0v), float(p1v), float(l0), float(l1)])
 
         return {
             "model_name": spec.name,
             "hf_id": spec.hf_id,
             "task_type": "binary",
-            "f1_macro": m.f1_macro,
-            "auc": m.auc,
-            "fpr": m.fpr,
-            "fnr": m.fnr,
+            "f1_macro": m_bin.f1_macro,
+            "auc": m_bin.auc,
+            "fpr": m_bin.fpr,
+            "fnr": m_bin.fnr,
+            "num_labels": clf.num_labels,
+            "activation": spec.activation,
+            "binary_projection": proj_cfg,
         }
 
-    if task_type == "multiclass":
+    # -----------------------
+    # Multiclass classification
+    # -----------------------
+    if task_type in ("classification_multiclass", "multiclass"):
         num_classes = task_cfg.get("num_classes", None)
         if num_classes is None:
             raise ValueError("task.num_classes is required for multiclass runs")
@@ -431,7 +447,7 @@ p0 = 1.0 - p1
 
         if K != num_classes:
             raise ValueError(
-                f"Multiclass expects num_classes={num_classes}, but model produced K={K} scores (model={spec.hf_id})."
+                f"Multiclass expects num_classes={num_classes}, but model produced K={K} scores (hf_id={spec.hf_id})."
             )
 
         y_pred = scores_to_pred(scores)
@@ -452,6 +468,7 @@ p0 = 1.0 - p1
             w = csv.writer(f)
             header = ["text", "label", "pred_class"] + score_cols + meta_keys
             w.writerow(header)
+
             if meta is not None:
                 for text, label, pr, sc, mm in zip(texts, y_true, y_pred, scores, meta):
                     w.writerow([text, int(label), int(pr)] + [float(x) for x in sc.tolist()] + [mm.get(k, "") for k in meta_keys])
@@ -465,10 +482,11 @@ p0 = 1.0 - p1
             "task_type": "multiclass",
             "accuracy": mmc.accuracy,
             "f1_macro": mmc.f1_macro,
+            "num_labels": clf.num_labels,
+            "activation": spec.activation,
         }
 
     raise ValueError(f"Unsupported task.type: {task_type}")
-
 
 def _plot_multiclass_comparison(run_dir: Path, model_metrics: List[Dict[str, Any]]) -> Path:
     import matplotlib.pyplot as plt
