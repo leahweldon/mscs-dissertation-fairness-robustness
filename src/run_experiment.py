@@ -386,7 +386,7 @@ def _run_one_model(
         pos_idx = resolved if resolved else None
 
 p1 = project_to_binary(scores, method=method, positive_indices=pos_idx)
-        p0 = 1.0 - p1
+p0 = 1.0 - p1
         pred = (p1 >= threshold).astype(int)
 
         m = compute_binary_metrics(y_true=y_true, p1=p1, threshold=threshold)
