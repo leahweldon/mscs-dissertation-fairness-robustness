@@ -1,0 +1,32 @@
+experiment_name: exp16_wilds_detoxify_projection
+output_root: results/runs
+seed: 42
+dataset:
+  type: hf_civilcomments_wilds
+  hf_id: shlomihod/civil-comments-wilds
+  split: test
+  max_items: 8000
+  seed: 42
+  label_threshold: 0.5
+  identity_threshold: 0.5
+threshold: 0.5
+models:
+- name: detoxify_any
+  hf_id: unitary/unbiased-toxic-roberta
+  batch_size: 16
+  max_length: 256
+  activation: sigmoid
+  binary_projection:
+    method: any
+- name: detoxify_toxonly
+  hf_id: unitary/unbiased-toxic-roberta
+  batch_size: 16
+  max_length: 256
+  activation: sigmoid
+  binary_projection:
+    method: indices
+    positive_label_names:
+    - toxicity
+    - toxicity_y
+task:
+  type: classification_binary
