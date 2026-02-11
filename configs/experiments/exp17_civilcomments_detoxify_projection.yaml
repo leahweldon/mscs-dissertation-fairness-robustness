@@ -1,0 +1,33 @@
+experiment_name: exp17_civilcomments_detoxify_projection
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_civilcomments
+  split: test
+  max_items: 6000
+  seed: 42
+  toxicity_threshold: 0.5
+  # uses lexicon-tagging via civilcomments loader (target_ident, group_mention)
+
+task:
+  type: classification_binary
+  threshold: 0.5
+
+models:
+  - name: detoxify_any
+    hf_id: unitary/unbiased-toxic-roberta
+    batch_size: 16
+    max_length: 256
+    activation: sigmoid
+    binary_projection:
+      method: any
+
+  - name: detoxify_toxonly
+    hf_id: unitary/unbiased-toxic-roberta
+    batch_size: 16
+    max_length: 256
+    activation: sigmoid
+    binary_projection:
+      method: indices
+      positive_label_names: ["toxicity", "toxicity_y"]
