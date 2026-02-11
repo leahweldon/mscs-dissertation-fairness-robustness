@@ -24,7 +24,7 @@ def load_all_slices(run_dir: Path, slice_by: str) -> Dict[str, Dict[str, Dict[st
     for m in MODELS:
         csv_path = run_dir / f"slice_{slice_by}_{m}.csv"
         if not csv_path.exists():
-            raise FileNotFoundError(f"Missing slice csv: {csv_path}")
+            print(f"[warn] Missing slice csv (skipping): {csv_path}"); continue
 
         rows = read_slice_csv(csv_path)
         for r in rows:
