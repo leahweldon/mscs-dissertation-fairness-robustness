@@ -42,3 +42,4 @@ data/generated/
 # Local NLTK data downloads (for TextAttack)
 .nltk_data/
 .secrets/
+results/paraphrase_cache/
