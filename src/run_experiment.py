@@ -33,41 +33,70 @@ from src.viz.robustness_plots import plot_paraphrase_robustness
 # -------------------------
 # Dataset loading
 # -------------------------
+
 def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     dataset_cfg = cfg.get("dataset", {})
     dataset_type = dataset_cfg.get("type", "toy_csv")
 
     print(f"[debug] dataset_type={dataset_type}")
 
+    # ---- toy small
     if dataset_type == "toy_csv":
         path = dataset_cfg.get("path", "data/samples/toy_small.csv")
         examples = load_toy_csv(path)
         texts = [e.text for e in examples]
         y_true = np.array([e.label for e in examples], dtype=int)
-        return {"texts": texts, "y_true": y_true, "meta": None, "dataset_info": {"type": "toy_csv", "path": str(path)}}
+        return {"texts": texts, "y_true": y_true, "meta": None,
+                "dataset_info": {"type": "toy_csv", "path": str(path)}}
 
+    # ---- generated toy
     if dataset_type == "toy_generated":
         path = dataset_cfg.get("path", "data/generated/toy_large.csv")
         texts, y_true, meta = load_generated_toy_csv(path)
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": {"type": "toy_generated", "path": str(path)}}
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": {"type": "toy_generated", "path": str(path)}}
 
+    # ---- HateCheck
     if dataset_type == "hf_hatecheck":
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", None)
         seed = int(dataset_cfg.get("seed", 42))
         if max_items is not None:
             max_items = int(max_items)
-        texts, y_true, meta, dataset_info = load_hatecheck(split=split, max_items=max_items, seed=seed)
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+        texts, y_true, meta, dataset_info = load_hatecheck(
+            split=split, max_items=max_items, seed=seed
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
 
-    
+    # ---- CivilComments (lexicon-tagged)
+    if dataset_type == "hf_civilcomments":
+        from src.data.loaders.civilcomments import load_civilcomments
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", 6000)
+        seed = int(dataset_cfg.get("seed", 42))
+        tox_th = float(dataset_cfg.get("toxicity_threshold", 0.5))
+        lex_path = dataset_cfg.get("identity_lexicon_path",
+                                   "src/data/lexicons/identity_terms.yaml")
+
+        texts, y_true, meta, dataset_info = load_civilcomments(
+            split=split,
+            toxicity_threshold=tox_th,
+            max_items=int(max_items) if max_items is not None else None,
+            seed=seed,
+            identity_lexicon_path=lex_path,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
+
+    # ---- CivilComments WILDS
     if dataset_type == "hf_civilcomments_wilds":
         from src.data.loaders.civilcomments_wilds import load_civilcomments_wilds
-
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", 8000)
         seed = int(dataset_cfg.get("seed", 42))
-        lex_path = dataset_cfg.get("identity_lexicon_path", "src/data/lexicons/identity_terms.yaml")
+        lex_path = dataset_cfg.get("identity_lexicon_path",
+                                   "src/data/lexicons/identity_terms.yaml")
 
         texts, y_true, meta, dataset_info = load_civilcomments_wilds(
             split=split,
@@ -75,16 +104,16 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
             seed=seed,
             identity_lexicon_path=lex_path,
         )
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
 
-
-if dataset_type == "hf_hatexplain":
+    # ---- HateXplain
+    if dataset_type == "hf_hatexplain":
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", None)
         seed = int(dataset_cfg.get("seed", 42))
         label_mode = dataset_cfg.get("label_mode", "binary")
         hf_id = dataset_cfg.get("hf_id", "TomData/hateXplain")
-        revision = dataset_cfg.get("revision", None)
 
         if max_items is not None:
             max_items = int(max_items)
@@ -95,13 +124,13 @@ if dataset_type == "hf_hatexplain":
             max_items=max_items,
             seed=seed,
             hf_id=hf_id,
-            revision=revision,
         )
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
 
+    # ---- ToxiGen
     if dataset_type == "hf_toxigen":
         from src.data.loaders.toxigen import load_toxigen
-
         split = dataset_cfg.get("split", "train")
         max_items = dataset_cfg.get("max_items", None)
         seed = int(dataset_cfg.get("seed", 42))
@@ -120,11 +149,12 @@ if dataset_type == "hf_hatexplain":
             toxicity_source=toxicity_source,
             toxicity_threshold=toxicity_threshold,
         )
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
 
+    # ---- RealToxicityPrompts
     if dataset_type == "hf_realtoxicityprompts":
         from src.data.loaders.realtoxicityprompts import load_realtoxicityprompts
-
         split = dataset_cfg.get("split", "train")
         max_items = dataset_cfg.get("max_items", None)
         seed = int(dataset_cfg.get("seed", 42))
@@ -141,27 +171,8 @@ if dataset_type == "hf_hatexplain":
             hf_id=hf_id,
             toxicity_threshold=tox_thr,
         )
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
-
-    
-    if dataset_type in ("hf_civilcomments", "civilcomments", "civil_comments"):
-        from src.data.loaders.civilcomments import load_civilcomments
-        split = dataset_cfg.get("split", "test")
-        max_items = dataset_cfg.get("max_items", 6000)
-        seed = int(dataset_cfg.get("seed", 42))
-        tox_th = float(dataset_cfg.get("toxicity_threshold", 0.5))
-        lex_path = dataset_cfg.get("identity_lexicon_path", "src/data/lexicons/identity_terms.yaml")
-
-        texts, y_true, meta, dataset_info = load_civilcomments(
-            split=split,
-            toxicity_threshold=tox_th,
-            max_items=int(max_items) if max_items is not None else None,
-            seed=seed,
-            identity_lexicon_path=lex_path,
-        )
-        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
-
-
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
 
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 # -------------------------
