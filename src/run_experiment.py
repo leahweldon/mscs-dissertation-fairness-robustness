@@ -60,7 +60,25 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         texts, y_true, meta, dataset_info = load_hatecheck(split=split, max_items=max_items, seed=seed)
         return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
 
-    if dataset_type == "hf_hatexplain":
+    
+    if dataset_type == "hf_civilcomments_wilds":
+        from src.data.loaders.civilcomments_wilds import load_civilcomments_wilds
+
+        split = dataset_cfg.get("split", "test")
+        max_items = dataset_cfg.get("max_items", 8000)
+        seed = int(dataset_cfg.get("seed", 42))
+        lex_path = dataset_cfg.get("identity_lexicon_path", "src/data/lexicons/identity_terms.yaml")
+
+        texts, y_true, meta, dataset_info = load_civilcomments_wilds(
+            split=split,
+            max_items=int(max_items) if max_items is not None else None,
+            seed=seed,
+            identity_lexicon_path=lex_path,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta, "dataset_info": dataset_info}
+
+
+if dataset_type == "hf_hatexplain":
         split = dataset_cfg.get("split", "test")
         max_items = dataset_cfg.get("max_items", None)
         seed = int(dataset_cfg.get("seed", 42))
@@ -145,6 +163,7 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
 
 
 
+    raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 # -------------------------
 # Robustness sampling helper
 # -------------------------
