@@ -1,16 +1,62 @@
 from __future__ import annotations
 
 import argparse
-import csv
 from pathlib import Path
 from typing import List, Dict
 
+import csv
 import matplotlib.pyplot as plt
 
 
-def read_csv(path: Path) -> List[Dict[str, str]]:
+def _find_csv(run_dir: Path, model_name: str) -> Path:
+    candidates = sorted(run_dir.glob(f"fairness_threshold_sweep_{model_name}__*.csv"))
+    if candidates:
+        for pref in (f"fairness_threshold_sweep_{model_name}__p1_temp.csv", f"fairness_threshold_sweep_{model_name}__p1.csv"):
+            p = run_dir / pref
+            if p.exists():
+                return p
+        return candidates[0]
+
+    legacy = run_dir / f"fairness_threshold_sweep_{model_name}.csv"
+    if legacy.exists():
+        return legacy
+
+    raise FileNotFoundError(
+        f"No fairness threshold sweep CSV found for model={model_name} in {run_dir}. "
+        f"Expected fairness_threshold_sweep_{model_name}__*.csv or fairness_threshold_sweep_{model_name}.csv"
+    )
+
+
+def _read(path: Path) -> List[Dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def plot(run_dir: Path, model_name: str) -> Path:
+    csv_path = _find_csv(run_dir, model_name)
+    rows = _read(csv_path)
+
+    thr = [float(r["threshold"]) for r in rows]
+    gap_fpr = [float(r.get("gap_fpr", "nan")) for r in rows]
+    gap_fnr = [float(r.get("gap_fnr", "nan")) for r in rows]
+    f1 = [float(r.get("f1_macro", "nan")) for r in rows]
+
+    plt.figure(figsize=(8.5, 4.5))
+    plt.plot(thr, f1, label="F1 (macro)")
+    plt.plot(thr, gap_fpr, label="FPR gap")
+    plt.plot(thr, gap_fnr, label="FNR gap")
+    plt.xlabel("threshold")
+    plt.ylabel("metric value")
+    plt.title(f"Fairness threshold sweep: {model_name}\n({csv_path.name})")
+    plt.legend()
+    plt.grid(True, alpha=0.25)
+    plt.tight_layout()
+
+    out_png = run_dir / (csv_path.stem + ".png")
+    plt.savefig(out_png, dpi=200, bbox_inches="tight")
+    plt.close()
+    print(f"[ok] Wrote: {out_png}")
+    return out_png
 
 
 def main() -> None:
@@ -19,35 +65,7 @@ def main() -> None:
     ap.add_argument("--model_name", required=True)
     args = ap.parse_args()
 
-    run_dir = Path(args.run_dir)
-    csv_path = run_dir / f"fairness_threshold_sweep_{args.model_name}.csv"
-    if not csv_path.exists():
-        raise FileNotFoundError(f"Missing: {csv_path}")
-
-    rows = read_csv(csv_path)
-
-    thr = [float(r["threshold"]) for r in rows]
-    worst_fpr = [float(r["worst_fpr"]) for r in rows]
-    fpr_gap = [float(r["fpr_gap"]) for r in rows]
-    worst_fnr = [float(r["worst_fnr"]) for r in rows]
-    fnr_gap = [float(r["fnr_gap"]) for r in rows]
-
-    plt.figure(figsize=(9, 5))
-    plt.plot(thr, worst_fpr, label="Worst-group FPR")
-    plt.plot(thr, fpr_gap, label="FPR gap (max-min)")
-    plt.plot(thr, worst_fnr, label="Worst-group FNR")
-    plt.plot(thr, fnr_gap, label="FNR gap (max-min)")
-    plt.xlabel("Threshold")
-    plt.ylabel("Rate")
-    plt.ylim(0, 1)
-    plt.title(f"Fairness vs threshold: {args.model_name} (slice=target_ident)")
-    plt.legend()
-    plt.tight_layout()
-
-    out = run_dir / f"fairness_threshold_sweep_{args.model_name}.png"
-    plt.savefig(out, dpi=200, bbox_inches="tight")
-    plt.close()
-    print(f"[ok] Wrote: {out}")
+    plot(Path(args.run_dir), args.model_name)
 
 
 if __name__ == "__main__":
