@@ -591,9 +591,8 @@ def main() -> None:
     robustness_cfg = cfg.get("robustness") or {}
     if robustness_cfg.get("enabled") and robustness_cfg.get("type") == "paraphrase":
         task_type = str(task_cfg.get("type", "binary")).lower()
-        if task_type != "binary":
+        if task_type not in ("binary", "classification_binary"):
             raise ValueError("Paraphrase robustness currently supports binary tasks only.")
-
         threshold = float(task_cfg.get("threshold", 0.5))
         backend = robustness_cfg.get("backend", "rules")
         backend_params = robustness_cfg.get("backend_params", {}) or {}
