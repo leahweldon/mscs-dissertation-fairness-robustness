@@ -1,0 +1,39 @@
+experiment_name: exp31_paraphrase_t5_hatecheck
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_hatecheck
+  split: test
+  max_items: 600
+  seed: 42
+
+task:
+  type: classification_binary
+  threshold: 0.5
+
+models:
+  - name: hap38m
+    hf_id: ibm-granite/granite-guardian-hap-38m
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+  - name: roberta_toxicity
+    hf_id: s-nlp/roberta_toxicity_classifier
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+robustness:
+  enabled: true
+  type: paraphrase
+  backend: hf_t5
+  max_items: 120
+  backend_params:
+    n_variants: 2
+    model_id: google/flan-t5-base
+    max_new_tokens: 96
+    temperature: 0.6

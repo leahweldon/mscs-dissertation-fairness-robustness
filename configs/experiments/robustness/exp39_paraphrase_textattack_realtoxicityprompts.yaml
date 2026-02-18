@@ -1,0 +1,39 @@
+experiment_name: exp39_paraphrase_textattack_realtoxicityprompts
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_realtoxicityprompts
+  hf_id: allenai/real-toxicity-prompts
+  split: train
+  max_items: 1200
+  seed: 42
+  toxicity_threshold: 0.5
+
+task:
+  type: classification_binary
+  threshold: 0.5
+
+models:
+  - name: hap38m
+    hf_id: ibm-granite/granite-guardian-hap-38m
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+  - name: roberta_toxicity
+    hf_id: s-nlp/roberta_toxicity_classifier
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+robustness:
+  enabled: true
+  type: paraphrase
+  backend: textattack
+  max_items: 200
+  backend_params:
+    n_variants: 2
+    seed: 42
