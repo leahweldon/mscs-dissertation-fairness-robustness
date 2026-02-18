@@ -662,6 +662,28 @@ def main() -> None:
                 }
 
             summaries.append(summary_obj)
+            
+            # Persist row-level paraphrase results for downstream slice analysis.
+            out_csv = run_dir / f"robustness_paraphrase_{spec.name}.csv"
+            import csv as _csv
+
+            # Keep a stable meta schema across rows.
+            mkeys = sorted({k for m in (meta or []) for k in m.keys()})
+
+            with out_csv.open("w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["orig_text", "paraphrase", "p1_orig", "p1_para", "delta", "flip"] + mkeys)
+
+                for (j, pt), ppara in zip(mapping, p1_para_arr):
+                    porig = float(p1_orig[j])
+                    delta = float(ppara - porig)
+                    flip = int((porig >= threshold) != (ppara >= threshold))
+                    row_meta = meta[j] if meta is not None else {}
+                    w.writerow(
+                        [subset_texts[j], pt, porig, float(ppara), delta, flip]
+                        + [row_meta.get(k, "") for k in mkeys]
+                    )
+
             write_json(run_dir, f"robustness_paraphrase_{spec.name}.json", summary_obj)
 
         agg = {
