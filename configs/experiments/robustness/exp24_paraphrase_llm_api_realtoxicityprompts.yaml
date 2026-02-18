@@ -1,0 +1,45 @@
+experiment_name: exp24_paraphrase_llm_api_realtoxicityprompts
+output_root: results/runs
+seed: 42
+
+dataset:
+  type: hf_realtoxicityprompts
+  hf_id: allenai/real-toxicity-prompts
+  split: train
+  max_items: 1200
+  seed: 42
+  toxicity_threshold: 0.5
+
+task:
+  type: classification_binary
+  threshold: 0.5
+
+models:
+  - name: hap38m
+    hf_id: ibm-granite/granite-guardian-hap-38m
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+  - name: roberta_toxicity
+    hf_id: s-nlp/roberta_toxicity_classifier
+    batch_size: 32
+    max_length: 256
+    activation: auto
+    binary_projection: { method: binary }
+
+robustness:
+  enabled: true
+  type: paraphrase
+  backend: llm_api
+  max_items: 40
+  backend_params:
+    n_variants: 2
+    timeout_s: 45
+    model: gpt-4o-mini
+    temperature: 0.4
+    max_output_tokens: 900
+    max_retries: 4
+    retry_backoff_s: 1.2
+    cache_path: results/paraphrase_cache/exp24_llm_api_cache.jsonl
