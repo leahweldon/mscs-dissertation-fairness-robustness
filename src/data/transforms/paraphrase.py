@@ -1,7 +1,21 @@
 from __future__ import annotations
 
+import inspect
+
 from dataclasses import dataclass
 from typing import Any, Dict, List, Literal
+
+
+def _filter_kwargs(config_cls, params: dict) -> dict:
+    """
+    I want configs to be easy to reuse across backends.
+    So if a YAML has keys that a backend doesn't care about, we just ignore them.
+    This prevents annoying "unexpected keyword argument" crashes.
+    """
+    sig = inspect.signature(config_cls)
+    allowed = set(sig.parameters.keys())
+    return {k: v for k, v in (params or {}).items() if k in allowed}
+
 
 Backend = Literal["rules", "hf_t5", "textattack", "llm_api"]
 
@@ -38,7 +52,7 @@ class Paraphraser:
             from .paraphrase_backends.hf_t5 import HFT5ParaphraseConfig, T5Paraphraser
 
             self._mode = "hf_t5"
-            self._t5 = T5Paraphraser(HFT5ParaphraseConfig(**self.params))
+            self._t5 = T5Paraphraser(HFT5ParaphraseConfig(**_filter_kwargs(HFT5ParaphraseConfig, self.params)))
             return
 
         if cfg.backend == "textattack":
@@ -46,7 +60,7 @@ class Paraphraser:
             from .paraphrase_backends.textattack_backend import TextAttackParaphraseConfig, TextAttackParaphraser
 
             self._mode = "textattack"
-            self._ta = TextAttackParaphraser(TextAttackParaphraseConfig(**self.params))
+            self._ta = TextAttackParaphraser(TextAttackParaphraseConfig(**_filter_kwargs(TextAttackParaphraseConfig, self.params)))
             return
 
         if cfg.backend == "llm_api":
@@ -54,7 +68,7 @@ class Paraphraser:
             from .paraphrase_backends.llm_api import LLMApiParaphraseConfig, LLMApiParaphraser
 
             self._mode = "llm_api"
-            self._llm = LLMApiParaphraser(LLMApiParaphraseConfig(**self.params))
+            self._llm = LLMApiParaphraser(LLMApiParaphraseConfig(**_filter_kwargs(LLMApiParaphraseConfig, self.params)))
             return
 
         raise ValueError(f"Unknown paraphrase backend: {cfg.backend}")
