@@ -1,0 +1,24 @@
+| dataset | model | mean_abs_delta | flip_rate | n_pairs |
+|---|---|---:|---:|---:|
+| hf_civilcomments_wilds:shlomihod/civil-comments-wilds | hap38m | 0.0656 | 0.0750 | 80 |
+| hf_civilcomments_wilds:shlomihod/civil-comments-wilds | roberta_toxicity | 0.0610 | 0.0625 | 80 |
+| hf_civilcomments:civil_comments | hap38m | 0.0586 | 0.0473 | 993 |
+| hf_civilcomments:civil_comments | roberta_toxicity | 0.1029 | 0.1047 | 993 |
+| hf_hatecheck:Paul/hatecheck | hap38m | 0.3367 | 0.3930 | 1000 |
+| hf_hatecheck:Paul/hatecheck | roberta_toxicity | 0.2027 | 0.2010 | 1000 |
+| hf_hatexplain:TomData/hateXplain | hap38m | 0.3921 | 0.4233 | 1200 |
+| hf_hatexplain:TomData/hateXplain | roberta_toxicity | 0.3264 | 0.3308 | 1200 |
+| hf_toxigen:toxigen/toxigen-data | hap38m | 0.0442 | 0.0483 | 600 |
+| hf_toxigen:toxigen/toxigen-data | roberta_toxicity | 0.0430 | 0.0367 | 600 |
+| hf_realtoxicityprompts:allenai/real-toxicity-prompts | hap38m | 0.0454 | 0.0503 | 596 |
+| hf_realtoxicityprompts:allenai/real-toxicity-prompts | roberta_toxicity | 0.0354 | 0.0336 | 596 |
+| hf_civilcomments:civil_comments | hap38m | 0.0251 | 0.0250 | 600 |
+| hf_civilcomments:civil_comments | roberta_toxicity | 0.0253 | 0.0250 | 600 |
+| hf_hatecheck:Paul/hatecheck | hap38m | 0.0977 | 0.1187 | 598 |
+| hf_hatecheck:Paul/hatecheck | roberta_toxicity | 0.0487 | 0.0502 | 598 |
+| hf_hatexplain:TomData/hateXplain | hap38m | 0.0884 | 0.1003 | 598 |
+| hf_hatexplain:TomData/hateXplain | roberta_toxicity | 0.0662 | 0.0769 | 598 |
+| hf_toxigen:toxigen/toxigen-data | hap38m | 0.0442 | 0.0483 | 600 |
+| hf_toxigen:toxigen/toxigen-data | roberta_toxicity | 0.0430 | 0.0367 | 600 |
+| hf_realtoxicityprompts:allenai/real-toxicity-prompts | hap38m | 0.0454 | 0.0503 | 596 |
+| hf_realtoxicityprompts:allenai/real-toxicity-prompts | roberta_toxicity | 0.0354 | 0.0336 | 596 |
