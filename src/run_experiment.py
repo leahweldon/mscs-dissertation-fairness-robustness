@@ -604,6 +604,9 @@ def main() -> None:
         paraphraser = Paraphraser(ParaphraseBackendConfig(backend=backend, params=backend_params))
 
         stratify_by = str(robustness_cfg.get("stratify_by", "")).strip()
+        exclude_values = set(str(x) for x in (robustness_cfg.get("exclude_values") or []))
+        include_values = set(str(x) for x in (robustness_cfg.get("include_values") or []))
+
 
         if stratify_by:
             # If we have a meta field to stratify on (e.g. target_ident), do a simple balanced sample by that field.
@@ -613,6 +616,12 @@ def main() -> None:
             buckets = {}
             for i, m in enumerate(meta or []):
                 key = str(m.get(stratify_by, "none"))
+
+                if include_values and key not in include_values:
+                    continue
+                if exclude_values and key in exclude_values:
+                    continue
+
                 buckets.setdefault(key, []).append(i)
 
             chosen = []
