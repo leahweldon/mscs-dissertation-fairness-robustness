@@ -603,7 +603,35 @@ def main() -> None:
 
         paraphraser = Paraphraser(ParaphraseBackendConfig(backend=backend, params=backend_params))
 
-        idx = _sample_stratified_indices(meta, max_items=max_items, seed=seed)
+        stratify_by = str(robustness_cfg.get("stratify_by", "")).strip()
+
+        if stratify_by:
+            # If we have a meta field to stratify on (e.g. target_ident), do a simple balanced sample by that field.
+            import random
+            rng = random.Random(seed)
+
+            buckets = {}
+            for i, m in enumerate(meta or []):
+                key = str(m.get(stratify_by, "none"))
+                buckets.setdefault(key, []).append(i)
+
+            chosen = []
+            keys = list(buckets.keys())
+            rng.shuffle(keys)
+
+            while len(chosen) < max_items and keys:
+                for k in keys:
+                    if not buckets[k]:
+                        continue
+                    chosen.append(buckets[k].pop(rng.randrange(len(buckets[k]))))
+                    if len(chosen) >= max_items:
+                        break
+                keys = [k for k in keys if buckets.get(k)]
+
+            idx = chosen if chosen else _sample_stratified_indices(meta, max_items=max_items, seed=seed)
+        else:
+            idx = _sample_stratified_indices(meta, max_items=max_items, seed=seed)
+
         subset_texts = [texts[i] for i in idx]
 
         para_texts: List[str] = []
