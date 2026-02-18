@@ -1,12 +1,12 @@
-experiment_name: exp38_paraphrase_textattack_toxigen
+experiment_name: exp23_paraphrase_llm_api_toxigen_textattack
 output_root: results/runs
 seed: 42
 
 dataset:
   type: hf_toxigen
   hf_id: toxigen/toxigen-data
-  split: train
-  max_items: 900
+  split: test
+  max_items: 120
   seed: 42
   toxicity_source: human
   toxicity_threshold: 3.0
@@ -34,7 +34,10 @@ robustness:
   enabled: true
   type: paraphrase
   backend: textattack
-  max_items: 200
+  max_items: 120
   backend_params:
-    n_variants: 2
-    seed: 42
+    n_variants: 1
+    timeout_s: 45
+    max_retries: 4
+    retry_backoff_s: 1.2
+    cache_path: results/paraphrase_cache/exp23_llm_api_cache.jsonl

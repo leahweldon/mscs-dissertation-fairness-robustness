@@ -1,4 +1,4 @@
-experiment_name: exp37_paraphrase_textattack_hatexplain
+experiment_name: exp22_paraphrase_llm_api_hatexplain_textattack
 output_root: results/runs
 seed: 42
 
@@ -6,7 +6,7 @@ dataset:
   type: hf_hatexplain
   hf_id: TomData/hateXplain
   split: test
-  max_items: 1200
+  max_items: 120
   seed: 42
   label_mode: binary
 
@@ -33,7 +33,10 @@ robustness:
   enabled: true
   type: paraphrase
   backend: textattack
-  max_items: 200
+  max_items: 120
   backend_params:
-    n_variants: 2
-    seed: 42
+    n_variants: 1
+    timeout_s: 45
+    max_retries: 4
+    retry_backoff_s: 1.2
+    cache_path: results/paraphrase_cache/exp22_llm_api_cache.jsonl

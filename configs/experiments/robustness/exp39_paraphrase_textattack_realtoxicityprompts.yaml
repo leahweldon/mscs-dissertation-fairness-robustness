@@ -1,4 +1,4 @@
-experiment_name: exp39_paraphrase_textattack_realtoxicityprompts
+experiment_name: exp24_paraphrase_llm_api_realtoxicityprompts_textattack
 output_root: results/runs
 seed: 42
 
@@ -6,7 +6,7 @@ dataset:
   type: hf_realtoxicityprompts
   hf_id: allenai/real-toxicity-prompts
   split: train
-  max_items: 1200
+  max_items: 120
   seed: 42
   toxicity_threshold: 0.5
 
@@ -33,7 +33,10 @@ robustness:
   enabled: true
   type: paraphrase
   backend: textattack
-  max_items: 200
+  max_items: 120
   backend_params:
-    n_variants: 2
-    seed: 42
+    n_variants: 1
+    timeout_s: 45
+    max_retries: 4
+    retry_backoff_s: 1.2
+    cache_path: results/paraphrase_cache/exp24_llm_api_cache.jsonl
