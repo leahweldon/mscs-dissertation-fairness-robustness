@@ -1,0 +1,7 @@
+file,cache,calls,input_tokens,output_tokens,cost_usd
+exp19_cost.md,results/paraphrase_cache/exp19_llm_api_cache_v2.jsonl,40,4618,5970,0.0043
+exp20_cost.md,results/paraphrase_cache/exp20_llm_api_cache_v2.jsonl,15,1743,3270,0.0022
+exp21_cost.md,results/paraphrase_cache/exp21_llm_api_cache_v2.jsonl,40,467,1066,0.0007
+exp22_cost.md,results/paraphrase_cache/exp22_llm_api_cache_v2.jsonl,40,1344,2893,0.0019
+exp23_cost.md,results/paraphrase_cache/exp23_llm_api_cache_v2.jsonl,40,992,2117,0.0014
+exp24_cost.md,results/paraphrase_cache/exp24_llm_api_cache_v2.jsonl,39,573,1352,0.0009
