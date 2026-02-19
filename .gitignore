@@ -43,3 +43,8 @@ data/generated/
 .nltk_data/
 .secrets/
 results/paraphrase_cache/
+
+# local scratch CSV dumps
+civilcomments.csv
+hatecheck.csv
+realtoxicity.csv
