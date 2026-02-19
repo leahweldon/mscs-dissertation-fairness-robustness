@@ -11,6 +11,31 @@ from typing import Dict, List, Optional, Any
 
 import requests
 
+def _extract_openai_usage(data: dict) -> tuple[int, int, int]:
+    """
+    Extract token usage if the API response includes it.
+
+    Supports common shapes:
+      - responses API: {"usage": {"input_tokens": ..., "output_tokens": ..., "total_tokens": ...}}
+      - chat completions: {"usage": {"prompt_tokens": ..., "completion_tokens": ..., "total_tokens": ...}}
+    """
+    usage = data.get("usage") or {}
+
+    in_tok = usage.get("input_tokens")
+    out_tok = usage.get("output_tokens")
+
+    if in_tok is None:
+        in_tok = usage.get("prompt_tokens")
+    if out_tok is None:
+        out_tok = usage.get("completion_tokens")
+
+    total = usage.get("total_tokens")
+    if total is None and in_tok is not None and out_tok is not None:
+        total = int(in_tok) + int(out_tok)
+
+    return int(in_tok or 0), int(out_tok or 0), int(total or 0)
+
+
 
 @dataclass(frozen=True)
 class LLMApiParaphraseConfig:
@@ -75,11 +100,11 @@ class LLMApiParaphraser:
     def _cache_key(self, text: str) -> str:
         payload = f"{self.cfg.model}|{self.cfg.temperature}|{self.cfg.n_variants}|{text}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-
-    def _write_cache_line(self, key: str, paras: List[str]) -> None:
+    def _write_cache_line(self, key: str, paras: List[str], text: str) -> None:
         if not self.cache_path:
             return
-        rec = {"key": key, "paraphrases": paras}
+        rec = {"key": key, "paraphrases": paras, "text": str(text)}
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         with self.cache_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
@@ -112,6 +137,7 @@ class LLMApiParaphraser:
         return t.startswith("{") and not t.endswith("}")
 
     def _call_openai(self, text: str, max_output_tokens: int) -> List[str]:
+        text = text
         system = (
             "You rewrite text while keeping the meaning as close as possible. "
             "Return ONLY valid JSON, nothing else."
@@ -152,7 +178,9 @@ class LLMApiParaphraser:
         )
         resp.raise_for_status()
         data = resp.json()
+        in_tok, out_tok, total_tok = _extract_openai_usage(data)
 
+        in_tok, out_tok, total_tok = _extract_openai_usage(data)
         content = ""
         try:
             content = data["choices"][0]["message"]["content"]
@@ -190,7 +218,7 @@ class LLMApiParaphraser:
                 paras = self._call_openai(text, max_output_tokens=max_out)
                 if paras:
                     self._cache[key] = paras
-                    self._write_cache_line(key, paras)
+                    self._write_cache_line(key, paras, text)
                 return paras
             except Exception as e:
                 last_err = str(e)
