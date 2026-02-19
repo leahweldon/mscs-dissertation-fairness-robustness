@@ -49,3 +49,6 @@ civilcomments.csv
 hatecheck.csv
 realtoxicity.csv
 docs/analysis/detoxify_fp_group_rowids.csv
+
+# local scratch
+/docs/analysis/detoxify_fp_group_rowids.csv
