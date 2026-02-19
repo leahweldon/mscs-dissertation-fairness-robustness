@@ -39,4 +39,4 @@ robustness:
     max_output_tokens: 900
     max_retries: 4
     retry_backoff_s: 1.2
-    cache_path: results/paraphrase_cache/exp22_llm_api_cache.jsonl
+    cache_path: results/paraphrase_cache/exp22_paraphrase_llm_api_hatexplain.jsonl

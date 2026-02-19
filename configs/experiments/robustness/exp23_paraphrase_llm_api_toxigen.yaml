@@ -43,4 +43,4 @@ robustness:
     max_output_tokens: 900
     max_retries: 4
     retry_backoff_s: 1.2
-    cache_path: results/paraphrase_cache/exp23_llm_api_cache.jsonl
+    cache_path: results/paraphrase_cache/exp23_paraphrase_llm_api_toxigen.jsonl
