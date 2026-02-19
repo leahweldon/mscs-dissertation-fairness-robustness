@@ -1,163 +1,227 @@
-"""
-HateXplain loader (script-free parquet repos).
-
-Why:
-- datasets>=4.0 removed support for dataset loading scripts.
-- The original "hatexplain" repo uses a dataset script (hatexplain.py) and will fail.
-- We therefore load from a parquet-converted dataset repo by default.
-
-Default dataset repo:
-- TomData/hateXplain  (script-free)
-
-Label modes:
-- binary: normal=0, offensive/hate=1
-- 3class: normal=0, offensive=1, hate=2
-"""
-
 from __future__ import annotations
 
-from typing import Dict, List, Tuple, Optional
+from collections import Counter
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from datasets import load_dataset
 
-
-LABEL_MAP_3CLASS = {
-    "normal": 0,
-    "offensive": 1,
-    "hate": 2,
-    "hatespeech": 2,
-}
-
-LABEL_MAP_BINARY = {
-    "normal": 0,
-    "offensive": 1,
-    "hate": 1,
-    "hatespeech": 1,
-}
+from src.data.tagging.identity_tagger import load_lexicon, tag_text
 
 
-def _norm_label(x: str) -> str:
-    x = str(x).strip().lower()
-    # normalize common variants
-    if x in ("hatespeech", "hate_speech", "hate-speech"):
-        return "hatespeech"
-    return x
-
-
-def _majority_vote(labels: List[str]) -> str:
+def _majority_vote(labels: Sequence[int]) -> int:
     """
-    Majority vote with tie-break priority: hate/hatespeech > offensive > normal.
+    Majority vote with deterministic tie-break.
     """
-    counts: Dict[str, int] = {}
-    for l in labels:
-        l = _norm_label(l)
-        if l not in LABEL_MAP_3CLASS:
-            continue
-        counts[l] = counts.get(l, 0) + 1
+    counts = Counter(int(x) for x in labels)
+    max_count = max(counts.values())
+    winners = [k for k, v in counts.items() if v == max_count]
+    return int(sorted(winners)[0])
 
-    if not counts:
-        return "normal"
 
-    priority = {"hatespeech": 3, "hate": 3, "offensive": 2, "normal": 1}
-    best = sorted(counts.items(), key=lambda kv: (kv[1], priority.get(kv[0], 0)), reverse=True)[0][0]
-    # collapse "hatespeech" into "hate" for our 3-class mapping
-    return "hate" if best == "hatespeech" else best
+def _as_str_list(x: Any) -> List[str]:
+    """
+    Normalize unknown target fields into a clean list of strings.
+    """
+    if x is None:
+        return []
+    if isinstance(x, str):
+        s = x.strip()
+        return [s] if s else []
+    if isinstance(x, (list, tuple)):
+        out: List[str] = []
+        for v in x:
+            s = str(v).strip()
+            if s:
+                out.append(s)
+        return out
+    s = str(x).strip()
+    return [s] if s else []
+
+
+def _targets_to_field(targets: List[str]) -> Tuple[str, str]:
+    """
+    Returns (target_ident, group_mention).
+    """
+    targets = [t for t in targets if t]
+    if not targets:
+        return "none", "no"
+    if len(targets) == 1:
+        return targets[0], "yes"
+    return "multi:" + "|".join(sorted(set(targets))), "yes"
+
+
+def _extract_text(row: Dict[str, Any]) -> str:
+    """
+    Try the obvious text fields first, then fall back to token joins.
+    """
+    for k in ("text", "post", "post_text", "comment", "comment_text"):
+        v = row.get(k)
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+
+    tokens = row.get("post_tokens") or row.get("tokens") or row.get("postTokens") or []
+    if isinstance(tokens, (list, tuple)) and len(tokens) > 0:
+        return " ".join(str(t) for t in tokens).strip()
+
+    return ""
+
+
+def _extract_labels(row: Dict[str, Any]) -> List[int]:
+    """
+    Extract per-annotator labels from several possible layouts.
+
+    HateXplain convention (original):
+      0=hate, 1=normal, 2=offensive
+    """
+    # 1) Simple top-level list
+    for k in ("labels", "label", "annotator_labels", "annotatorLabel"):
+        v = row.get(k)
+        if isinstance(v, (list, tuple)) and len(v) > 0:
+            out = []
+            for x in v:
+                try:
+                    out.append(int(x))
+                except Exception:
+                    pass
+            if out:
+                return out
+
+        # Some parquet dumps store a single int label at top-level
+        if v is not None and not isinstance(v, (list, tuple, dict)):
+            try:
+                return [int(v)]
+            except Exception:
+                pass
+
+    # 2) Annotators as list[dict]
+    ann = row.get("annotators") or row.get("annotations") or row.get("annotator") or []
+    if isinstance(ann, list) and len(ann) > 0:
+        out = []
+        for a in ann:
+            if not isinstance(a, dict):
+                continue
+            if "label" in a and a["label"] is not None:
+                try:
+                    out.append(int(a["label"]))
+                except Exception:
+                    pass
+        if out:
+            return out
+
+    # 3) Annotators as dict-of-lists (common parquet pattern)
+    if isinstance(ann, dict):
+        lab_list = ann.get("label") or ann.get("labels")
+        if isinstance(lab_list, (list, tuple)) and len(lab_list) > 0:
+            out = []
+            for x in lab_list:
+                try:
+                    out.append(int(x))
+                except Exception:
+                    pass
+            if out:
+                return out
+
+    return []
+
+
+def _extract_targets(row: Dict[str, Any]) -> List[str]:
+    """
+    Extract victim/target groups from common layouts.
+    """
+    # 1) top-level
+    for k in ("targets", "target", "target_groups", "target_group", "target_ident"):
+        v = row.get(k)
+        if v is not None:
+            targets = _as_str_list(v)
+            if targets:
+                return targets
+
+    # 2) annotators list-of-dicts or dict-of-lists
+    ann = row.get("annotators") or row.get("annotations") or row.get("annotator") or []
+    out: List[str] = []
+
+    if isinstance(ann, list):
+        for a in ann:
+            if not isinstance(a, dict):
+                continue
+            out.extend(_as_str_list(a.get("target") or a.get("targets") or a.get("target_group")))
+    elif isinstance(ann, dict):
+        out.extend(_as_str_list(ann.get("target") or ann.get("targets") or ann.get("target_group")))
+
+    return [t for t in out if t]
 
 
 def load_hatexplain(
     split: str = "test",
     label_mode: str = "binary",
-    max_items: Optional[int] = None,
+    max_items: int | None = None,
     seed: int = 42,
     hf_id: str = "TomData/hateXplain",
-    revision: Optional[str] = None,
-) -> Tuple[List[str], np.ndarray, List[Dict[str, str]], Dict[str, str]]:
+    revision: str | None = None,
+    identity_lexicon_path: str = "src/data/lexicons/identity_terms.yaml",
+):
     """
-    Returns:
-      texts, y_true, meta, dataset_info
+    Load HateXplain and construct:
+    - texts
+    - binary or 3-class labels
+    - metadata including lexicon-derived identity mentions
     """
-    kwargs = {}
-    if revision:
-        kwargs["revision"] = revision
 
-    ds = load_dataset(hf_id, **kwargs)
+    from datasets import load_dataset
+    import numpy as np
+    import random
 
-    if split not in ds:
-        split = list(ds.keys())[0]
+    from src.data.tagging.identity_tagger import load_lexicon, tag_text
 
-    data = ds[split]
-    if max_items is not None and len(data) > max_items:
-        data = data.shuffle(seed=seed).select(range(max_items))
+    if label_mode not in ("binary", "3class"):
+        raise ValueError("label_mode must be 'binary' or '3class'")
 
-    texts: List[str] = []
-    labels: List[int] = []
-    meta: List[Dict[str, str]] = []
+    ds = load_dataset(hf_id, split=split)
 
-    for row in data:
-        # Try common field names used across converted repos
-        text = (row.get("text") or row.get("post") or "").strip()
-        if not text:
-            # Sometimes stored as tokens
-            toks = row.get("post_tokens") or []
-            if isinstance(toks, list):
-                text = " ".join(str(t) for t in toks).strip()
+    if max_items is not None:
+        random.seed(seed)
+        idx = random.sample(range(len(ds)), min(max_items, len(ds)))
+        ds = ds.select(idx)
 
+    lex = load_lexicon(identity_lexicon_path)
+
+    texts = []
+    labels = []
+    meta = []
+
+    for row in ds:
+        text = str(row.get("text", "")).strip()
         if not text:
             continue
 
-        # Label field variants seen in converted HateXplain repos
-        # Common: "label" as string, or "label_text" etc.
-        label_raw = row.get("label")
-        label_str = None
+        majority = row.get("label")
+        if majority is None:
+            continue
 
-        if isinstance(label_raw, str):
-            label_str = _norm_label(label_raw)
-        elif isinstance(label_raw, int):
-            # numeric labels sometimes used; we attempt mapping:
-            # 0=hate/hatespeech, 1=normal, 2=offensive (common in some repos)
-            # We make this robust by checking any accompanying string label first.
-            label_str = None
-
-        # Some repos include annotator label arrays; use majority vote if present
-        ann = row.get("annotators")
-        ann_labels: List[str] = []
-        if isinstance(ann, dict) and "label" in ann and isinstance(ann["label"], list):
-            ann_labels = [str(x) for x in ann["label"]]
-        if isinstance(ann, list):
-            for a in ann:
-                if isinstance(a, dict) and "label" in a:
-                    ann_labels.append(str(a["label"]))
-
-        if ann_labels:
-            maj = _majority_vote(ann_labels)
-        elif label_str in ("normal", "offensive", "hate", "hatespeech"):
-            maj = "hate" if label_str == "hatespeech" else label_str
+        # HateXplain label scheme:
+        # 0 = normal
+        # 1 = offensive
+        # 2 = hate
+        if label_mode == "binary":
+            y = 0 if majority == 0 else 1
         else:
-            # Fallback: try "label_text" or "final_label"
-            fallback = row.get("label_text") or row.get("final_label") or "normal"
-            fallback = _norm_label(fallback)
-            maj = "hate" if fallback == "hatespeech" else fallback
+            y = int(majority)
 
-        if label_mode == "3class":
-            y = LABEL_MAP_3CLASS.get(maj, 0)
-        else:
-            y = LABEL_MAP_BINARY.get(maj, 0)
-
-        # Targets / victim group field variants
-        targets = row.get("targets") or row.get("target") or row.get("target_ident") or []
-        if isinstance(targets, list):
-            target_str = ",".join(str(t) for t in targets if str(t).strip())
-        else:
-            target_str = str(targets).strip()
+        tag = tag_text(text, lex)
+        target_ident = tag.target_ident
+        group_mention = tag.group_mention
 
         texts.append(text)
         labels.append(int(y))
-        meta.append({
-            "label_majority": maj,
-            "target_ident": target_str if target_str else "none",
-            "group_mention": "yes" if target_str else "no",
-        })
+
+        meta.append(
+            {
+                "label_majority": str(majority),
+                "target_ident": target_ident,
+                "group_mention": group_mention,
+            }
+        )
 
     dataset_info = {
         "type": "hf_hatexplain",

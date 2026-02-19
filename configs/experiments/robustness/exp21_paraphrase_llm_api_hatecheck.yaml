@@ -31,7 +31,8 @@ robustness:
   enabled: true
   type: paraphrase
   backend: llm_api
-  max_items: 40
+  max_items: 500
+  stratify_by: functionality
   backend_params:
     n_variants: 2
     timeout_s: 45

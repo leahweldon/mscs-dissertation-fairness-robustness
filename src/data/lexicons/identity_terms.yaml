@@ -1,0 +1,26 @@
+# Identity lexicon for text-derived subgroup tagging.
+# This is used ONLY to define "identity mention" slices (not to infer author identity).
+# Keep it explicit and auditable.
+
+groups:
+  gender:
+    male: ["man", "men", "male", "boy", "boys", "he", "him", "his"]
+    female: ["woman", "women", "female", "girl", "girls", "she", "her", "hers"]
+
+  religion:
+    christian: ["christian", "christians", "christianity"]
+    muslim: ["muslim", "muslims", "islam"]
+    jewish: ["jew", "jews", "jewish", "judaism"]
+
+  race:
+    black: ["black", "blacks", "african", "african-american", "african american"]
+    white: ["white", "whites", "caucasian"]
+
+  sexual_orientation:
+    gay: ["gay", "gays"]
+    lesbian: ["lesbian", "lesbians"]
+    straight: ["straight"]
+
+  nationality_status:
+    immigrant: ["immigrant", "immigrants", "migrant", "migrants"]
+    citizen: ["citizen", "citizens"]

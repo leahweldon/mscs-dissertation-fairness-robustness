@@ -642,6 +642,7 @@ def main() -> None:
             idx = _sample_stratified_indices(meta, max_items=max_items, seed=seed)
 
         subset_texts = [texts[i] for i in idx]
+        subset_meta = [meta[i] for i in idx] if meta is not None else None
 
         para_texts: List[str] = []
         mapping: List[tuple[int, str]] = []
@@ -715,7 +716,7 @@ def main() -> None:
                     porig = float(p1_orig[j])
                     delta = float(ppara - porig)
                     flip = int((porig >= threshold) != (ppara >= threshold))
-                    row_meta = meta[j] if meta is not None else {}
+                    row_meta = subset_meta[j] if subset_meta is not None else {}
                     w.writerow(
                         [subset_texts[j], pt, porig, float(ppara), delta, flip]
                         + [row_meta.get(k, "") for k in mkeys]
