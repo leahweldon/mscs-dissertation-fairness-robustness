@@ -48,3 +48,4 @@ results/paraphrase_cache/
 civilcomments.csv
 hatecheck.csv
 realtoxicity.csv
+docs/analysis/detoxify_fp_group_rowids.csv
