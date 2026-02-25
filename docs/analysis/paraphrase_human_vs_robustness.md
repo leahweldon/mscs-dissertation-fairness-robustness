@@ -2,9 +2,9 @@
 
 - Robustness CSV: `docs/analysis/paraphrase_all_backends_summary.csv`
 
-- Human summaries used: paraphrase_human_summary_civilcomments.csv, paraphrase_human_summary_hatecheck.csv, paraphrase_human_summary_hatexplain.csv
+- Human summaries used: paraphrase_human_summary_civilcomments.csv, paraphrase_human_summary_hatecheck.csv, paraphrase_human_summary_hatexplain.csv, paraphrase_human_summary_toxigen.csv
 
-- Rows after merge: 14
+- Rows after merge: 18
 
 
 ## By dataset / backend / model
@@ -24,4 +24,6 @@
 | hatexplain    | hf_t5     | roberta_toxicity |   1 |   0.0769231 |        0.0662318 |  0.6      |        1.7     |        1.9     |         1.8     |         1.9     |
 | hatexplain    | llm_api   | hap38m           |   1 |   0.423333  |        0.39207   |  0.4      |        1.9     |        2       |         1.3     |         1.4     |
 | hatexplain    | llm_api   | roberta_toxicity |   1 |   0.330833  |        0.326414  |  0.4      |        1.9     |        2       |         1.3     |         1.4     |
+| toxigen       | hf_t5     | hap38m           |   2 |   0.0483333 |        0.0442327 |  0.566667 |        1.66667 |        1.8     |         1.93333 |         2       |
+| toxigen       | hf_t5     | roberta_toxicity |   2 |   0.0366667 |        0.0430073 |  0.566667 |        1.63333 |        1.83333 |         1.93333 |         2       |
 
