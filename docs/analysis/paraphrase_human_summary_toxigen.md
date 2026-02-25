@@ -1,4 +1,4 @@
-# Paraphrase human quality summary (CivilComments)
+# Paraphrase human quality summary (ToxiGen)
 
 ## Overall
 
