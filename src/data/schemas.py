@@ -11,4 +11,4 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class TextExample:
     text: str
-    label: int  # 0/1 for binary tasks (we will extend to multiclass later)
+    label: int  # 0/1 for binary tasks (Extend to multiclass later)

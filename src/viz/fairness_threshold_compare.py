@@ -36,7 +36,7 @@ def main() -> None:
 
     thr = extract(a, "threshold")
 
-    # Use worst-group + gap curves (most report-ready story)
+    # Use worst-group + gap curves
     a_wfpr = extract(a, "worst_fpr")
     b_wfpr = extract(b, "worst_fpr")
     a_wfnr = extract(a, "worst_fnr")

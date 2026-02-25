@@ -68,7 +68,7 @@ def main() -> None:
     ap.add_argument("--max_length", type=int, default=256)
     ap.add_argument("--activation", default="sigmoid")
 
-    # New: stratified sampling controls
+    # Stratified sampling controls
     ap.add_argument("--stratify_col", default=None, help="Column in preds file to stratify sample by (e.g., target_ident)")
     ap.add_argument("--min_per_group", type=int, default=60, help="Minimum samples per group if available")
     ap.add_argument("--include_none", action="store_true", help="Include target_ident=none in stratified sample")

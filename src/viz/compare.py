@@ -36,8 +36,7 @@ def plot_model_comparison(run_dir: Path, model_metrics: List[Dict[str, Any]]) ->
     """
     names = [m["model_name"] for m in model_metrics]
 
-    # Keep it simple: four small bar charts in one figure
-    # (We avoid fancy styling; default matplotlib is fine and consistent)
+    # Four small bar charts in one figure
     fig = plt.figure(figsize=(10, 6))
 
     metrics = [

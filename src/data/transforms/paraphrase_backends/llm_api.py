@@ -94,7 +94,7 @@ class LLMApiParaphraser:
                     if key and isinstance(paras, list):
                         self._cache[key] = [str(p) for p in paras if str(p).strip()]
         except Exception:
-            # Cache is a convenience. If it breaks, we can regenerate.
+            # Cache is a convenience, if it breaks, we can regenerate.
             self._cache = {}
 
     def _cache_key(self, text: str) -> str:
@@ -161,7 +161,7 @@ class LLMApiParaphraser:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-            # This strongly nudges strict JSON for supported models.
+            # Strongly nudges strict JSON for supported models.
             "response_format": {"type": "json_object"},
         }
 
