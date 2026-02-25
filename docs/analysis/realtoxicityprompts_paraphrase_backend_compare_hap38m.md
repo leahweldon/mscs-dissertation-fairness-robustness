@@ -4,10 +4,10 @@
 
 | slice | llm_api |
 |---|---|
-|  | 0.1125 |
+|  | 0.0641 |
 
 ## mean_abs_delta (average |Δ p(toxic)|)
 
 | slice | llm_api |
 |---|---|
-|  | 0.1182 |
+|  | 0.0823 |
