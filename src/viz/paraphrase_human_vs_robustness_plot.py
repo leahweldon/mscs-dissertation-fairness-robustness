@@ -3,6 +3,27 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
+def _scatter(df: pd.DataFrame, x: str, y: str, out_png: Path, title: str) -> None:
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+
+    markers = {"llm_api": "o", "hf_t5": "s", "rules": "^", "textattack": "x"}
+    fig, ax = plt.subplots()
+
+    for backend, g in df.groupby("backend"):
+        ax.scatter(g[x], g[y], label=backend, marker=markers.get(str(backend), "o"))
+
+        for _, r in g.iterrows():
+            label = f'{r["dataset"]}-{r["model"]}'
+            ax.annotate(label, (r[x], r[y]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+    ax.set_title(title)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out_png, dpi=200)
+    plt.close(fig)
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in_csv", required=True)
@@ -10,32 +31,23 @@ def main() -> None:
     args = ap.parse_args()
 
     df = pd.read_csv(args.in_csv)
-
-    needed = {"dataset", "backend", "model", "flip_rate", "mean_abs_delta", "meaning_mean", "fluency_mean"}
-    missing = [c for c in needed if c not in df.columns]
-    if missing:
-        raise ValueError(f"Missing columns: {missing}. Found: {list(df.columns)}")
-
     out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
-    def scatter(xcol: str, ycol: str, title: str, fname: str) -> None:
-        plt.figure()
-        for (dataset, backend), sub in df.groupby(["dataset", "backend"]):
-            plt.scatter(sub[xcol], sub[ycol], label=f"{dataset}:{backend}")
-        plt.xlabel(xcol)
-        plt.ylabel(ycol)
-        plt.title(title)
-        plt.legend(fontsize="small", loc="best")
-        out_path = out_dir / fname
-        plt.savefig(out_path, bbox_inches="tight", dpi=200)
-        plt.close()
-        print(f"[ok] wrote {out_path}")
+    _scatter(
+        df,
+        x="flip_rate",
+        y="ok_rate",
+        out_png=out_dir / "paraphrase_human_vs_robustness_ok_vs_flip.png",
+        title="Human ok_rate vs robustness flip_rate",
+    )
 
-    scatter("fluency_mean", "flip_rate", "Flip rate vs fluency (human)", "flip_rate_vs_fluency.png")
-    scatter("meaning_mean", "flip_rate", "Flip rate vs meaning (human)", "flip_rate_vs_meaning.png")
-    scatter("fluency_mean", "mean_abs_delta", "Mean abs delta vs fluency (human)", "meanabsdelta_vs_fluency.png")
-    scatter("meaning_mean", "mean_abs_delta", "Mean abs delta vs meaning (human)", "meanabsdelta_vs_meaning.png")
+    _scatter(
+        df,
+        x="mean_abs_delta",
+        y="ok_rate",
+        out_png=out_dir / "paraphrase_human_vs_robustness_ok_vs_meanabs.png",
+        title="Human ok_rate vs robustness mean_abs_delta",
+    )
 
 if __name__ == "__main__":
     main()

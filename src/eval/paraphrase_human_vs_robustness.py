@@ -1,11 +1,31 @@
 import argparse
 from pathlib import Path
-import re
 import pandas as pd
 
-def _dataset_from_path(p: Path) -> str:
-    name = p.stem.lower()
-    m = re.search(r"paraphrase_human_summary_(.+)$", name)
+DATASET_MAP = {
+    "hf_civilcomments": "civilcomments",
+    "hf_civilcomments_wilds": "civilcomments",
+    "hf_hatecheck": "hatecheck",
+    "hf_hatexplain": "hatexplain",
+    "hf_toxigen": "toxigen",
+    "hf_realtoxicityprompts": "realtoxicityprompts",
+    "civilcomments": "civilcomments",
+    "hatecheck": "hatecheck",
+    "hatexplain": "hatexplain",
+    "toxigen": "toxigen",
+    "realtoxicityprompts": "realtoxicityprompts",
+}
+
+def _dataset_from_human_summary_filename(path: str) -> str:
+    name = Path(path).name.lower()
+    name = name.replace("paraphrase_human_summary_", "")
+    name = name.replace(".csv", "")
+    return name
+
+def _canon_dataset(x: str) -> str:
+    x = str(x).strip().lower()
+    base = x.split(":", 1)[0]
+    return DATASET_MAP.get(base, DATASET_MAP.get(x, base))
     if m:
         return m.group(1)
     return name
@@ -19,7 +39,7 @@ def _load_human_summary(p: Path) -> pd.DataFrame:
         raise ValueError(f"{p}: missing columns. Expected at least {sorted(needed)}. Found {list(df.columns)}")
 
     out = df[list(needed)].copy()
-    out["dataset"] = _dataset_from_path(p)
+    out["dataset"] = _canon_dataset(_dataset_from_human_summary_filename(p))
     return out
 
 def _normalize_backend(x: str) -> str:
@@ -43,7 +63,7 @@ def main() -> None:
         raise ValueError(f"robust_csv missing {sorted(needed_r)}. Found {list(robust.columns)}")
 
     robust = robust[list(needed_r)].copy()
-    robust["dataset"] = robust["dataset"].astype(str).str.lower().str.strip()
+    robust["dataset"] = robust["dataset"].astype(str).map(_canon_dataset)
     robust["backend"] = robust["backend"].map(_normalize_backend)
     robust["model"] = robust["model"].astype(str).str.strip()
 
