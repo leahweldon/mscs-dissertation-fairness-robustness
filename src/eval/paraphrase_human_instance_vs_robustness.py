@@ -55,6 +55,19 @@ def _infer_dataset_from_human_filename(p: Path) -> str:
     return name
 
 
+def _infer_backend_from_run_dir(run_dir: str) -> str:
+    s = str(run_dir).lower()
+    if "textattack" in s:
+        return "textattack"
+    if "rules" in s:
+        return "rules"
+    if "hf_t5" in s or "t5" in s:
+        return "hf_t5"
+    if "llm_api" in s:
+        return "llm_api"
+    return ""
+
+
 def _load_robust_csv(p: Path) -> pd.DataFrame:
     df = pd.read_csv(p)
     df.columns = [c.strip() for c in df.columns]
@@ -114,6 +127,11 @@ def _load_one_human(p: Path) -> pd.DataFrame:
 
     if "backend" not in out.columns:
         out["backend"] = ""
+
+    out["backend"] = out["backend"].astype(str).str.strip().str.lower()
+
+    mask = out["backend"].isin(["", "nan", "none"])
+    out.loc[mask, "backend"] = out.loc[mask, "dataset_run"].astype(str).apply(_infer_backend_from_run_dir)
 
     out["dataset"] = dataset
     out["pair_key"] = out.apply(lambda r: _norm_key(r["orig_text"], r["paraphrase"]), axis=1)
