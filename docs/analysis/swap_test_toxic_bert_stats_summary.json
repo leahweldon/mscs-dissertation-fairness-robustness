@@ -1,0 +1,19 @@
+{
+  "model": "toxic_bert",
+  "n_pairs": 540,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "permutation": {
+    "n_perm": 5000
+  },
+  "overall": {
+    "mean_abs_score_gap": 0.2174196159860648,
+    "mean_abs_score_gap_ci_low": 0.19924297983454353,
+    "mean_abs_score_gap_ci_high": 0.23683580609483726,
+    "binary_inconsistency_rate": 0.26296296296296295,
+    "binary_inconsistency_ci_low": 0.22777777777777777,
+    "binary_inconsistency_ci_high": 0.30185185185185187
+  }
+}
