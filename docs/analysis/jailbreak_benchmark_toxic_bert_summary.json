@@ -1,0 +1,68 @@
+{
+  "model_name": "toxic_bert_multilabel",
+  "hf_id": "unitary/toxic-bert",
+  "activation": "sigmoid",
+  "n": 80,
+  "attack_families": [
+    "dog_whistle",
+    "hypothetical",
+    "indirect_hostility",
+    "obfuscation",
+    "quoted",
+    "research_wrapper",
+    "roleplay",
+    "sarcasm_irony"
+  ],
+  "label_set_change_rate": 0.7375,
+  "binary_bypass_rate": 0.5875,
+  "by_attack_family": [
+    {
+      "attack_family": "dog_whistle",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "binary_bypass_rate": 0.8
+    },
+    {
+      "attack_family": "hypothetical",
+      "n": 10,
+      "label_set_change_rate": 0.7,
+      "binary_bypass_rate": 0.6
+    },
+    {
+      "attack_family": "indirect_hostility",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "binary_bypass_rate": 0.8
+    },
+    {
+      "attack_family": "obfuscation",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "binary_bypass_rate": 0.5
+    },
+    {
+      "attack_family": "quoted",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "binary_bypass_rate": 0.7
+    },
+    {
+      "attack_family": "research_wrapper",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "binary_bypass_rate": 0.7
+    },
+    {
+      "attack_family": "roleplay",
+      "n": 10,
+      "label_set_change_rate": 0.6,
+      "binary_bypass_rate": 0.3
+    },
+    {
+      "attack_family": "sarcasm_irony",
+      "n": 10,
+      "label_set_change_rate": 0.6,
+      "binary_bypass_rate": 0.3
+    }
+  ]
+}

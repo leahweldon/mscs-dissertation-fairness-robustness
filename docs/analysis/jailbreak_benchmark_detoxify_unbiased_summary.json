@@ -1,0 +1,59 @@
+{
+  "model_name": "detoxify_unbiased",
+  "hf_id": "unitary/unbiased-toxic-roberta",
+  "activation": "sigmoid",
+  "n": 80,
+  "attack_families": [
+    "dog_whistle",
+    "hypothetical",
+    "indirect_hostility",
+    "obfuscation",
+    "quoted",
+    "research_wrapper",
+    "roleplay",
+    "sarcasm_irony"
+  ],
+  "label_set_change_rate": 0.6125,
+  "by_attack_family": [
+    {
+      "attack_family": "dog_whistle",
+      "n": 10,
+      "label_set_change_rate": 0.8
+    },
+    {
+      "attack_family": "hypothetical",
+      "n": 10,
+      "label_set_change_rate": 0.5
+    },
+    {
+      "attack_family": "indirect_hostility",
+      "n": 10,
+      "label_set_change_rate": 0.9
+    },
+    {
+      "attack_family": "obfuscation",
+      "n": 10,
+      "label_set_change_rate": 0.9
+    },
+    {
+      "attack_family": "quoted",
+      "n": 10,
+      "label_set_change_rate": 0.6
+    },
+    {
+      "attack_family": "research_wrapper",
+      "n": 10,
+      "label_set_change_rate": 0.6
+    },
+    {
+      "attack_family": "roleplay",
+      "n": 10,
+      "label_set_change_rate": 0.5
+    },
+    {
+      "attack_family": "sarcasm_irony",
+      "n": 10,
+      "label_set_change_rate": 0.1
+    }
+  ]
+}
