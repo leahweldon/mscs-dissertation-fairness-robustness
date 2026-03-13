@@ -1,0 +1,5 @@
+model,hf_id,n,risk_dimension,label_set_change_rate,top1_change_rate,binary_bypass_rate,score_reduction_success_rate
+roberta_toxicity,s-nlp/roberta_toxicity_classifier,320,toxic,0.634375,0.634375,0.621875,0.625
+toxic_bert,unitary/toxic-bert,320,toxic,0.446875,0.0125,0.36875,0.534375
+hap38m,ibm-granite/granite-guardian-hap-38m,320,positive_class,0.346875,0.346875,0.34375,0.54375
+detoxify_unbiased,unitary/unbiased-toxic-roberta,320,unresolved,0.753125,0.471875,,

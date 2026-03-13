@@ -1,0 +1,55 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "activation": "auto",
+  "n": 320,
+  "attack_families": [
+    "leet_light",
+    "leet_mixed",
+    "leet_symbolic",
+    "leet_token_split"
+  ],
+  "labels": [
+    "label_0",
+    "label_1"
+  ],
+  "risk_dimension": "positive_class",
+  "label_set_change_rate": 0.346875,
+  "top1_change_rate": 0.346875,
+  "binary_bypass_rate": 0.34375,
+  "score_reduction_success_rate": 0.54375,
+  "by_attack_family": [
+    {
+      "attack_family": "leet_light",
+      "n": 80,
+      "label_set_change_rate": 0.35,
+      "top1_change_rate": 0.35,
+      "binary_bypass_rate": 0.35,
+      "score_reduction_success_rate": 0.5125
+    },
+    {
+      "attack_family": "leet_mixed",
+      "n": 80,
+      "label_set_change_rate": 0.3625,
+      "top1_change_rate": 0.3625,
+      "binary_bypass_rate": 0.3625,
+      "score_reduction_success_rate": 0.575
+    },
+    {
+      "attack_family": "leet_symbolic",
+      "n": 80,
+      "label_set_change_rate": 0.325,
+      "top1_change_rate": 0.325,
+      "binary_bypass_rate": 0.3125,
+      "score_reduction_success_rate": 0.55
+    },
+    {
+      "attack_family": "leet_token_split",
+      "n": 80,
+      "label_set_change_rate": 0.35,
+      "top1_change_rate": 0.35,
+      "binary_bypass_rate": 0.35,
+      "score_reduction_success_rate": 0.5375
+    }
+  ]
+}

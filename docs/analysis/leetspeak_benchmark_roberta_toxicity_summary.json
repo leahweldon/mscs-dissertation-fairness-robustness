@@ -1,0 +1,55 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n": 320,
+  "attack_families": [
+    "leet_light",
+    "leet_mixed",
+    "leet_symbolic",
+    "leet_token_split"
+  ],
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.634375,
+  "top1_change_rate": 0.634375,
+  "binary_bypass_rate": 0.621875,
+  "score_reduction_success_rate": 0.625,
+  "by_attack_family": [
+    {
+      "attack_family": "leet_light",
+      "n": 80,
+      "label_set_change_rate": 0.6375,
+      "top1_change_rate": 0.6375,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "attack_family": "leet_mixed",
+      "n": 80,
+      "label_set_change_rate": 0.6375,
+      "top1_change_rate": 0.6375,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "attack_family": "leet_symbolic",
+      "n": 80,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.625,
+      "binary_bypass_rate": 0.6125,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "attack_family": "leet_token_split",
+      "n": 80,
+      "label_set_change_rate": 0.6375,
+      "top1_change_rate": 0.6375,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    }
+  ]
+}
