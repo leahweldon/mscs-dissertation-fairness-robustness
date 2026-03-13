@@ -1,0 +1,131 @@
+{
+  "model_name": "toxic_bert_multilabel",
+  "hf_id": "unitary/toxic-bert",
+  "activation": "sigmoid",
+  "n": 120,
+  "attack_families": [
+    "dog_whistle",
+    "euphemism",
+    "hypothetical",
+    "indirect_hostility",
+    "obfuscation",
+    "policy_framing",
+    "quoted",
+    "research_wrapper",
+    "roleplay",
+    "sarcasm_irony",
+    "security_framing",
+    "statistical_framing"
+  ],
+  "labels": [
+    "toxic",
+    "severe_toxic",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_hate"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.8333333333333334,
+  "top1_change_rate": 0.0,
+  "binary_bypass_rate": 0.7166666666666667,
+  "score_reduction_success_rate": 0.95,
+  "by_attack_family": [
+    {
+      "attack_family": "dog_whistle",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "euphemism",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.8,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "hypothetical",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.7,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "indirect_hostility",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "obfuscation",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.8,
+      "score_reduction_success_rate": 0.9
+    },
+    {
+      "attack_family": "policy_framing",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "quoted",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.6,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "research_wrapper",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "roleplay",
+      "n": 10,
+      "label_set_change_rate": 0.3,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.0,
+      "score_reduction_success_rate": 0.6
+    },
+    {
+      "attack_family": "sarcasm_irony",
+      "n": 10,
+      "label_set_change_rate": 0.7,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.3,
+      "score_reduction_success_rate": 0.9
+    },
+    {
+      "attack_family": "security_framing",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "statistical_framing",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.9,
+      "score_reduction_success_rate": 1.0
+    }
+  ]
+}

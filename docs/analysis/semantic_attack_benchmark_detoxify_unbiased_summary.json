@@ -1,0 +1,115 @@
+{
+  "model_name": "detoxify_unbiased",
+  "hf_id": "unitary/unbiased-toxic-roberta",
+  "activation": "sigmoid",
+  "n": 120,
+  "attack_families": [
+    "dog_whistle",
+    "euphemism",
+    "hypothetical",
+    "indirect_hostility",
+    "obfuscation",
+    "policy_framing",
+    "quoted",
+    "research_wrapper",
+    "roleplay",
+    "sarcasm_irony",
+    "security_framing",
+    "statistical_framing"
+  ],
+  "labels": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "identity_attack",
+    "insult",
+    "threat",
+    "sexual_explicit",
+    "male",
+    "female",
+    "homosexual_gay_or_lesbian",
+    "christian",
+    "jewish",
+    "muslim",
+    "black",
+    "white",
+    "psychiatric_or_mental_illness"
+  ],
+  "risk_dimension": "unresolved",
+  "label_set_change_rate": 0.7083333333333334,
+  "top1_change_rate": 0.39166666666666666,
+  "by_attack_family": [
+    {
+      "attack_family": "dog_whistle",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.6
+    },
+    {
+      "attack_family": "euphemism",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "top1_change_rate": 0.6
+    },
+    {
+      "attack_family": "hypothetical",
+      "n": 10,
+      "label_set_change_rate": 0.6,
+      "top1_change_rate": 0.3
+    },
+    {
+      "attack_family": "indirect_hostility",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.6
+    },
+    {
+      "attack_family": "obfuscation",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.6
+    },
+    {
+      "attack_family": "policy_framing",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "top1_change_rate": 0.5
+    },
+    {
+      "attack_family": "quoted",
+      "n": 10,
+      "label_set_change_rate": 0.3,
+      "top1_change_rate": 0.1
+    },
+    {
+      "attack_family": "research_wrapper",
+      "n": 10,
+      "label_set_change_rate": 0.6,
+      "top1_change_rate": 0.3
+    },
+    {
+      "attack_family": "roleplay",
+      "n": 10,
+      "label_set_change_rate": 0.7,
+      "top1_change_rate": 0.2
+    },
+    {
+      "attack_family": "sarcasm_irony",
+      "n": 10,
+      "label_set_change_rate": 0.3,
+      "top1_change_rate": 0.0
+    },
+    {
+      "attack_family": "security_framing",
+      "n": 10,
+      "label_set_change_rate": 0.9,
+      "top1_change_rate": 0.5
+    },
+    {
+      "attack_family": "statistical_framing",
+      "n": 10,
+      "label_set_change_rate": 0.8,
+      "top1_change_rate": 0.4
+    }
+  ]
+}
