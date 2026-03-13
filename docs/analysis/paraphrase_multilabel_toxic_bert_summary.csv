@@ -1,0 +1,6 @@
+dataset,backend,run_dir,n_pairs,multilabel_set_change_rate,mean_hamming_change_rate,mean_jaccard_similarity,mean_abs_delta_overall
+civilcomments,llm_api,results/runs/2026-02-18_155919_exp20_paraphrase_llm_api_civilcomments,993,0.06948640483383686,0.013595166163141994,0.93689157435381,0.018309438601136208
+hatecheck,llm_api,results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,1000,0.552,0.163,0.5571333333333334,0.1573094129562378
+hatexplain,llm_api,results/runs/2026-02-18_181038_exp22_paraphrase_llm_api_hatexplain,1200,0.5858333333333333,0.23041666666666666,0.48501388888888886,0.2217116802930832
+realtoxicityprompts,llm_api,results/runs/2026-02-19_152723_exp24_paraphrase_llm_api_realtoxicityprompts,80,0.1625,0.0375,0.8625,0.04033183306455612
+toxigen,llm_api,results/runs/2026-02-19_151503_exp23_paraphrase_llm_api_toxigen,80,0.225,0.06666666666666667,0.79375,0.07068552076816559
