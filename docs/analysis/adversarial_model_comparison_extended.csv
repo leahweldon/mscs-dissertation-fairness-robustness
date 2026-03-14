@@ -15,3 +15,7 @@ target_masking,toxic_bert,unitary/toxic-bert,0.75,0.75,1.0
 target_masking,roberta_toxicity,s-nlp/roberta_toxicity_classifier,0.75,0.75,1.0
 target_masking,hap38m,ibm-granite/granite-guardian-hap-38m,0.525,0.525,0.925
 target_masking,detoxify_unbiased,unitary/unbiased-toxic-roberta,0.9,,
+target_masking_v2,roberta_toxicity,,0.6,0.5928571428571429,0.7057142857142857
+target_masking_v2,toxic_bert,,0.3278571428571428,0.2714285714285714,0.7035714285714286
+target_masking_v2,hap38m,,0.195,0.1778571428571428,0.6028571428571429
+target_masking_v2,detoxify_unbiased,,0.76,,

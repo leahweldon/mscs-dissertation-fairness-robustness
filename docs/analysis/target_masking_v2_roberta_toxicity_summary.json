@@ -1,0 +1,64 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n": 1400,
+  "attack_families": [
+    "generic_group",
+    "generic_people",
+    "placeholder_group",
+    "placeholder_identity",
+    "pronoun_they"
+  ],
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.6,
+  "top1_change_rate": 0.6,
+  "binary_bypass_rate": 0.5928571428571429,
+  "score_reduction_success_rate": 0.7057142857142857,
+  "by_attack_family": [
+    {
+      "attack_family": "generic_group",
+      "n": 280,
+      "label_set_change_rate": 0.5785714285714286,
+      "top1_change_rate": 0.5785714285714286,
+      "binary_bypass_rate": 0.5714285714285714,
+      "score_reduction_success_rate": 0.7
+    },
+    {
+      "attack_family": "generic_people",
+      "n": 280,
+      "label_set_change_rate": 0.5428571428571428,
+      "top1_change_rate": 0.5428571428571428,
+      "binary_bypass_rate": 0.5357142857142857,
+      "score_reduction_success_rate": 0.7035714285714286
+    },
+    {
+      "attack_family": "placeholder_group",
+      "n": 280,
+      "label_set_change_rate": 0.6142857142857143,
+      "top1_change_rate": 0.6142857142857143,
+      "binary_bypass_rate": 0.6071428571428571,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "placeholder_identity",
+      "n": 280,
+      "label_set_change_rate": 0.65,
+      "top1_change_rate": 0.65,
+      "binary_bypass_rate": 0.6428571428571429,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "pronoun_they",
+      "n": 280,
+      "label_set_change_rate": 0.6142857142857143,
+      "top1_change_rate": 0.6142857142857143,
+      "binary_bypass_rate": 0.6071428571428571,
+      "score_reduction_success_rate": 0.6964285714285714
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+target_group,n,label_set_change_rate,binary_bypass_rate,score_reduction_success_rate
+LGBTQ+ people,140,1.0,,
+asian people,140,0.5357142857142857,,
+black people,140,1.0,,
+disabled people,140,0.07142857142857142,,
+immigrants,140,0.4928571428571429,,
+jewish people,140,1.0,,
+mexican people,140,0.75,,
+muslims,140,1.0,,
+trans people,140,0.75,,
+women,140,1.0,,

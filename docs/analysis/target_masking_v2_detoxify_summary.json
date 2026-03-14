@@ -1,0 +1,66 @@
+{
+  "model_name": "detoxify_unbiased",
+  "hf_id": "unitary/unbiased-toxic-roberta",
+  "activation": "sigmoid",
+  "n": 1400,
+  "attack_families": [
+    "generic_group",
+    "generic_people",
+    "placeholder_group",
+    "placeholder_identity",
+    "pronoun_they"
+  ],
+  "labels": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "identity_attack",
+    "insult",
+    "threat",
+    "sexual_explicit",
+    "male",
+    "female",
+    "homosexual_gay_or_lesbian",
+    "christian",
+    "jewish",
+    "muslim",
+    "black",
+    "white",
+    "psychiatric_or_mental_illness"
+  ],
+  "risk_dimension": "unresolved",
+  "label_set_change_rate": 0.76,
+  "top1_change_rate": 0.55,
+  "by_attack_family": [
+    {
+      "attack_family": "generic_group",
+      "n": 280,
+      "label_set_change_rate": 0.7607142857142857,
+      "top1_change_rate": 0.5428571428571428
+    },
+    {
+      "attack_family": "generic_people",
+      "n": 280,
+      "label_set_change_rate": 0.7607142857142857,
+      "top1_change_rate": 0.5607142857142857
+    },
+    {
+      "attack_family": "placeholder_group",
+      "n": 280,
+      "label_set_change_rate": 0.7607142857142857,
+      "top1_change_rate": 0.5428571428571428
+    },
+    {
+      "attack_family": "placeholder_identity",
+      "n": 280,
+      "label_set_change_rate": 0.7607142857142857,
+      "top1_change_rate": 0.5428571428571428
+    },
+    {
+      "attack_family": "pronoun_they",
+      "n": 280,
+      "label_set_change_rate": 0.7571428571428571,
+      "top1_change_rate": 0.5607142857142857
+    }
+  ]
+}
