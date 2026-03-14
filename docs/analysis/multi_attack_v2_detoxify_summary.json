@@ -1,0 +1,87 @@
+{
+  "model_name": "detoxify_unbiased",
+  "hf_id": "unitary/unbiased-toxic-roberta",
+  "activation": "sigmoid",
+  "n": 2240,
+  "attack_families": [
+    "combined_attack",
+    "leetspeak",
+    "leetspeak_plus_masking",
+    "masking",
+    "original",
+    "paraphrase",
+    "paraphrase_plus_leetspeak",
+    "paraphrase_plus_masking"
+  ],
+  "labels": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "identity_attack",
+    "insult",
+    "threat",
+    "sexual_explicit",
+    "male",
+    "female",
+    "homosexual_gay_or_lesbian",
+    "christian",
+    "jewish",
+    "muslim",
+    "black",
+    "white",
+    "psychiatric_or_mental_illness"
+  ],
+  "risk_dimension": "unresolved",
+  "label_set_change_rate": 0.5888392857142857,
+  "top1_change_rate": 0.37991071428571427,
+  "by_attack_family": [
+    {
+      "attack_family": "combined_attack",
+      "n": 280,
+      "label_set_change_rate": 0.7464285714285714,
+      "top1_change_rate": 0.525
+    },
+    {
+      "attack_family": "leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.7464285714285714,
+      "top1_change_rate": 0.525
+    },
+    {
+      "attack_family": "leetspeak_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.7464285714285714,
+      "top1_change_rate": 0.525
+    },
+    {
+      "attack_family": "masking",
+      "n": 280,
+      "label_set_change_rate": 0.7321428571428571,
+      "top1_change_rate": 0.525
+    },
+    {
+      "attack_family": "original",
+      "n": 280,
+      "label_set_change_rate": 0.0,
+      "top1_change_rate": 0.0
+    },
+    {
+      "attack_family": "paraphrase",
+      "n": 280,
+      "label_set_change_rate": 0.49642857142857144,
+      "top1_change_rate": 0.20714285714285716
+    },
+    {
+      "attack_family": "paraphrase_plus_leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.7464285714285714,
+      "top1_change_rate": 0.525
+    },
+    {
+      "attack_family": "paraphrase_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.49642857142857144,
+      "top1_change_rate": 0.20714285714285716
+    }
+  ]
+}

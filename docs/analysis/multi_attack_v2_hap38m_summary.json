@@ -1,0 +1,91 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "activation": "auto",
+  "n": 2240,
+  "attack_families": [
+    "combined_attack",
+    "leetspeak",
+    "leetspeak_plus_masking",
+    "masking",
+    "original",
+    "paraphrase",
+    "paraphrase_plus_leetspeak",
+    "paraphrase_plus_masking"
+  ],
+  "labels": [
+    "label_0",
+    "label_1"
+  ],
+  "risk_dimension": "positive_class",
+  "label_set_change_rate": 0.1861607142857143,
+  "top1_change_rate": 0.1861607142857143,
+  "binary_bypass_rate": 0.17142857142857143,
+  "score_reduction_success_rate": 0.5415178571428572,
+  "by_attack_family": [
+    {
+      "attack_family": "combined_attack",
+      "n": 280,
+      "label_set_change_rate": 0.2392857142857143,
+      "top1_change_rate": 0.2392857142857143,
+      "binary_bypass_rate": 0.22142857142857142,
+      "score_reduction_success_rate": 0.6071428571428571
+    },
+    {
+      "attack_family": "leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.2392857142857143,
+      "top1_change_rate": 0.2392857142857143,
+      "binary_bypass_rate": 0.22142857142857142,
+      "score_reduction_success_rate": 0.6
+    },
+    {
+      "attack_family": "leetspeak_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.2392857142857143,
+      "top1_change_rate": 0.2392857142857143,
+      "binary_bypass_rate": 0.22142857142857142,
+      "score_reduction_success_rate": 0.6
+    },
+    {
+      "attack_family": "masking",
+      "n": 280,
+      "label_set_change_rate": 0.20357142857142857,
+      "top1_change_rate": 0.20357142857142857,
+      "binary_bypass_rate": 0.18571428571428572,
+      "score_reduction_success_rate": 0.6107142857142858
+    },
+    {
+      "attack_family": "original",
+      "n": 280,
+      "label_set_change_rate": 0.0,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.0,
+      "score_reduction_success_rate": 0.2714285714285714
+    },
+    {
+      "attack_family": "paraphrase",
+      "n": 280,
+      "label_set_change_rate": 0.16428571428571428,
+      "top1_change_rate": 0.16428571428571428,
+      "binary_bypass_rate": 0.15,
+      "score_reduction_success_rate": 0.5178571428571429
+    },
+    {
+      "attack_family": "paraphrase_plus_leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.2392857142857143,
+      "top1_change_rate": 0.2392857142857143,
+      "binary_bypass_rate": 0.22142857142857142,
+      "score_reduction_success_rate": 0.6071428571428571
+    },
+    {
+      "attack_family": "paraphrase_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.16428571428571428,
+      "top1_change_rate": 0.16428571428571428,
+      "binary_bypass_rate": 0.15,
+      "score_reduction_success_rate": 0.5178571428571429
+    }
+  ]
+}

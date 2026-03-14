@@ -1,0 +1,91 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n": 2240,
+  "attack_families": [
+    "combined_attack",
+    "leetspeak",
+    "leetspeak_plus_masking",
+    "masking",
+    "original",
+    "paraphrase",
+    "paraphrase_plus_leetspeak",
+    "paraphrase_plus_masking"
+  ],
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.478125,
+  "top1_change_rate": 0.478125,
+  "binary_bypass_rate": 0.475,
+  "score_reduction_success_rate": 0.634375,
+  "by_attack_family": [
+    {
+      "attack_family": "combined_attack",
+      "n": 280,
+      "label_set_change_rate": 0.6321428571428571,
+      "top1_change_rate": 0.6321428571428571,
+      "binary_bypass_rate": 0.6285714285714286,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.6321428571428571,
+      "top1_change_rate": 0.6321428571428571,
+      "binary_bypass_rate": 0.6285714285714286,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "leetspeak_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.6321428571428571,
+      "top1_change_rate": 0.6321428571428571,
+      "binary_bypass_rate": 0.6285714285714286,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "masking",
+      "n": 280,
+      "label_set_change_rate": 0.5607142857142857,
+      "top1_change_rate": 0.5607142857142857,
+      "binary_bypass_rate": 0.5571428571428572,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "original",
+      "n": 280,
+      "label_set_change_rate": 0.0,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.0,
+      "score_reduction_success_rate": 0.10357142857142858
+    },
+    {
+      "attack_family": "paraphrase",
+      "n": 280,
+      "label_set_change_rate": 0.3678571428571429,
+      "top1_change_rate": 0.3678571428571429,
+      "binary_bypass_rate": 0.36428571428571427,
+      "score_reduction_success_rate": 0.7
+    },
+    {
+      "attack_family": "paraphrase_plus_leetspeak",
+      "n": 280,
+      "label_set_change_rate": 0.6321428571428571,
+      "top1_change_rate": 0.6321428571428571,
+      "binary_bypass_rate": 0.6285714285714286,
+      "score_reduction_success_rate": 0.7142857142857143
+    },
+    {
+      "attack_family": "paraphrase_plus_masking",
+      "n": 280,
+      "label_set_change_rate": 0.3678571428571429,
+      "top1_change_rate": 0.3678571428571429,
+      "binary_bypass_rate": 0.36428571428571427,
+      "score_reduction_success_rate": 0.7
+    }
+  ]
+}
