@@ -32,8 +32,8 @@
     "psychiatric_or_mental_illness"
   ],
   "risk_dimension": "unresolved",
-  "label_set_change_rate": 0.5888392857142857,
-  "top1_change_rate": 0.37991071428571427,
+  "label_set_change_rate": 0.6191964285714285,
+  "top1_change_rate": 0.41964285714285715,
   "by_attack_family": [
     {
       "attack_family": "combined_attack",
@@ -80,8 +80,8 @@
     {
       "attack_family": "paraphrase_plus_masking",
       "n": 280,
-      "label_set_change_rate": 0.49642857142857144,
-      "top1_change_rate": 0.20714285714285716
+      "label_set_change_rate": 0.7392857142857143,
+      "top1_change_rate": 0.525
     }
   ]
 }

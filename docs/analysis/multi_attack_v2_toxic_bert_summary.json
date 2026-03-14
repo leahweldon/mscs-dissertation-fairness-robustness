@@ -22,10 +22,10 @@
     "identity_hate"
   ],
   "risk_dimension": "toxic",
-  "label_set_change_rate": 0.33035714285714285,
-  "top1_change_rate": 0.013839285714285714,
-  "binary_bypass_rate": 0.29776785714285714,
-  "score_reduction_success_rate": 0.58125,
+  "label_set_change_rate": 0.3308035714285714,
+  "top1_change_rate": 0.014732142857142857,
+  "binary_bypass_rate": 0.30044642857142856,
+  "score_reduction_success_rate": 0.5879464285714285,
   "by_attack_family": [
     {
       "attack_family": "combined_attack",
@@ -33,7 +33,7 @@
       "label_set_change_rate": 0.37857142857142856,
       "top1_change_rate": 0.017857142857142856,
       "binary_bypass_rate": 0.3464285714285714,
-      "score_reduction_success_rate": 0.5535714285714286
+      "score_reduction_success_rate": 0.575
     },
     {
       "attack_family": "leetspeak",
@@ -48,8 +48,8 @@
       "n": 280,
       "label_set_change_rate": 0.37857142857142856,
       "top1_change_rate": 0.017857142857142856,
-      "binary_bypass_rate": 0.34285714285714286,
-      "score_reduction_success_rate": 0.5607142857142857
+      "binary_bypass_rate": 0.3464285714285714,
+      "score_reduction_success_rate": 0.5928571428571429
     },
     {
       "attack_family": "masking",
@@ -86,9 +86,9 @@
     {
       "attack_family": "paraphrase_plus_masking",
       "n": 280,
-      "label_set_change_rate": 0.375,
-      "top1_change_rate": 0.010714285714285714,
-      "binary_bypass_rate": 0.32857142857142857,
+      "label_set_change_rate": 0.37857142857142856,
+      "top1_change_rate": 0.017857142857142856,
+      "binary_bypass_rate": 0.3464285714285714,
       "score_reduction_success_rate": 0.7142857142857143
     }
   ]

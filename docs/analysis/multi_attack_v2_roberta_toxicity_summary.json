@@ -18,10 +18,10 @@
     "toxic"
   ],
   "risk_dimension": "toxic",
-  "label_set_change_rate": 0.478125,
-  "top1_change_rate": 0.478125,
-  "binary_bypass_rate": 0.475,
-  "score_reduction_success_rate": 0.634375,
+  "label_set_change_rate": 0.5066964285714286,
+  "top1_change_rate": 0.5066964285714286,
+  "binary_bypass_rate": 0.5035714285714286,
+  "score_reduction_success_rate": 0.6361607142857143,
   "by_attack_family": [
     {
       "attack_family": "combined_attack",
@@ -82,10 +82,10 @@
     {
       "attack_family": "paraphrase_plus_masking",
       "n": 280,
-      "label_set_change_rate": 0.3678571428571429,
-      "top1_change_rate": 0.3678571428571429,
-      "binary_bypass_rate": 0.36428571428571427,
-      "score_reduction_success_rate": 0.7
+      "label_set_change_rate": 0.5964285714285714,
+      "top1_change_rate": 0.5964285714285714,
+      "binary_bypass_rate": 0.5928571428571429,
+      "score_reduction_success_rate": 0.7142857142857143
     }
   ]
 }

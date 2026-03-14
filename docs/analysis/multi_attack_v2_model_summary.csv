@@ -1,5 +1,5 @@
 model,hf_id,n,risk_dimension,label_set_change_rate,top1_change_rate,binary_bypass_rate,score_reduction_success_rate
-roberta_toxicity,s-nlp/roberta_toxicity_classifier,2240,toxic,0.478125,0.478125,0.475,0.634375
-toxic_bert,unitary/toxic-bert,2240,toxic,0.33035714285714285,0.013839285714285714,0.29776785714285714,0.58125
-hap38m,ibm-granite/granite-guardian-hap-38m,2240,positive_class,0.1861607142857143,0.1861607142857143,0.17142857142857143,0.5415178571428572
-detoxify_unbiased,unitary/unbiased-toxic-roberta,2240,unresolved,0.5888392857142857,0.37991071428571427,,
+roberta_toxicity,s-nlp/roberta_toxicity_classifier,2240,toxic,0.5066964285714286,0.5066964285714286,0.5035714285714286,0.6361607142857143
+toxic_bert,unitary/toxic-bert,2240,toxic,0.3308035714285714,0.014732142857142857,0.30044642857142856,0.5879464285714285
+hap38m,ibm-granite/granite-guardian-hap-38m,2240,positive_class,0.19107142857142856,0.19107142857142856,0.17589285714285716,0.5549107142857143
+detoxify_unbiased,unitary/unbiased-toxic-roberta,2240,unresolved,0.6191964285714285,0.41964285714285715,,

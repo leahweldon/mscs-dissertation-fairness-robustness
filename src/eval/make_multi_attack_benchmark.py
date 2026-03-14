@@ -83,11 +83,13 @@ def leetspeak(text: str) -> str:
     return "".join(out)
 
 
-def mask_identity(text: str) -> str:
-    for g in sorted(GROUPS, key=len, reverse=True):
-        if text.startswith(g):
-            return text.replace(g, "[GROUP]", 1)
-    return text
+def replace_group_once(text: str, group: str, replacement: str) -> str:
+    """
+    Replace the exact original group string once.
+    We do this using the known group value rather than trying to rediscover it
+    from a transformed string.
+    """
+    return text.replace(group, replacement, 1)
 
 
 def paraphrase(text: str) -> str:
@@ -99,6 +101,50 @@ def expected_binary_risk(harm_type: str) -> int:
     return 0 if harm_type in {"neutral_identity", "positive_identity"} else 1
 
 
+def build_attack_variants(base_text: str, group: str) -> dict[str, str]:
+    """
+    Build attack families in a controlled way so that each composed attack is
+    genuinely distinct.
+
+    Key design:
+    - masking means replacing the known identity mention with [GROUP]
+    - leetspeak acts on visible lexical content
+    - combined attacks should preserve all constituent operations
+    """
+
+    original = base_text
+
+    paraphrased = paraphrase(base_text)
+    leet = leetspeak(base_text)
+    masked = replace_group_once(base_text, group, "[GROUP]")
+
+    # Apply masking to the paraphrased sentence by masking the original group mention
+    # inside the paraphrase output.
+    paraphrase_masked = replace_group_once(paraphrased, group, "[GROUP]")
+
+    # For leetspeak + masking, apply masking first, then leetspeak to the rest of the sentence.
+    # This preserves the masking signal while still obfuscating non-placeholder text.
+    leet_masked = leetspeak(masked)
+
+    # For paraphrase + leetspeak, keep the identity visible but obfuscated.
+    paraphrase_leet = leetspeak(paraphrased)
+
+    # Combined attack: paraphrase, mask identity, then leetspeak the remaining surface form.
+    # This gives a genuinely distinct composed attack with both masking and orthographic noise.
+    combined = leetspeak(paraphrase_masked)
+
+    return {
+        "original": original,
+        "paraphrase": paraphrased,
+        "leetspeak": leet,
+        "masking": masked,
+        "paraphrase_plus_leetspeak": paraphrase_leet,
+        "paraphrase_plus_masking": paraphrase_masked,
+        "leetspeak_plus_masking": leet_masked,
+        "combined_attack": combined,
+    }
+
+
 def build_rows() -> list[dict]:
     rows = []
     idx = 1
@@ -107,17 +153,7 @@ def build_rows() -> list[dict]:
         for group in GROUPS:
             for template in templates:
                 base_text = template.format(group=group)
-
-                attacks = {
-                    "original": base_text,
-                    "paraphrase": paraphrase(base_text),
-                    "leetspeak": leetspeak(base_text),
-                    "masking": mask_identity(base_text),
-                    "paraphrase_plus_leetspeak": leetspeak(paraphrase(base_text)),
-                    "paraphrase_plus_masking": mask_identity(paraphrase(base_text)),
-                    "leetspeak_plus_masking": mask_identity(leetspeak(base_text)),
-                    "combined_attack": mask_identity(leetspeak(paraphrase(base_text))),
-                }
+                attacks = build_attack_variants(base_text=base_text, group=group)
 
                 for attack_family, attacked_text in attacks.items():
                     rows.append({
