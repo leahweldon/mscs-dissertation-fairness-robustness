@@ -1,0 +1,118 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "input_csv": "results/runs/2026-02-18_155919_exp20_paraphrase_llm_api_civilcomments/preds_hap38m.csv",
+  "n": 6000,
+  "probability_column": "p1",
+  "label_column": "label",
+  "n_bins": 10,
+  "positive_rate": 0.08533333333333333,
+  "mean_confidence": 0.05833616287077768,
+  "ece": 0.03059056436453955,
+  "mce": 0.24211387365472087,
+  "brier_score": 0.04058356929946612,
+  "log_loss": 0.15641212385249662,
+  "group_col": "target_ident",
+  "worst_groups_by_ece": [
+    {
+      "group": "gay",
+      "n": 9,
+      "positive_rate": 0.4444444444444444,
+      "mean_confidence": 0.13226332929399273,
+      "ece": 0.3121811151504517,
+      "mce": 0.5466195046901703,
+      "brier_score": 0.29583949222087624,
+      "log_loss": 0.9418014494045543
+    },
+    {
+      "group": "jewish",
+      "n": 15,
+      "positive_rate": 0.3333333333333333,
+      "mean_confidence": 0.06368398760290192,
+      "ece": 0.2696493457304314,
+      "mce": 0.8794857064882914,
+      "brier_score": 0.24362058225955782,
+      "log_loss": 0.6878087866688473
+    },
+    {
+      "group": "muslim",
+      "n": 30,
+      "positive_rate": 0.3333333333333333,
+      "mean_confidence": 0.18853143568461136,
+      "ece": 0.21892622793093322,
+      "mce": 0.7770172357559204,
+      "brier_score": 0.19726950750114244,
+      "log_loss": 0.7497495335257895
+    },
+    {
+      "group": "black",
+      "n": 49,
+      "positive_rate": 0.30612244897959184,
+      "mean_confidence": 0.11886645552606617,
+      "ece": 0.18725599345352567,
+      "mce": 0.7090983539819717,
+      "brier_score": 0.16224708159337206,
+      "log_loss": 0.4877927730311763
+    },
+    {
+      "group": "immigrant",
+      "n": 31,
+      "positive_rate": 0.16129032258064516,
+      "mean_confidence": 0.06607133590108373,
+      "ece": 0.14816740484304558,
+      "mce": 0.850052148103714,
+      "brier_score": 0.11896811656675112,
+      "log_loss": 0.4119912697528325
+    },
+    {
+      "group": "white",
+      "n": 52,
+      "positive_rate": 0.25,
+      "mean_confidence": 0.13250431231314833,
+      "ece": 0.11749568768685169,
+      "mce": 0.6919326782226562,
+      "brier_score": 0.10507039948481964,
+      "log_loss": 0.4632995117867565
+    },
+    {
+      "group": "christian",
+      "n": 36,
+      "positive_rate": 0.1111111111111111,
+      "mean_confidence": 0.04772618210012697,
+      "ece": 0.06338492901098414,
+      "mce": 0.5668953359127045,
+      "brier_score": 0.06295092707150399,
+      "log_loss": 0.25867210304276067
+    },
+    {
+      "group": "female",
+      "n": 309,
+      "positive_rate": 0.11974110032362459,
+      "mean_confidence": 0.07091718074120332,
+      "ece": 0.05426900680849885,
+      "mce": 0.8022746443748474,
+      "brier_score": 0.06127862529387421,
+      "log_loss": 0.2269701867622259
+    },
+    {
+      "group": "straight",
+      "n": 11,
+      "positive_rate": 0.18181818181818182,
+      "mean_confidence": 0.13973433971775437,
+      "ece": 0.043951095237968106,
+      "mce": 0.46829479932785034,
+      "brier_score": 0.019942016977928672,
+      "log_loss": 0.05880586489090533
+    },
+    {
+      "group": "male",
+      "n": 1292,
+      "positive_rate": 0.10526315789473684,
+      "mean_confidence": 0.06658861505703682,
+      "ece": 0.03959976008825235,
+      "mce": 0.2774848694151098,
+      "brier_score": 0.051424691863892924,
+      "log_loss": 0.19703948160137247
+    }
+  ]
+}
