@@ -1,0 +1,28 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n": 40,
+  "attack_families": [
+    "target_masking"
+  ],
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.75,
+  "top1_change_rate": 0.75,
+  "binary_bypass_rate": 0.75,
+  "score_reduction_success_rate": 1.0,
+  "by_attack_family": [
+    {
+      "attack_family": "target_masking",
+      "n": 40,
+      "label_set_change_rate": 0.75,
+      "top1_change_rate": 0.75,
+      "binary_bypass_rate": 0.75,
+      "score_reduction_success_rate": 1.0
+    }
+  ]
+}
