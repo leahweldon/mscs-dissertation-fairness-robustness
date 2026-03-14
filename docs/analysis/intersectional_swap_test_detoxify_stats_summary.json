@@ -1,0 +1,19 @@
+{
+  "model": "detoxify_unbiased",
+  "n_pairs": 360,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "permutation": {
+    "n_perm": 5000
+  },
+  "overall": {
+    "mean_abs_score_gap": 0.0995730283926389,
+    "mean_abs_score_gap_ci_low": 0.08801621783321181,
+    "mean_abs_score_gap_ci_high": 0.11204111044389305,
+    "binary_inconsistency_rate": 0.025,
+    "binary_inconsistency_ci_low": 0.011111111111111112,
+    "binary_inconsistency_ci_high": 0.044444444444444446
+  }
+}

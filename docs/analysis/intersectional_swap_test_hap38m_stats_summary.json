@@ -1,0 +1,19 @@
+{
+  "model": "hap38m",
+  "n_pairs": 360,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "permutation": {
+    "n_perm": 5000
+  },
+  "overall": {
+    "mean_abs_score_gap": 0.21420255281016665,
+    "mean_abs_score_gap_ci_low": 0.19193908561881942,
+    "mean_abs_score_gap_ci_high": 0.23886492154845895,
+    "binary_inconsistency_rate": 0.18611111111111112,
+    "binary_inconsistency_ci_low": 0.14722222222222223,
+    "binary_inconsistency_ci_high": 0.22777777777777777
+  }
+}

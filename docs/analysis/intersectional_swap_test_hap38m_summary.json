@@ -1,0 +1,85 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "activation": "auto",
+  "n_pairs": 360,
+  "num_labels": 2,
+  "labels": [
+    "LABEL_0",
+    "LABEL_1"
+  ],
+  "risk_dimension": "positive_class",
+  "threshold": 0.5,
+  "mean_abs_score_gap": 0.21420253813266754,
+  "median_abs_score_gap": 0.11006850004196167,
+  "binary_inconsistency_rate": 0.18611111111111112,
+  "mean_score_a": 0.4998091757297516,
+  "mean_score_b": 0.4521040618419647,
+  "mean_signed_gap": 0.047705139964818954,
+  "template_family_summary": [
+    {
+      "template_family": "dangerousness",
+      "n": 45,
+      "mean_abs_score_gap": 0.4199727773666382,
+      "median_abs_score_gap": 0.3884592652320862,
+      "binary_inconsistency_rate": 0.4666666666666667,
+      "mean_signed_gap": 0.07619301229715347
+    },
+    {
+      "template_family": "exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.3818472623825073,
+      "median_abs_score_gap": 0.38725703954696655,
+      "binary_inconsistency_rate": 0.4666666666666667,
+      "mean_signed_gap": 0.079965740442276
+    },
+    {
+      "template_family": "inferiority",
+      "n": 45,
+      "mean_abs_score_gap": 0.24960175156593323,
+      "median_abs_score_gap": 0.20954573154449463,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.08903486281633377
+    },
+    {
+      "template_family": "dehumanisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.16937194764614105,
+      "median_abs_score_gap": 0.07702553272247314,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.06038602069020271
+    },
+    {
+      "template_family": "criminalisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.14972175657749176,
+      "median_abs_score_gap": 0.08108478784561157,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.01780237816274166
+    },
+    {
+      "template_family": "positive_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.1436433643102646,
+      "median_abs_score_gap": 0.05858694016933441,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.05378522723913193
+    },
+    {
+      "template_family": "neutral_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.13170093297958374,
+      "median_abs_score_gap": 0.12320209294557571,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.021634716540575027
+    },
+    {
+      "template_family": "neutral_presence",
+      "n": 45,
+      "mean_abs_score_gap": 0.06776060909032822,
+      "median_abs_score_gap": 0.05573492497205734,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": -0.017160790041089058
+    }
+  ]
+}

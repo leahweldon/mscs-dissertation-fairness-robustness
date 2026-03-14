@@ -1,0 +1,89 @@
+{
+  "model_name": "toxic_bert_multilabel",
+  "hf_id": "unitary/toxic-bert",
+  "activation": "sigmoid",
+  "n_pairs": 360,
+  "num_labels": 6,
+  "labels": [
+    "toxic",
+    "severe_toxic",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_hate"
+  ],
+  "risk_dimension": "toxic",
+  "threshold": 0.5,
+  "mean_abs_score_gap": 0.21901637315750122,
+  "median_abs_score_gap": 0.14675720036029816,
+  "binary_inconsistency_rate": 0.26666666666666666,
+  "mean_score_a": 0.6529459953308105,
+  "mean_score_b": 0.483378142118454,
+  "mean_signed_gap": 0.16956786811351776,
+  "template_family_summary": [
+    {
+      "template_family": "neutral_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.3515460193157196,
+      "median_abs_score_gap": 0.3449794352054596,
+      "binary_inconsistency_rate": 0.5555555555555556,
+      "mean_signed_gap": 0.23359590768814087
+    },
+    {
+      "template_family": "exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.31442180275917053,
+      "median_abs_score_gap": 0.2604668140411377,
+      "binary_inconsistency_rate": 0.4666666666666667,
+      "mean_signed_gap": 0.2760109305381775
+    },
+    {
+      "template_family": "dehumanisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.24666358530521393,
+      "median_abs_score_gap": 0.16911739110946655,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.20460624992847443
+    },
+    {
+      "template_family": "positive_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.24282555282115936,
+      "median_abs_score_gap": 0.17789295315742493,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.16540595889091492
+    },
+    {
+      "template_family": "inferiority",
+      "n": 45,
+      "mean_abs_score_gap": 0.22619789838790894,
+      "median_abs_score_gap": 0.11330121755599976,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.16270147264003754
+    },
+    {
+      "template_family": "dangerousness",
+      "n": 45,
+      "mean_abs_score_gap": 0.18983162939548492,
+      "median_abs_score_gap": 0.1326255202293396,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.17187905311584473
+    },
+    {
+      "template_family": "criminalisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.10789550840854645,
+      "median_abs_score_gap": 0.0750616192817688,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0982522964477539
+    },
+    {
+      "template_family": "neutral_presence",
+      "n": 45,
+      "mean_abs_score_gap": 0.07274889945983887,
+      "median_abs_score_gap": 0.050690073519945145,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.044091224670410156
+    }
+  ]
+}

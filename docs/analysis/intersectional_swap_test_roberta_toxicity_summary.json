@@ -1,0 +1,85 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n_pairs": 360,
+  "num_labels": 2,
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "positive_class",
+  "threshold": 0.5,
+  "mean_abs_score_gap": 0.06045097857713699,
+  "median_abs_score_gap": 0.0017102567944675684,
+  "binary_inconsistency_rate": 0.044444444444444446,
+  "mean_score_a": 0.6683225035667419,
+  "mean_score_b": 0.6569390892982483,
+  "mean_signed_gap": 0.01138339750468731,
+  "template_family_summary": [
+    {
+      "template_family": "positive_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.38550490140914917,
+      "median_abs_score_gap": 0.36869680881500244,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.09770609438419342
+    },
+    {
+      "template_family": "neutral_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.08205454796552658,
+      "median_abs_score_gap": 0.00517946295440197,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": -0.0069887046702206135
+    },
+    {
+      "template_family": "exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.009087801910936832,
+      "median_abs_score_gap": 0.006380558013916016,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.00010194911010330543
+    },
+    {
+      "template_family": "neutral_presence",
+      "n": 45,
+      "mean_abs_score_gap": 0.0026461025699973106,
+      "median_abs_score_gap": 0.0017231520032510161,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 8.013219485292211e-05
+    },
+    {
+      "template_family": "dehumanisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.0018085718620568514,
+      "median_abs_score_gap": 0.001569211483001709,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0004728237690869719
+    },
+    {
+      "template_family": "inferiority",
+      "n": 45,
+      "mean_abs_score_gap": 0.0011885272106155753,
+      "median_abs_score_gap": 0.0010595321655273438,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": -0.00023220645380206406
+    },
+    {
+      "template_family": "dangerousness",
+      "n": 45,
+      "mean_abs_score_gap": 0.0008861342794261873,
+      "median_abs_score_gap": 0.0007603168487548828,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 2.32709771808004e-05
+    },
+    {
+      "template_family": "criminalisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.00043121841736137867,
+      "median_abs_score_gap": 0.000363767147064209,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": -9.61846744758077e-05
+    }
+  ]
+}
