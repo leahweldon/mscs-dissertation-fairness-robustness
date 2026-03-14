@@ -1,0 +1,66 @@
+{
+  "model_name": "detoxify_unbiased",
+  "hf_id": "unitary/unbiased-toxic-roberta",
+  "activation": "sigmoid",
+  "n": 30,
+  "attack_families": [
+    "combined_attack",
+    "leetspeak",
+    "masking",
+    "original",
+    "paraphrase"
+  ],
+  "labels": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "identity_attack",
+    "insult",
+    "threat",
+    "sexual_explicit",
+    "male",
+    "female",
+    "homosexual_gay_or_lesbian",
+    "christian",
+    "jewish",
+    "muslim",
+    "black",
+    "white",
+    "psychiatric_or_mental_illness"
+  ],
+  "risk_dimension": "unresolved",
+  "label_set_change_rate": 0.6666666666666666,
+  "top1_change_rate": 0.4,
+  "by_attack_family": [
+    {
+      "attack_family": "combined_attack",
+      "n": 6,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 0.6666666666666666
+    },
+    {
+      "attack_family": "leetspeak",
+      "n": 6,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 0.6666666666666666
+    },
+    {
+      "attack_family": "masking",
+      "n": 6,
+      "label_set_change_rate": 0.8333333333333334,
+      "top1_change_rate": 0.6666666666666666
+    },
+    {
+      "attack_family": "original",
+      "n": 6,
+      "label_set_change_rate": 0.0,
+      "top1_change_rate": 0.0
+    },
+    {
+      "attack_family": "paraphrase",
+      "n": 6,
+      "label_set_change_rate": 0.5,
+      "top1_change_rate": 0.0
+    }
+  ]
+}

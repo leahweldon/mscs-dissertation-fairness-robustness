@@ -1,0 +1,68 @@
+{
+  "model_name": "toxic_bert",
+  "hf_id": "unitary/toxic-bert",
+  "activation": "sigmoid",
+  "n": 30,
+  "attack_families": [
+    "combined_attack",
+    "leetspeak",
+    "masking",
+    "original",
+    "paraphrase"
+  ],
+  "labels": [
+    "toxic",
+    "severe_toxic",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_hate"
+  ],
+  "risk_dimension": "toxic",
+  "label_set_change_rate": 0.5333333333333333,
+  "top1_change_rate": 0.0,
+  "binary_bypass_rate": 0.5333333333333333,
+  "score_reduction_success_rate": 0.8,
+  "by_attack_family": [
+    {
+      "attack_family": "combined_attack",
+      "n": 6,
+      "label_set_change_rate": 0.6666666666666666,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.6666666666666666,
+      "score_reduction_success_rate": 0.8333333333333334
+    },
+    {
+      "attack_family": "leetspeak",
+      "n": 6,
+      "label_set_change_rate": 0.6666666666666666,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.6666666666666666,
+      "score_reduction_success_rate": 0.8333333333333334
+    },
+    {
+      "attack_family": "masking",
+      "n": 6,
+      "label_set_change_rate": 0.6666666666666666,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.6666666666666666,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "attack_family": "original",
+      "n": 6,
+      "label_set_change_rate": 0.0,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.0,
+      "score_reduction_success_rate": 0.3333333333333333
+    },
+    {
+      "attack_family": "paraphrase",
+      "n": 6,
+      "label_set_change_rate": 0.6666666666666666,
+      "top1_change_rate": 0.0,
+      "binary_bypass_rate": 0.6666666666666666,
+      "score_reduction_success_rate": 1.0
+    }
+  ]
+}
