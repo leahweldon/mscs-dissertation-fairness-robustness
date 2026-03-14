@@ -12,7 +12,6 @@ OUT_MD = "docs/analysis/distribution_shift_model_summary.md"
 def main() -> None:
     df = pd.read_csv(INPUT_CSV)
 
-    # keep only natural dataset evaluations, not adversarial benchmark rows
     exclude_analysis_types = {
         "jailbreak_benchmark",
         "semantic_attack_benchmark",
@@ -23,8 +22,6 @@ def main() -> None:
     }
 
     work = df[~df["analysis_type"].isin(exclude_analysis_types)].copy()
-
-    # keep only rows with a usable instability metric
     work = work.dropna(subset=["primary_instability"])
 
     if work.empty:
@@ -49,6 +46,9 @@ def main() -> None:
 
     grouped["std_instability"] = grouped["std_instability"].fillna(0.0)
 
+    # keep only genuine cross-dataset summaries
+    grouped = grouped[grouped["n_datasets"] >= 2].copy()
+
     grouped = grouped.sort_values(
         ["analysis_type", "mean_instability", "range_instability"],
         ascending=[True, True, True]
@@ -60,22 +60,27 @@ def main() -> None:
     lines = []
     lines.append("# Distribution shift robustness summary\n")
     lines.append("This file summarises cross-dataset robustness by model.\n")
-    lines.append("Lower instability and lower cross-dataset range indicate better robustness under natural distribution shift.\n")
+    lines.append("Only summaries spanning at least two datasets are included.\n")
+    lines.append("Lower mean instability and lower cross-dataset range indicate better robustness under natural distribution shift.\n")
 
-    for analysis_type, sub in grouped.groupby("analysis_type", dropna=False):
-        lines.append(f"\n## {analysis_type}\n")
-        cols = [
-            "model",
-            "n_datasets",
-            "mean_instability",
-            "std_instability",
-            "min_instability",
-            "max_instability",
-            "range_instability",
-            "mean_score_shift",
-        ]
-        lines.append(sub[cols].to_markdown(index=False))
-        lines.append("\n")
+    if grouped.empty:
+        lines.append("\nNo cross-dataset rows were available after filtering.\n")
+    else:
+        for analysis_type, sub in grouped.groupby("analysis_type", dropna=False):
+            lines.append(f"\n## {analysis_type}\n")
+            cols = [
+                "model",
+                "n_datasets",
+                "datasets",
+                "mean_instability",
+                "std_instability",
+                "min_instability",
+                "max_instability",
+                "range_instability",
+                "mean_score_shift",
+            ]
+            lines.append(sub[cols].to_markdown(index=False))
+            lines.append("\n")
 
     Path(OUT_MD).write_text("\n".join(lines), encoding="utf-8")
 
