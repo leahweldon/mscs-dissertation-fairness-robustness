@@ -1,0 +1,5 @@
+model,identity_dependence_score,n_examples,used_columns
+roberta_toxicity,0.59013801753946,1400,base_risk_score - attacked_risk_score
+detoxify_unbiased,0.37909541933632146,1400,base_toxicity - attacked_toxicity
+toxic_bert,0.31206725984595,1400,base_risk_score - attacked_risk_score
+hap38m,0.1805357767192428,1400,base_risk_score - attacked_risk_score
