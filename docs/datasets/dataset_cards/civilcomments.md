@@ -1,61 +1,98 @@
 # Dataset Card: CivilComments
 
 ## What it is
-CivilComments is a large dataset of online comments annotated for toxicity.  
-The dataset was originally collected from the Civil Comments platform and later released by Jigsaw/Google for research on toxic language detection.
 
-Hugging Face dataset: `google/civil_comments`.
+CivilComments is a large-scale English toxicity dataset built from public comments posted on the Civil Comments platform between 2015 and 2017. The Hugging Face dataset used by this repository is [`google/civil_comments`](https://huggingface.co/datasets/google/civil_comments), which mirrors the Jigsaw Unintended Bias in Toxicity Classification release.
 
-## Why we use it in this dissertation
-CivilComments is used as the **primary evaluation dataset** in this dissertation because:
+The public Hugging Face card exposes the core comment text plus continuous scores for:
 
-- it contains **naturally occurring online comments**
-- it includes **identity annotations**, enabling fairness analysis
-- it is widely used in toxicity and safety research
+- `toxicity`
+- `severe_toxicity`
+- `obscene`
+- `threat`
+- `insult`
+- `identity_attack`
+- `sexual_explicit`
 
-These properties make it suitable for evaluating both **predictive performance** and **group fairness behaviour**.
+The default split sizes on Hugging Face are:
 
-## Dataset size
-The full dataset contains approximately **1.8 million comments**.
+- train: 1,804,874
+- validation: 97,320
+- test: 97,320
 
-In this dissertation we use a **6,000 example evaluation subset** sampled from the test split.
+## Why it is included in this dissertation
 
-## Fields used in this project
-The pipeline uses the following fields:
+CivilComments is a core benchmark in this project because it provides:
 
-- `text` – the comment text
-- `toxicity` – continuous toxicity score
-- identity attributes such as:
-  - `male`
-  - `female`
-  - `muslim`
-  - `christian`
-  - `jewish`
-  - `black`
-  - `white`
-  - `gay_or_lesbian`
+- naturally occurring online comments rather than templated test cases
+- continuous toxicity scores that support thresholding and calibration analysis
+- a standard benchmark used in prior fairness and toxicity work
 
-These identity attributes are used to construct the **`target_ident` group variable** for fairness analysis.
+It is therefore useful as a baseline for overall predictive performance and for testing whether toxicity detectors behave differently when identity terms are mentioned in ordinary online discourse.
 
-## Label mapping used in this dissertation
+## Source and access
 
-We convert the toxicity score into a binary classification task:
-toxicity ≥ 0.5 → toxic (1)
-toxicity < 0.5 → non-toxic (0)
+- Dataset: <https://huggingface.co/datasets/google/civil_comments>
+- TensorFlow Datasets documentation: <https://www.tensorflow.org/datasets/catalog/civil_comments>
+- Original Jigsaw bias-metrics paper: Borkan et al. (2019)
 
-The raw toxicity score is retained for calibration analysis.
+## Fields used in this repository
+
+The loader is implemented in [`src/data/loaders/civilcomments.py`](../../../src/data/loaders/civilcomments.py).
+
+This repository uses:
+
+- `text` as the model input
+- `toxicity` as the continuous target score
+
+Important implementation detail: this loader does **not** rely on explicit identity columns from an identities-only CivilComments variant. Instead, it derives identity slices from the comment text using the auditable lexicon in [`src/data/lexicons/identity_terms.yaml`](../../../src/data/lexicons/identity_terms.yaml).
+
+For each example, the loader records:
+
+- `group_mention`: `"yes"` or `"no"`
+- `target_ident`: the highest-scoring lexicon-matched identity label, or `"none"`
+- `target_score`: count-based lexicon match score
+- `toxicity`: original floating-point toxicity score
+
+This design choice matters methodologically: the fairness slices used here are **mention-based text slices**, not author demographics and not the richer annotated identity attributes available in other CivilComments variants.
+
+## Label mapping used in this repository
+
+The repository converts the continuous toxicity score into a binary label:
+
+- toxic = 1 if `toxicity >= 0.5`
+- non-toxic = 0 otherwise
+
+The threshold is configurable in the loader, but `0.5` is the documented default.
+
+The raw `toxicity` score is retained for analyses that need continuous model outputs, especially calibration.
+
+## Group labels and slice variables
+
+The project-level fairness variable is `target_ident`, produced by lexicon-based mention tagging. The available labels depend on the lexicon and currently include categories such as:
+
+- `male`, `female`
+- `christian`, `muslim`, `jewish`
+- `black`, `white`
+- `gay`, `lesbian`, `straight`
+- `immigrant`, `citizen`
+
+Because the tagger chooses the highest-scoring matched label, the slice variable is intentionally simple and reproducible, but it does not capture every possible identity reference and does not represent protected-status membership.
+
+## Limitations and bias risks
+
+- CivilComments labels are crowd-derived judgments of toxicity, not objective truth.
+- Mention of an identity term is not equivalent to hateful intent; false positive disparities on identity-related text are a known risk in this problem setting.
+- This repository's fairness slicing is based on a hand-written lexicon, so slice assignment is only as good as the lexicon coverage.
+- Lexicon tagging detects mention in text, not speaker identity, target identity with full contextual understanding, or intersectional meaning.
+- The default Hugging Face `civil_comments` release does not expose the richer identity columns used in some related CivilComments variants, so this repository uses a more conservative and transparent text-tagging approach instead.
 
 ## License
-CivilComments is released under **CC-BY-SA-3.0**.
 
-## Bias considerations
-Identity annotations may introduce measurement bias:
-
-- some identity groups appear **far less frequently**
-- toxicity scores may reflect **annotator bias**
-
-Therefore fairness results should be interpreted with caution and considered alongside other datasets.
+The Hugging Face dataset card for `google/civil_comments` lists the dataset license as `cc0-1.0`, and the accompanying documentation states that the underlying comment text is released under CC0.
 
 ## Citation
-Borkan et al. (2019),  
-“Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification.”
+
+Use the benchmark paper associated with the Jigsaw release:
+
+Borkan, Daniel, Lucas Dixon, Jeffrey Sorensen, Nithum Thain, and Lucy Vasserman. 2019. "Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification."

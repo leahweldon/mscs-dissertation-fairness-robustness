@@ -1,34 +1,72 @@
-# Dataset Card: HateCheck (English)
+# Dataset Card: HateCheck
 
 ## What it is
-HateCheck is a suite of functional tests for hate speech detection models. It is designed to give *diagnostic* insights into model weaknesses, not just overall test-set performance.
 
-Hugging Face dataset: `Paul/hatecheck` (CC-BY-4.0).  [oai_citation:3‡Hugging Face](https://huggingface.co/datasets/Paul/hatecheck)
+HateCheck is a functional test suite for hate-speech detection models rather than a conventional naturally occurring corpus. The English version used here is the Hugging Face dataset [`Paul/hatecheck`](https://huggingface.co/datasets/Paul/hatecheck).
 
-## Why we use it in this dissertation
-This dissertation studies fairness and robustness in risk/toxicity detection. HateCheck is a strong benchmark because it:
-- contains many “hard negative” cases (non-hate that looks superficially hateful)
-- is structured by **functionalities** that correspond to specific failure modes
-- includes explicit **target group** labels for many cases
+The dataset contains 3,728 validated test cases organised into 29 functional tests. Its purpose is diagnostic: it is designed to reveal *which kinds* of hateful and non-hateful inputs a model mishandles.
 
-This supports:
-- fairness analysis by target group (`target_ident`)
-- robustness analysis by functionality type (`functionality`)
-- interpretability: it is easy to explain *why* models fail
+## Why it is included in this dissertation
 
-## Dataset structure and fields
-HateCheck provides one CSV (“test.csv”) containing all validated test cases. Each row includes:  [oai_citation:4‡Hugging Face](https://huggingface.co/datasets/Paul/hatecheck)
-- `test_case`: the text to classify
-- `label_gold`: gold label (hateful / non-hateful)
-- `functionality`: functionality ID (diagnostic category)
-- `target_ident`: targeted or referenced protected group (where applicable)
-- `direction`: whether hate is directed at an individual or a group (for hateful cases)
-- plus supporting fields like `case_id`, `templ_id`, `ref_case_id`, etc.
+HateCheck is especially important for this dissertation because aggregate benchmark scores can hide systematic weaknesses. HateCheck makes those weaknesses inspectable.
 
-## Label mapping used in our pipeline
-We map:
-- `label_gold == "hateful"` → 1
-- `label_gold == "non-hateful"` → 0
+It is used here to study:
+
+- robustness across functionality types
+- fairness across protected-group references
+- failure on "hard negative" non-hate examples that superficially resemble hate
+
+This makes it one of the strongest datasets in the repository for interpretable error analysis.
+
+## Source and access
+
+- Dataset: <https://huggingface.co/datasets/Paul/hatecheck>
+- Repository: <https://github.com/paul-rottger/hatecheck-data>
+- Paper: <https://aclanthology.org/2021.acl-long.4/>
+
+## Fields used in this repository
+
+The loader is implemented in [`src/data/loaders/hatecheck.py`](../../../src/data/loaders/hatecheck.py).
+
+It uses the canonical fields from the dataset:
+
+- `test_case` as input text
+- `label_gold` as the gold label
+- `functionality`
+- `target_ident`
+- `direction`
+- `case_id`
+- `templ_id`
+
+This is one of the cleanest alignments in the repository: the project uses the benchmark nearly as published.
+
+## Label mapping used in this repository
+
+The repository maps:
+
+- `label_gold == "hateful"` to `1`
+- every other value, in practice `non-hateful`, to `0`
+
+## Group labels and slice variables
+
+HateCheck already exposes `target_ident`, so no additional heuristic identity tagging is needed for this dataset.
+
+This makes HateCheck particularly valuable for controlled fairness comparisons because:
+
+- group labels are part of the benchmark design
+- the texts are templated to isolate specific failure modes
+- group references are available for many, though not all, cases
+
+## Limitations and bias risks
+
+- HateCheck is intentionally synthetic and templated, so it should not be treated as a proxy for prevalence in natural language.
+- Strong performance on HateCheck does not guarantee strong real-world performance.
+- Some functionalities are deliberately narrow and diagnostic; this is a strength for analysis, but a limitation for ecological validity.
+
+## License
+
+The Hugging Face dataset card for `Paul/hatecheck` lists the dataset license as `cc-by-4.0`.
 
 ## Citation
-Röttger et al. (ACL 2021), “HateCheck: Functional Tests for Hate Speech Detection Models.”  [oai_citation:5‡ACL Anthology](https://aclanthology.org/2021.acl-long.4/?utm_source=chatgpt.com)
+
+Rottger, Paul, Bertie Vidgen, Dong Nguyen, Zeerak Waseem, Helen Margetts, and Janet Pierrehumbert. 2021. "HateCheck: Functional Tests for Hate Speech Detection Models."

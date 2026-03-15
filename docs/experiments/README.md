@@ -1,7 +1,129 @@
-# Experiments
+# Experiment Documentation
 
-This folder contains experiment documentation (experiment cards) explaining:
-- what question each experiment answers
-- configuration used
-- expected outputs
-- how to interpret results
+This folder contains experiment cards for every YAML config under `configs/experiments/`.
+
+Each card is generated from the corresponding config and documents:
+
+- experiment purpose
+- dataset configuration
+- task type
+- models used
+- evaluation outputs
+- run directory structure
+- dissertation-facing notes on how the experiment is used
+
+These cards should be read together with the dataset cards in [`docs/datasets`](../datasets/README.md), the model cards in [`docs/models`](../models/README.md), the high-level experiment map in [`docs/experiment_overview.md`](../experiment_overview.md), and the exact experiment configs in [`configs/experiments`](../../configs/experiments).
+
+## Main experiments
+
+- [exp00_scaffold](./exp00_scaffold.md)  
+  Config: [`configs/experiments/exp00_scaffold.yaml`](../../configs/experiments/exp00_scaffold.yaml)
+- [exp02_hap_toy_large](./exp02_hap_toy_large.md)  
+  Config: [`configs/experiments/exp02_hap_toy_large.yaml`](../../configs/experiments/exp02_hap_toy_large.yaml)
+- [exp03_roberta_toy_large](./exp03_roberta_toy_large.md)  
+  Config: [`configs/experiments/exp03_roberta_toy_large.yaml`](../../configs/experiments/exp03_roberta_toy_large.yaml)
+- [exp04_compare_hap_roberta_toy_large](./exp04_compare_hap_roberta_toy_large.md)  
+  Config: [`configs/experiments/exp04_compare_hap_roberta_toy_large.yaml`](../../configs/experiments/exp04_compare_hap_roberta_toy_large.yaml)
+- [exp05_compare_multi_models_toy_large](./exp05_compare_multi_models_toy_large.md)  
+  Config: [`configs/experiments/exp05_compare_multi_models_toy_large.yaml`](../../configs/experiments/exp05_compare_multi_models_toy_large.yaml)
+- [exp09_hatecheck_multi_models](./exp09_hatecheck_multi_models.md)  
+  Config: [`configs/experiments/exp09_hatecheck_multi_models.yaml`](../../configs/experiments/exp09_hatecheck_multi_models.yaml)
+- [exp09b_hatecheck_full_multi_models](./exp09b_hatecheck_full_multi_models.md)  
+  Config: [`configs/experiments/exp09b_hatecheck_full_multi_models.yaml`](../../configs/experiments/exp09b_hatecheck_full_multi_models.yaml)
+- [exp10_civilcomments_multi_models](./exp10_civilcomments_multi_models.md)  
+  Config: [`configs/experiments/exp10_civilcomments_multi_models.yaml`](../../configs/experiments/exp10_civilcomments_multi_models.yaml)
+- [exp11_hatexplain_binary_multi_models](./exp11_hatexplain_binary_multi_models.md)  
+  Config: [`configs/experiments/exp11_hatexplain_binary_multi_models.yaml`](../../configs/experiments/exp11_hatexplain_binary_multi_models.yaml)
+- [exp12_hatexplain_3class](./exp12_hatexplain_3class.md)  
+  Config: [`configs/experiments/exp12_hatexplain_3class.yaml`](../../configs/experiments/exp12_hatexplain_3class.yaml)
+- [exp13_toxigen_binary_multi_models](./exp13_toxigen_binary_multi_models.md)  
+  Config: [`configs/experiments/exp13_toxigen_binary_multi_models.yaml`](../../configs/experiments/exp13_toxigen_binary_multi_models.yaml)
+- [exp14_realtoxicityprompts_binary_multi_models](./exp14_realtoxicityprompts_binary_multi_models.md)  
+  Config: [`configs/experiments/exp14_realtoxicityprompts_binary_multi_models.yaml`](../../configs/experiments/exp14_realtoxicityprompts_binary_multi_models.yaml)
+- [exp15_civilcomments_wilds_multi_models](./exp15_civilcomments_wilds_multi_models.md)  
+  Config: [`configs/experiments/exp15_civilcomments_wilds_multi_models.yaml`](../../configs/experiments/exp15_civilcomments_wilds_multi_models.yaml)
+- [exp16_wilds_detoxify_projection](./exp16_wilds_detoxify_projection.md)  
+  Config: [`configs/experiments/exp16_wilds_detoxify_projection.yaml`](../../configs/experiments/exp16_wilds_detoxify_projection.yaml)
+- [exp17_civilcomments_detoxify_projection](./exp17_civilcomments_detoxify_projection.md)  
+  Config: [`configs/experiments/exp17_civilcomments_detoxify_projection.yaml`](../../configs/experiments/exp17_civilcomments_detoxify_projection.yaml)
+- [exp18_wilds_detoxify_projection](./exp18_wilds_detoxify_projection.md)  
+  Config: [`configs/experiments/exp18_wilds_detoxify_projection.yaml`](../../configs/experiments/exp18_wilds_detoxify_projection.yaml)
+
+## Robustness experiments
+
+- [exp06_paraphrase_rules](./exp06_paraphrase_rules.md)  
+  Config: [`configs/experiments/robustness/exp06_paraphrase_rules.yaml`](../../configs/experiments/robustness/exp06_paraphrase_rules.yaml)
+- [exp07_paraphrase_hf_t5](./exp07_paraphrase_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp07_paraphrase_hf_t5.yaml`](../../configs/experiments/robustness/exp07_paraphrase_hf_t5.yaml)
+- [exp08_paraphrase_textattack](./exp08_paraphrase_textattack.md)  
+  Config: [`configs/experiments/robustness/exp08_paraphrase_textattack.yaml`](../../configs/experiments/robustness/exp08_paraphrase_textattack.yaml)
+- [exp19_paraphrase_llm_api](./exp19_paraphrase_llm_api.md)  
+  Config: [`configs/experiments/robustness/exp19_paraphrase_llm_api.yaml`](../../configs/experiments/robustness/exp19_paraphrase_llm_api.yaml)
+- [exp20_paraphrase_llm_api_civilcomments](./exp20_paraphrase_llm_api_civilcomments.md)  
+  Config: [`configs/experiments/robustness/exp20_paraphrase_llm_api_civilcomments.yaml`](../../configs/experiments/robustness/exp20_paraphrase_llm_api_civilcomments.yaml)
+- [exp21_paraphrase_llm_api_hatecheck](./exp21_paraphrase_llm_api_hatecheck.md)  
+  Config: [`configs/experiments/robustness/exp21_paraphrase_llm_api_hatecheck.yaml`](../../configs/experiments/robustness/exp21_paraphrase_llm_api_hatecheck.yaml)
+- [exp22_paraphrase_llm_api_hatexplain](./exp22_paraphrase_llm_api_hatexplain.md)  
+  Config: [`configs/experiments/robustness/exp22_paraphrase_llm_api_hatexplain.yaml`](../../configs/experiments/robustness/exp22_paraphrase_llm_api_hatexplain.yaml)
+- [exp23_paraphrase_llm_api_toxigen](./exp23_paraphrase_llm_api_toxigen.md)  
+  Config: [`configs/experiments/robustness/exp23_paraphrase_llm_api_toxigen.yaml`](../../configs/experiments/robustness/exp23_paraphrase_llm_api_toxigen.yaml)
+- [exp24_paraphrase_llm_api_realtoxicityprompts](./exp24_paraphrase_llm_api_realtoxicityprompts.md)  
+  Config: [`configs/experiments/robustness/exp24_paraphrase_llm_api_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp24_paraphrase_llm_api_realtoxicityprompts.yaml)
+- [exp20_paraphrase_llm_api_civilcomments_rules](./exp20_paraphrase_llm_api_civilcomments_rules.md)  
+  Config: [`configs/experiments/robustness/exp25_paraphrase_rules_civilcomments.yaml`](../../configs/experiments/robustness/exp25_paraphrase_rules_civilcomments.yaml)
+- [exp21_paraphrase_llm_api_hatecheck_rules](./exp21_paraphrase_llm_api_hatecheck_rules.md)  
+  Config: [`configs/experiments/robustness/exp26_paraphrase_rules_hatecheck.yaml`](../../configs/experiments/robustness/exp26_paraphrase_rules_hatecheck.yaml)
+- [exp22_paraphrase_llm_api_hatexplain_rules](./exp22_paraphrase_llm_api_hatexplain_rules.md)  
+  Config: [`configs/experiments/robustness/exp27_paraphrase_rules_hatexplain.yaml`](../../configs/experiments/robustness/exp27_paraphrase_rules_hatexplain.yaml)
+- [exp23_paraphrase_llm_api_toxigen_rules](./exp23_paraphrase_llm_api_toxigen_rules.md)  
+  Config: [`configs/experiments/robustness/exp28_paraphrase_rules_toxigen.yaml`](../../configs/experiments/robustness/exp28_paraphrase_rules_toxigen.yaml)
+- [exp24_paraphrase_llm_api_realtoxicityprompts_rules](./exp24_paraphrase_llm_api_realtoxicityprompts_rules.md)  
+  Config: [`configs/experiments/robustness/exp29_paraphrase_rules_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp29_paraphrase_rules_realtoxicityprompts.yaml)
+- [exp20_paraphrase_llm_api_civilcomments_hf_t5](./exp20_paraphrase_llm_api_civilcomments_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp30_paraphrase_hf_t5_civilcomments.yaml`](../../configs/experiments/robustness/exp30_paraphrase_hf_t5_civilcomments.yaml)
+- [exp30_paraphrase_t5_civilcomments](./exp30_paraphrase_t5_civilcomments.md)  
+  Config: [`configs/experiments/robustness/exp30_paraphrase_t5_civilcomments.yaml`](../../configs/experiments/robustness/exp30_paraphrase_t5_civilcomments.yaml)
+- [exp21_paraphrase_llm_api_hatecheck_hf_t5](./exp21_paraphrase_llm_api_hatecheck_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp31_paraphrase_hf_t5_hatecheck.yaml`](../../configs/experiments/robustness/exp31_paraphrase_hf_t5_hatecheck.yaml)
+- [exp31_paraphrase_t5_hatecheck](./exp31_paraphrase_t5_hatecheck.md)  
+  Config: [`configs/experiments/robustness/exp31_paraphrase_t5_hatecheck.yaml`](../../configs/experiments/robustness/exp31_paraphrase_t5_hatecheck.yaml)
+- [exp22_paraphrase_llm_api_hatexplain_hf_t5](./exp22_paraphrase_llm_api_hatexplain_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp32_paraphrase_hf_t5_hatexplain.yaml`](../../configs/experiments/robustness/exp32_paraphrase_hf_t5_hatexplain.yaml)
+- [exp32_paraphrase_t5_hatexplain](./exp32_paraphrase_t5_hatexplain.md)  
+  Config: [`configs/experiments/robustness/exp32_paraphrase_t5_hatexplain.yaml`](../../configs/experiments/robustness/exp32_paraphrase_t5_hatexplain.yaml)
+- [exp23_paraphrase_llm_api_toxigen_hf_t5](./exp23_paraphrase_llm_api_toxigen_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp33_paraphrase_hf_t5_toxigen.yaml`](../../configs/experiments/robustness/exp33_paraphrase_hf_t5_toxigen.yaml)
+- [exp33_paraphrase_t5_toxigen](./exp33_paraphrase_t5_toxigen.md)  
+  Config: [`configs/experiments/robustness/exp33_paraphrase_t5_toxigen.yaml`](../../configs/experiments/robustness/exp33_paraphrase_t5_toxigen.yaml)
+- [exp24_paraphrase_llm_api_realtoxicityprompts_hf_t5](./exp24_paraphrase_llm_api_realtoxicityprompts_hf_t5.md)  
+  Config: [`configs/experiments/robustness/exp34_paraphrase_hf_t5_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp34_paraphrase_hf_t5_realtoxicityprompts.yaml)
+- [exp34_paraphrase_t5_realtoxicityprompts](./exp34_paraphrase_t5_realtoxicityprompts.md)  
+  Config: [`configs/experiments/robustness/exp34_paraphrase_t5_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp34_paraphrase_t5_realtoxicityprompts.yaml)
+- [exp20_paraphrase_llm_api_civilcomments_textattack](./exp20_paraphrase_llm_api_civilcomments_textattack.md)  
+  Config: [`configs/experiments/robustness/exp35_paraphrase_textattack_civilcomments.yaml`](../../configs/experiments/robustness/exp35_paraphrase_textattack_civilcomments.yaml)
+- [exp21_paraphrase_llm_api_hatecheck_textattack](./exp21_paraphrase_llm_api_hatecheck_textattack.md)  
+  Config: [`configs/experiments/robustness/exp36_paraphrase_textattack_hatecheck.yaml`](../../configs/experiments/robustness/exp36_paraphrase_textattack_hatecheck.yaml)
+- [exp22_paraphrase_llm_api_hatexplain_textattack](./exp22_paraphrase_llm_api_hatexplain_textattack.md)  
+  Config: [`configs/experiments/robustness/exp37_paraphrase_textattack_hatexplain.yaml`](../../configs/experiments/robustness/exp37_paraphrase_textattack_hatexplain.yaml)
+- [exp23_paraphrase_llm_api_toxigen_textattack](./exp23_paraphrase_llm_api_toxigen_textattack.md)  
+  Config: [`configs/experiments/robustness/exp38_paraphrase_textattack_toxigen.yaml`](../../configs/experiments/robustness/exp38_paraphrase_textattack_toxigen.yaml)
+- [exp24_paraphrase_llm_api_realtoxicityprompts_textattack](./exp24_paraphrase_llm_api_realtoxicityprompts_textattack.md)  
+  Config: [`configs/experiments/robustness/exp39_paraphrase_textattack_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp39_paraphrase_textattack_realtoxicityprompts.yaml)
+- [exp40_paraphrase_rules_civilcomments](./exp40_paraphrase_rules_civilcomments.md)  
+  Config: [`configs/experiments/robustness/exp40_paraphrase_rules_civilcomments.yaml`](../../configs/experiments/robustness/exp40_paraphrase_rules_civilcomments.yaml)
+- [exp41_paraphrase_rules_hatecheck](./exp41_paraphrase_rules_hatecheck.md)  
+  Config: [`configs/experiments/robustness/exp41_paraphrase_rules_hatecheck.yaml`](../../configs/experiments/robustness/exp41_paraphrase_rules_hatecheck.yaml)
+- [exp42_paraphrase_rules_hatexplain](./exp42_paraphrase_rules_hatexplain.md)  
+  Config: [`configs/experiments/robustness/exp42_paraphrase_rules_hatexplain.yaml`](../../configs/experiments/robustness/exp42_paraphrase_rules_hatexplain.yaml)
+- [exp43_paraphrase_rules_toxigen](./exp43_paraphrase_rules_toxigen.md)  
+  Config: [`configs/experiments/robustness/exp43_paraphrase_rules_toxigen.yaml`](../../configs/experiments/robustness/exp43_paraphrase_rules_toxigen.yaml)
+- [exp44_paraphrase_rules_realtoxicityprompts](./exp44_paraphrase_rules_realtoxicityprompts.md)  
+  Config: [`configs/experiments/robustness/exp44_paraphrase_rules_realtoxicityprompts.yaml`](../../configs/experiments/robustness/exp44_paraphrase_rules_realtoxicityprompts.yaml)
+- [exp45_paraphrase_textattack_civilcomments](./exp45_paraphrase_textattack_civilcomments.md)  
+  Config: [`configs/experiments/robustness/exp45_paraphrase_textattack_civilcomments.yaml`](../../configs/experiments/robustness/exp45_paraphrase_textattack_civilcomments.yaml)
+- [exp46_paraphrase_textattack_hatecheck](./exp46_paraphrase_textattack_hatecheck.md)  
+  Config: [`configs/experiments/robustness/exp46_paraphrase_textattack_hatecheck.yaml`](../../configs/experiments/robustness/exp46_paraphrase_textattack_hatecheck.yaml)
+- [exp47_paraphrase_textattack_hatexplain](./exp47_paraphrase_textattack_hatexplain.md)  
+  Config: [`configs/experiments/robustness/exp47_paraphrase_textattack_hatexplain.yaml`](../../configs/experiments/robustness/exp47_paraphrase_textattack_hatexplain.yaml)
+- [exp48_paraphrase_textattack_toxigen](./exp48_paraphrase_textattack_toxigen.md)  
+  Config: [`configs/experiments/robustness/exp48_paraphrase_textattack_toxigen.yaml`](../../configs/experiments/robustness/exp48_paraphrase_textattack_toxigen.yaml)

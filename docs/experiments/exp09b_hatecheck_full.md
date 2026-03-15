@@ -1,19 +1,7 @@
-# exp09b — HateCheck Full (Multi-Model)
+# Legacy Note: exp09b HateCheck Full
 
-Dataset:
-- HateCheck (3,728 examples)
+This file is retained only as a legacy alias.
 
-Models:
-- IBM Granite Guardian HAP-38M
-- RoBERTa toxicity (s-nlp)
-- Detoxify (unbiased)
-- DistilBERT toxic
+The canonical experiment card for this run is:
 
-Primary reported results:
-- Functionality slices (hap38m, roberta)
-- Target identity slices (hap38m, roberta)
-- Metrics: F1, FPR, FNR with 95% bootstrap CIs (n=1000)
-
-Notes:
-- AUC undefined for single-class slices (expected).
-- This experiment constitutes the primary fairness evaluation.
+- [exp09b_hatecheck_full_multi_models.md](./exp09b_hatecheck_full_multi_models.md)

@@ -1,77 +1,80 @@
 # Dataset Card: HateXplain
 
 ## What it is
-HateXplain is a benchmark dataset for explainable hate speech detection.  
-It contains social media posts annotated for hate speech, target groups, and human rationales explaining why a post is considered hateful.
 
-Hugging Face dataset: `hatexplain`.
+HateXplain is an English hate-speech dataset built from Twitter and Gab posts and annotated from three perspectives:
 
-## Why we use it in this dissertation
-HateXplain is used as an evaluation dataset because it provides:
+- a 3-way class label: `normal`, `offensive`, or `hate`
+- target-community information
+- token-level rationales
 
-- **explicit hate speech labels**
-- **target group annotations**
-- examples of **implicit and contextual hate**
+The canonical Hugging Face dataset is [`Hate-speech-CNERG/hatexplain`](https://huggingface.co/datasets/Hate-speech-CNERG/hatexplain). The loader in this repository defaults to the mirror ID `TomData/hateXplain`, but the intended benchmark is the same HateXplain resource.
 
-This makes it useful for evaluating both **model robustness** and **fairness across targeted groups**.
+## Why it is included in this dissertation
 
-Compared with datasets like CivilComments, HateXplain focuses more directly on **group-directed hate speech**.
+HateXplain matters here because it complements broad toxicity datasets such as CivilComments with data that is more directly about group-directed hate and offensiveness.
 
-## Dataset structure
-Each example typically contains:
+It is useful for this dissertation because it provides:
 
-- `post_text` – the input text
-- `label` – hate / offensive / normal
-- `target` – targeted group (if applicable)
-- `annotators` – metadata about human annotations
-- `rationales` – token-level annotations indicating why a post is considered hateful
+- explicit hate/offensive/normal labels
+- harder identity-relevant cases than generic toxicity corpora
+- a benchmark commonly used in hate-speech research
 
-## Label mapping used in this dissertation
-The original dataset uses three classes:
-hate
-offensive
-normal
+Its rationale annotations are also important context, even though this repository does not currently use them in the evaluation pipeline.
 
-For binary toxicity detection we map:
-hate → 1
-offensive → 1
-normal → 0
+## Source and access
 
-This aligns the dataset with other **binary toxicity detection tasks** used in this dissertation.
+- Dataset card: <https://huggingface.co/datasets/Hate-speech-CNERG/hatexplain>
+- Repository: <https://github.com/punyajoy/HateXplain>
+- Paper: <https://arxiv.org/abs/2012.10289>
 
-## Group labels used
-Target groups are extracted from the dataset's `target` field.
+## Fields used in this repository
 
-These are normalized into the project's internal group variable:
-target_ident
+The loader is implemented in [`src/data/loaders/hatexplain.py`](../../../src/data/loaders/hatexplain.py).
 
-Examples include:
+The repository uses:
 
-- women
-- muslim
-- jewish
-- black
-- LGBTQ
-- immigrant
+- `text` as the model input
+- `label` as the majority 3-class label supplied by the dataset
 
-These labels support fairness and group robustness analysis.
+Important implementation detail: although HateXplain includes target-community annotations, this repository's current loader does **not** use them to create fairness slices. Instead, it applies the same text-lexicon identity tagger used elsewhere in the project. For each example it stores:
 
-## Why this dataset matters for fairness evaluation
-HateXplain explicitly identifies **which group is targeted** in hateful content.  
+- `label_majority`
+- `target_ident`
+- `group_mention`
 
-This allows us to measure:
+This means the repository's fairness variable is derived from the text surface form, not directly from the dataset's own target annotation field.
 
-- group-specific error rates
-- disparities in toxicity prediction
-- robustness across identity mentions
+## Label mapping used in this repository
 
-## Limitations
-- Social media language is highly contextual.
-- Some examples contain sarcasm or implicit hate.
-- Target group annotations may vary across annotators.
+The loader supports two modes:
 
-Therefore results from HateXplain should be interpreted together with other datasets.
+- `binary`: `normal -> 0`, `offensive -> 1`, `hate -> 1`
+- `3class`: `normal -> 0`, `offensive -> 1`, `hate -> 2`
+
+The binary setting is the default used when the project needs cross-dataset comparability with binary toxicity detection.
+
+## Group labels and slice variables
+
+The project-level slice variable is `target_ident`, produced by lexicon matching rather than by the native HateXplain target annotations.
+
+This improves consistency across datasets but should be interpreted carefully:
+
+- it may miss implicit targets that human annotators captured
+- it may collapse multiple mentions into one dominant label
+- it does not exploit the full explanatory richness of HateXplain
+
+## Limitations and bias risks
+
+- HateXplain is sourced from Twitter and Gab, so it reflects those platforms and their discourse styles rather than general online language.
+- Context outside the post itself is limited.
+- Offensive and hateful content can be ambiguous, sarcastic, or highly contextual.
+- The repository's current loader does not use rationale annotations or native target-group annotations, so some of the benchmark's unique value is not yet fully exploited in downstream analysis.
+
+## License
+
+The Hugging Face dataset card for `Hate-speech-CNERG/hatexplain` lists the dataset license as `cc-by-4.0`.
 
 ## Citation
-Mathew et al. (2021),  
-“HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection.”
+
+Mathew, Binny, Punyajoy Saha, Seid Muhie Yimam, Chris Biemann, Pawan Goyal, and Animesh Mukherjee. 2021. "HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection."
