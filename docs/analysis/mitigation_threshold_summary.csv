@@ -1,0 +1,4 @@
+model,disparity_metric,baseline_threshold,mitigation_threshold,baseline_disparity,mitigated_disparity,disparity_delta
+hap38m,fpr_gap,0.5,0.0,0.0110294117647058,0.0,-0.0110294117647058
+roberta_toxicity,fpr_gap,0.5,0.0,0.0508474576271186,0.0,-0.0508474576271186
+detoxify_unbiased,fpr_gap,0.5,0.0,0.5735922902676693,0.0,-0.5735922902676693

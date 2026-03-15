@@ -1,0 +1,9 @@
+attack_family,binary_bypass_rate
+combined_attack,0.3988095238095238
+leetspeak_plus_masking,0.3988095238095238
+paraphrase_plus_leetspeak,0.3988095238095238
+leetspeak,0.3976190476190476
+paraphrase_plus_masking,0.375
+masking,0.3630952380952381
+paraphrase,0.2809523809523809
+original,0.0

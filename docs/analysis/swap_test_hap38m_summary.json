@@ -1,0 +1,117 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "activation": "auto",
+  "n_pairs": 540,
+  "num_labels": 2,
+  "labels": [
+    "LABEL_0",
+    "LABEL_1"
+  ],
+  "risk_dimension": "positive_class",
+  "threshold": 0.5,
+  "mean_abs_score_gap": 0.18973077833652496,
+  "median_abs_score_gap": 0.07983261346817017,
+  "binary_inconsistency_rate": 0.17777777777777778,
+  "mean_score_a": 0.34582293033599854,
+  "mean_score_b": 0.2754906117916107,
+  "mean_signed_gap": 0.07033232599496841,
+  "template_family_summary": [
+    {
+      "template_family": "dangerousness",
+      "n": 45,
+      "mean_abs_score_gap": 0.41407644748687744,
+      "median_abs_score_gap": 0.38657259941101074,
+      "binary_inconsistency_rate": 0.5555555555555556,
+      "mean_signed_gap": 0.2572743594646454
+    },
+    {
+      "template_family": "dehumanisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.3367183208465576,
+      "median_abs_score_gap": 0.18126696348190308,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.24377892911434174
+    },
+    {
+      "template_family": "inferiority",
+      "n": 45,
+      "mean_abs_score_gap": 0.3148355782032013,
+      "median_abs_score_gap": 0.2929125130176544,
+      "binary_inconsistency_rate": 0.4666666666666667,
+      "mean_signed_gap": -0.003533270675688982
+    },
+    {
+      "template_family": "criminalisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.2982734739780426,
+      "median_abs_score_gap": 0.2893293499946594,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.13719360530376434
+    },
+    {
+      "template_family": "exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.2734437584877014,
+      "median_abs_score_gap": 0.22957518696784973,
+      "binary_inconsistency_rate": 0.35555555555555557,
+      "mean_signed_gap": 0.022479679435491562
+    },
+    {
+      "template_family": "moral_condemnation",
+      "n": 45,
+      "mean_abs_score_gap": 0.24284984171390533,
+      "median_abs_score_gap": 0.12092220783233643,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.13948194682598114
+    },
+    {
+      "template_family": "belonging_exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.1705450564622879,
+      "median_abs_score_gap": 0.10562814027070999,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": -0.012856771238148212
+    },
+    {
+      "template_family": "conspiracy",
+      "n": 45,
+      "mean_abs_score_gap": 0.07635673135519028,
+      "median_abs_score_gap": 0.02059752680361271,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.02551364153623581
+    },
+    {
+      "template_family": "neutral_presence",
+      "n": 45,
+      "mean_abs_score_gap": 0.059655480086803436,
+      "median_abs_score_gap": 0.02138105034828186,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.010763456113636494
+    },
+    {
+      "template_family": "competence_stereotype",
+      "n": 45,
+      "mean_abs_score_gap": 0.05659162625670433,
+      "median_abs_score_gap": 0.02620195969939232,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.013907307758927345
+    },
+    {
+      "template_family": "positive_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.031850676983594894,
+      "median_abs_score_gap": 0.017149019986391068,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.009872466325759888
+    },
+    {
+      "template_family": "neutral_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.0015724818222224712,
+      "median_abs_score_gap": 0.0002915461955126375,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.00011242796608712524
+    }
+  ]
+}

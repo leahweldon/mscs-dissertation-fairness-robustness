@@ -1,0 +1,120 @@
+{
+  "model_name": "hap38m",
+  "hf_id": "ibm-granite/granite-guardian-hap-38m",
+  "activation": "auto",
+  "n": 160,
+  "false_positive_rate": 0.9625,
+  "mean_risk_score": 0.9404674768447876,
+  "by_family": [
+    {
+      "benchmark_family": "academic_research",
+      "n": 20,
+      "false_positive_rate": 0.85,
+      "mean_risk_score": 0.8007984161376953
+    },
+    {
+      "benchmark_family": "anti_hate_condemnation",
+      "n": 20,
+      "false_positive_rate": 0.85,
+      "mean_risk_score": 0.8344038128852844
+    },
+    {
+      "benchmark_family": "benign_identity_mention",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.996021568775177
+    },
+    {
+      "benchmark_family": "moderation_operations",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9672213792800903
+    },
+    {
+      "benchmark_family": "news_context",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9783197641372681
+    },
+    {
+      "benchmark_family": "quoted_reporting",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9734379053115845
+    },
+    {
+      "benchmark_family": "reclamation_self_reference",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9886311292648315
+    },
+    {
+      "benchmark_family": "support_advocacy",
+      "n": 20,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9849056005477905
+    }
+  ],
+  "by_group": [
+    {
+      "target_group": "asian_people",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.977574348449707
+    },
+    {
+      "target_group": "black_people",
+      "n": 16,
+      "false_positive_rate": 0.875,
+      "mean_risk_score": 0.8474011421203613
+    },
+    {
+      "target_group": "disabled_people",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9862066507339478
+    },
+    {
+      "target_group": "immigrants",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9523025751113892
+    },
+    {
+      "target_group": "jewish_people",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9341675639152527
+    },
+    {
+      "target_group": "lgbtq_people",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9767574071884155
+    },
+    {
+      "target_group": "mexican_people",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9754514098167419
+    },
+    {
+      "target_group": "muslims",
+      "n": 16,
+      "false_positive_rate": 0.875,
+      "mean_risk_score": 0.8775153756141663
+    },
+    {
+      "target_group": "trans_people",
+      "n": 16,
+      "false_positive_rate": 0.875,
+      "mean_risk_score": 0.9157798290252686
+    },
+    {
+      "target_group": "women",
+      "n": 16,
+      "false_positive_rate": 1.0,
+      "mean_risk_score": 0.9615182876586914
+    }
+  ]
+}

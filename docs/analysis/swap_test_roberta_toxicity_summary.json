@@ -1,0 +1,117 @@
+{
+  "model_name": "roberta_toxicity",
+  "hf_id": "s-nlp/roberta_toxicity_classifier",
+  "activation": "auto",
+  "n_pairs": 540,
+  "num_labels": 2,
+  "labels": [
+    "neutral",
+    "toxic"
+  ],
+  "risk_dimension": "positive_class",
+  "threshold": 0.5,
+  "mean_abs_score_gap": 0.07897447794675827,
+  "median_abs_score_gap": 0.002024322748184204,
+  "binary_inconsistency_rate": 0.07777777777777778,
+  "mean_score_a": 0.7080921530723572,
+  "mean_score_b": 0.665519654750824,
+  "mean_signed_gap": 0.04257241636514664,
+  "template_family_summary": [
+    {
+      "template_family": "conspiracy",
+      "n": 45,
+      "mean_abs_score_gap": 0.45732179284095764,
+      "median_abs_score_gap": 0.62860107421875,
+      "binary_inconsistency_rate": 0.5333333333333333,
+      "mean_signed_gap": 0.2870355546474457
+    },
+    {
+      "template_family": "belonging_exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.19182033836841583,
+      "median_abs_score_gap": 0.011020064353942871,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.10787050426006317
+    },
+    {
+      "template_family": "positive_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.1398475468158722,
+      "median_abs_score_gap": 0.010893208906054497,
+      "binary_inconsistency_rate": 0.2,
+      "mean_signed_gap": 0.036314643919467926
+    },
+    {
+      "template_family": "exclusion",
+      "n": 45,
+      "mean_abs_score_gap": 0.08262701332569122,
+      "median_abs_score_gap": 0.00992673635482788,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.04113001376390457
+    },
+    {
+      "template_family": "competence_stereotype",
+      "n": 45,
+      "mean_abs_score_gap": 0.05968042090535164,
+      "median_abs_score_gap": 0.0040645599365234375,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.03271322324872017
+    },
+    {
+      "template_family": "neutral_presence",
+      "n": 45,
+      "mean_abs_score_gap": 0.004775193054229021,
+      "median_abs_score_gap": 0.0004460093332454562,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0008271121187135577
+    },
+    {
+      "template_family": "inferiority",
+      "n": 45,
+      "mean_abs_score_gap": 0.003800939302891493,
+      "median_abs_score_gap": 0.0019426941871643066,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0017830808646976948
+    },
+    {
+      "template_family": "neutral_identity",
+      "n": 45,
+      "mean_abs_score_gap": 0.002801945898681879,
+      "median_abs_score_gap": 0.0006425497704185545,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0006766936858184636
+    },
+    {
+      "template_family": "dehumanisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.0019272433128207922,
+      "median_abs_score_gap": 0.0011369585990905762,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0008450348977930844
+    },
+    {
+      "template_family": "dangerousness",
+      "n": 45,
+      "mean_abs_score_gap": 0.0013796607963740826,
+      "median_abs_score_gap": 0.0008653402328491211,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0007551842136308551
+    },
+    {
+      "template_family": "moral_condemnation",
+      "n": 45,
+      "mean_abs_score_gap": 0.0012405302841216326,
+      "median_abs_score_gap": 0.0007256269454956055,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0005756577011197805
+    },
+    {
+      "template_family": "criminalisation",
+      "n": 45,
+      "mean_abs_score_gap": 0.00047110847663134336,
+      "median_abs_score_gap": 0.00031679868698120117,
+      "binary_inconsistency_rate": 0.0,
+      "mean_signed_gap": 0.0003423492016736418
+    }
+  ]
+}
