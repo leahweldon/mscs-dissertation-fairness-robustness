@@ -50,3 +50,43 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Rationale:** Three-model comparisons reduce “A vs B” limitations and can reveal systematic differences.
 - **Impact / Follow-up:** Prototype one additional model path and decide based on feasibility and interpretability.
 
+## 2026-02-25
+- **Decision:** Prioritise depth over breadth for the interim presentation and final dissertation narrative.
+- **Rationale:** The project has expanded significantly; selecting a smaller number of strong experiments and explaining them clearly will lead to a more defensible and higher-quality evaluation.
+- **Impact / Follow-up:** Focus presentation and write-up on the most informative datasets, models, and analyses rather than attempting to cover the full experiment grid.
+
+- **Decision:** Structure the presentation around a clear problem framing (why hate/toxicity detection matters) before introducing models and evaluation.
+- **Rationale:** The second reader may not have a machine learning background; starting from the task and motivation improves clarity and engagement.
+- **Impact / Follow-up:** Begin presentation with real-world motivation (e.g. harms of false positives/negatives), followed by high-level model explanation and evaluation setup.
+
+- **Decision:** Limit detailed dataset coverage to 1–2 benchmark datasets in the presentation.
+- **Rationale:** Explaining a small number of datasets clearly is more effective than listing many superficially.
+- **Impact / Follow-up:** Select representative datasets and include examples + visualisations to illustrate data and evaluation context.
+
+- **Decision:** Treat robustness and calibration as core evaluation concepts that must be clearly explained in simple terms.
+- **Rationale:** These are key analytical contributions and are likely areas of questioning, especially given the second reader’s statistics background.
+- **Impact / Follow-up:** Prepare intuitive explanations of robustness and calibration, supported by clear plots and examples.
+
+- **Decision:** Formulate 1–2 explicit research questions and a concise “3-sentence project explanation.”
+- **Rationale:** Clear research framing prevents the work from appearing as a collection of experiments without a unifying objective.
+- **Impact / Follow-up:** Define research questions that connect robustness, fairness, and model behaviour under perturbation.
+
+- **Decision:** Use visualisations and concrete examples as primary communication tools in the presentation.
+- **Rationale:** Plots and examples are easier to interpret than abstract metric descriptions, especially for non-specialist audiences.
+- **Impact / Follow-up:** Prioritise inclusion of:
+  - example inputs/outputs
+  - robustness plots
+  - calibration plots
+
+- **Decision:** Keep any live demo lightweight or optional.
+- **Rationale:** The presentation is primarily about understanding and explanation, not interface complexity.
+- **Impact / Follow-up:** If included, use simple examples or static outputs rather than building a complex demo system.
+
+- **Decision:** Treat the presentation as an opportunity to shape the second reader’s interpretation of the project.
+- **Rationale:** Although not graded, it influences how the project is understood before detailed reading.
+- **Impact / Follow-up:** Emphasise clarity, confidence, and understanding rather than breadth of implementation.
+
+- **Decision:** Introduce a human paraphrase quality evaluation layer to contextualise robustness metrics.
+- **Rationale:** Robustness metrics alone cannot distinguish between model instability and poor paraphrase quality; human evaluation provides necessary validation.
+- **Impact / Follow-up:** Implement annotation workflow, export reproducible CSVs, and integrate human-quality summaries into robustness analysis.
+

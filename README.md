@@ -66,6 +66,7 @@ Key documentation entry points:
 - [`docs/datasets/README.md`](docs/datasets/README.md)
 - [`docs/models/README.md`](docs/models/README.md)
 - [`docs/experiments/README.md`](docs/experiments/README.md)
+- [`docs/evaluation/README.md`](docs/evaluation/README.md)
 - [`docs/experiment_overview.md`](docs/experiment_overview.md)
 - [`docs/reproducibility.md`](docs/reproducibility.md)
 
