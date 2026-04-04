@@ -1,6 +1,10 @@
+"""
+Generates a per-model metrics summary from a single experiment run directory.
+"""
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 from typing import List, Dict, Any
@@ -43,7 +47,6 @@ def main() -> None:
 
     # write CSV
     out_csv = run_dir / f"{args.out_prefix}.csv"
-    import csv
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else [])
         w.writeheader()

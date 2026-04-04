@@ -1,3 +1,6 @@
+"""
+Samples paraphrases from a run for human quality inspection.
+"""
 from __future__ import annotations
 
 import argparse

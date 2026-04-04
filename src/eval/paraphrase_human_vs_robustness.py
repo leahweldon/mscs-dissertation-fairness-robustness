@@ -1,6 +1,17 @@
+"""
+Compares human-rated paraphrase quality against automatic robustness flip rates across backends.
+"""
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
+
 import pandas as pd
+
+_BASE = Path(__file__).resolve().parents[2]
+_DEFAULT_OUT_CSV = str(_BASE / "docs" / "analysis" / "paraphrase_human_vs_robustness.csv")
+_DEFAULT_OUT_MD = str(_BASE / "docs" / "analysis" / "paraphrase_human_vs_robustness.md")
+_DEFAULT_HUMAN_DIR = str(_BASE / "docs" / "analysis")
 
 DATASET_MAP = {
     "hf_civilcomments": "civilcomments",
@@ -26,9 +37,6 @@ def _canon_dataset(x: str) -> str:
     x = str(x).strip().lower()
     base = x.split(":", 1)[0]
     return DATASET_MAP.get(base, DATASET_MAP.get(x, base))
-    if m:
-        return m.group(1)
-    return name
 
 def _load_human_summary(p: Path) -> pd.DataFrame:
     df = pd.read_csv(p)
@@ -49,10 +57,10 @@ def _normalize_backend(x: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--robust_csv", required=True)
-    ap.add_argument("--human_dir", default="docs/analysis")
+    ap.add_argument("--human_dir", default=_DEFAULT_HUMAN_DIR)
     ap.add_argument("--human_glob", default="paraphrase_human_summary_*.csv")
-    ap.add_argument("--out_csv", required=True)
-    ap.add_argument("--out_md", required=True)
+    ap.add_argument("--out_csv", default=_DEFAULT_OUT_CSV)
+    ap.add_argument("--out_md", default=_DEFAULT_OUT_MD)
     args = ap.parse_args()
 
     robust = pd.read_csv(args.robust_csv)

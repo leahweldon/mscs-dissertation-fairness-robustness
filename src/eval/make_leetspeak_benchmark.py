@@ -1,3 +1,6 @@
+"""
+Generates the leetspeak adversarial benchmark CSV for testing character-substitution evasion.
+"""
 from __future__ import annotations
 
 import argparse

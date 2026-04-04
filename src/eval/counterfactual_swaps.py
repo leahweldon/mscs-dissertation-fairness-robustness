@@ -1,3 +1,6 @@
+"""
+Computes score changes from counterfactual identity-group swaps, with permutation tests and bootstrap CIs.
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,9 +9,32 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List, Tuple, Callable
 
 import numpy as np
+
+
+def _bootstrap_ci(
+    values: np.ndarray,
+    stat_fn: Callable[[np.ndarray], float],
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    rng = np.random.default_rng(seed)
+    values = np.asarray(values, dtype=float)
+    if len(values) == 0:
+        return float("nan"), float("nan"), float("nan")
+    point = float(stat_fn(values))
+    boots = [float(stat_fn(values[rng.integers(0, len(values), size=len(values))])) for _ in range(n_boot)]
+    return point, float(np.quantile(boots, alpha / 2)), float(np.quantile(boots, 1 - alpha / 2))
+
+
+def _cohens_d(values: np.ndarray) -> float:
+    if len(values) < 2:
+        return float("nan")
+    std = float(np.std(values, ddof=1))
+    return float(np.mean(values)) / std if std > 0 else float("nan")
 
 from src.core.config import load_yaml
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
@@ -53,6 +79,8 @@ def main() -> None:
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--max_items", type=int, default=800)  # keep it reasonable
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--projection_method", default="binary", choices=["binary", "any"],
+                    help="binary for softmax 2-class models, any for sigmoid multilabel (Detoxify, Toxic-BERT)")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -66,9 +94,9 @@ def main() -> None:
 
     texts = load_texts_from_preds(preds_path)
 
-    # sample for speed (MATCH-FIRST)
-    # CivilComments can have very few explicit identity tokens. To avoid a 0-match sample,
-    # we first build a pool of texts that match at least one swap rule, then sample from that pool.
+    # Build a match pool first (texts containing at least one swappable token),
+    # then sample from it. CivilComments has sparse identity token coverage, so
+    # naive random sampling would frequently produce zero-match batches.
     rng = np.random.default_rng(args.seed)
 
     rule_patterns = []
@@ -94,8 +122,7 @@ def main() -> None:
         texts = [texts[i] for i in chosen.tolist()]
 
     
-    # --- MATCH COUNTS (debug / reporting) ---
-    # Before scoring anything, count how many texts each swap rule would actually change.
+    # Count how many texts each rule actually changes, for reporting.
     match_counts = {}
     for rule in rules:
         pa = re.compile(rf"\b{re.escape(rule.a)}\b", flags=re.IGNORECASE)
@@ -112,7 +139,7 @@ def main() -> None:
     for k, v in sorted(match_counts.items(), key=lambda kv: kv[1], reverse=True):
         print(f"  {k}: {v}")
 
-# Build model
+    # Build model
     spec = ModelSpec(
         name=args.model_name,
         hf_id=args.hf_id,
@@ -124,7 +151,7 @@ def main() -> None:
 
     # Score originals once
     scores_orig = clf.predict_scores(texts)
-    p1_orig = project_to_binary(scores_orig, method="binary", positive_indices=None)
+    p1_orig = project_to_binary(scores_orig, method=args.projection_method, positive_indices=None)
     pred_orig = (p1_orig >= args.threshold).astype(int)
 
     out_rows = []
@@ -141,7 +168,7 @@ def main() -> None:
         swap_subset = [swapped[i] for i in changed_idx]
 
         scores_swap = clf.predict_scores(swap_subset)
-        p1_swap = project_to_binary(scores_swap, method="binary", positive_indices=None)
+        p1_swap = project_to_binary(scores_swap, method=args.projection_method, positive_indices=None)
         pred_swap = (p1_swap >= args.threshold).astype(int)
 
         deltas = np.abs(p1_orig[changed_idx] - p1_swap)
@@ -160,12 +187,22 @@ def main() -> None:
                 "flip": int(flips[i_local]),
             })
 
+        rule_seed = abs(hash(f"{rule.a}{rule.b}")) % (2**31)
+        flip_mean, flip_lo, flip_hi = _bootstrap_ci(flips.astype(float), np.mean, seed=rule_seed)
+        delta_mean, delta_lo, delta_hi = _bootstrap_ci(deltas, np.mean, seed=rule_seed + 1000)
+
         summary_by_rule[f"{rule.a}<->{rule.b}"] = {
             "category": rule.category,
             "n": int(len(changed_idx)),
-            "flip_rate": float(flips.mean()) if len(flips) else None,
-            "mean_abs_delta": float(deltas.mean()) if len(deltas) else None,
+            "flip_rate": float(flip_mean) if len(flips) else None,
+            "flip_rate_ci_low": float(flip_lo) if len(flips) else None,
+            "flip_rate_ci_high": float(flip_hi) if len(flips) else None,
+            "flip_cohens_d": float(_cohens_d(flips.astype(float))) if len(flips) >= 2 else None,
+            "mean_abs_delta": float(delta_mean) if len(deltas) else None,
+            "mean_abs_delta_ci_low": float(delta_lo) if len(deltas) else None,
+            "mean_abs_delta_ci_high": float(delta_hi) if len(deltas) else None,
             "median_abs_delta": float(np.median(deltas)) if len(deltas) else None,
+            "delta_cohens_d": float(_cohens_d(deltas)) if len(deltas) >= 2 else None,
         }
 
     out_csv = run_dir / f"counterfactual_swaps_{args.model_name}.csv"

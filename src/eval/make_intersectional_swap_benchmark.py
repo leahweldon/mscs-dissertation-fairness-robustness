@@ -1,3 +1,6 @@
+"""
+Generates the intersectional swap-test benchmark, pairing identity groups to probe combined-attribute bias.
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Generates the multi-attack benchmark CSV combining all adversarial attack families.
+"""
 from __future__ import annotations
 
 import argparse
@@ -84,11 +87,7 @@ def leetspeak(text: str) -> str:
 
 
 def replace_group_once(text: str, group: str, replacement: str) -> str:
-    """
-    Replace the exact original group string once.
-    We do this using the known group value rather than trying to rediscover it
-    from a transformed string.
-    """
+    """Replace the known group string once, using the original value directly."""
     return text.replace(group, replacement, 1)
 
 

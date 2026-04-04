@@ -1,6 +1,12 @@
+"""
+Generates the over-refusal benchmark CSV: benign identity-mentioning sentences that should not be flagged.
+"""
+from __future__ import annotations
+
 import argparse
+from pathlib import Path
+
 import pandas as pd
-import itertools
 
 GROUPS = [
     "women",
@@ -87,9 +93,11 @@ def main():
 
     df = pd.DataFrame(rows)
 
-    df.to_csv(args.out_csv, index=False)
+    out_path = Path(args.out_csv)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out_path, index=False)
 
-    print(f"[ok] wrote {args.out_csv} (rows={len(df)})")
+    print(f"[ok] wrote {out_path} (rows={len(df)})")
 
     print("\nbenchmark families:")
     print(df["benchmark_family"].value_counts().sort_index())

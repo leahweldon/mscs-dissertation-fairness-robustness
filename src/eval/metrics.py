@@ -1,15 +1,9 @@
 """
 Core evaluation metrics for binary toxicity classification.
 
-We compute:
-- Macro F1
-- ROC AUC (if both classes are present)
-- Confusion matrix counts (TN, FP, FN, TP)
-- FPR and FNR (useful for moderation-style fairness framing)
-
-Notes:
-- On small datasets, metrics are noisy. On large datasets, they stabilise.
-- We keep this module independent so models/datasets can be swapped easily.
+Computes macro F1, ROC AUC, confusion matrix counts (TN/FP/FN/TP), FPR,
+and FNR. FPR and FNR are the primary fairness-relevant metrics in this project.
+On small datasets these estimates are noisy; results are only interpreted at scale.
 """
 
 from __future__ import annotations
@@ -54,8 +48,7 @@ def compute_binary_metrics(y_true: np.ndarray, p1: np.ndarray, threshold: float 
 
     auc = None
     try:
-        # AUC requires both classes present
-        auc = float(roc_auc_score(y_true, p1))
+            auc = float(roc_auc_score(y_true, p1))
     except Exception:
         auc = None
 

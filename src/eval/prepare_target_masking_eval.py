@@ -1,3 +1,6 @@
+"""
+Prepares the target-masking evaluation CSV by normalising and validating column names.
+"""
 from __future__ import annotations
 
 import argparse

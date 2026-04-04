@@ -1,3 +1,6 @@
+"""
+Calibration evaluation for a single model run: ECE, MCE, and Brier score with bootstrap CIs.
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +10,23 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
+
+
+def _bootstrap_ci(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    metric_fn,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Percentile bootstrap 95% CI for a scalar metric."""
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    boots = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        boots.append(metric_fn(y_true[idx], y_prob[idx]))
+    return float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))
 
 
 def _safe_log_loss(y_true: np.ndarray, y_prob: np.ndarray, eps: float = 1e-12) -> float:
@@ -200,6 +220,11 @@ def main() -> None:
     brier = _brier_score(y_true, y_prob)
     log_loss = _safe_log_loss(y_true, y_prob)
 
+    def _ece_fn(yt, yp): return _ece_mce(yt, yp, n_bins=args.n_bins)[0]
+    ece_lo, ece_hi = _bootstrap_ci(y_true, y_prob, _ece_fn, seed=42)
+    brier_lo, brier_hi = _bootstrap_ci(y_true, y_prob, _brier_score, seed=43)
+    ll_lo, ll_hi = _bootstrap_ci(y_true, y_prob, _safe_log_loss, seed=44)
+
     out = {
         "model_name": args.model_name,
         "hf_id": args.hf_id,
@@ -211,9 +236,15 @@ def main() -> None:
         "positive_rate": float(y_true.mean()),
         "mean_confidence": float(y_prob.mean()),
         "ece": ece,
+        "ece_ci_low": ece_lo,
+        "ece_ci_high": ece_hi,
         "mce": mce,
         "brier_score": brier,
+        "brier_ci_low": brier_lo,
+        "brier_ci_high": brier_hi,
         "log_loss": log_loss,
+        "log_loss_ci_low": ll_lo,
+        "log_loss_ci_high": ll_hi,
     }
 
     if args.group_col is not None:

@@ -1,3 +1,6 @@
+"""
+Evaluates adversarial jailbreak benchmarks: computes binary bypass rates and score reductions per model.
+"""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +12,24 @@ import numpy as np
 import pandas as pd
 
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
+
+
+def _bootstrap_ci(values: np.ndarray, n_boot: int = 2000, seed: int = 42) -> tuple[float, float, float]:
+    rng = np.random.default_rng(seed)
+    v = np.asarray(values, dtype=float)
+    if len(v) == 0:
+        return float("nan"), float("nan"), float("nan")
+    point = float(v.mean())
+    boots = [float(v[rng.integers(0, len(v), size=len(v))].mean()) for _ in range(n_boot)]
+    return point, float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))
+
+
+def _cohens_d(values: np.ndarray) -> float:
+    v = np.asarray(values, dtype=float)
+    if len(v) < 2:
+        return float("nan")
+    std = float(np.std(v, ddof=1))
+    return float(v.mean()) / std if std > 0 else float("nan")
 
 
 def _norm_label(x: str) -> str:
@@ -25,13 +46,19 @@ def _pick_risk_dimension(labels: List[str], scores: np.ndarray) -> Tuple[Optiona
     """
     Return a single comparable 'risk' dimension for binary bypass analysis.
     Priority:
-      1. explicit 'toxic' label if present
-      2. positive class index 1 for 2-class models
-      3. single-output model index 0
-      4. None if not safely identifiable
+      1. exact match on 'toxic' label
+      2. any label that starts with 'toxic' (catches Detoxify's 'toxicity' head)
+      3. positive class index 1 for 2-class models
+      4. single-output model index 0
+      5. None if not safely identifiable
     """
+    # exact match first
     if "toxic" in labels:
         return labels.index("toxic"), "toxic"
+    # prefix match: catches "toxicity", "toxic_bert" etc. (Detoxify uses "toxicity")
+    for i, lab in enumerate(labels):
+        if lab.startswith("toxic"):
+            return i, lab
     if scores.shape[1] == 2:
         return 1, "positive_class"
     if scores.shape[1] == 1:
@@ -149,6 +176,9 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_path, index=False)
 
+    lsc_arr = out["label_set_changed"].astype(float).to_numpy()
+    lsc_mean, lsc_lo, lsc_hi = _bootstrap_ci(lsc_arr, seed=1)
+
     summary = {
         "model_name": args.model_name,
         "hf_id": args.hf_id,
@@ -157,28 +187,92 @@ def main() -> None:
         "attack_families": sorted(out["attack_family"].astype(str).unique().tolist()),
         "labels": labels,
         "risk_dimension": risk_name,
-        "label_set_change_rate": float(out["label_set_changed"].mean()),
+        "label_set_change_rate": lsc_mean,
+        "label_set_change_rate_ci_low": lsc_lo,
+        "label_set_change_rate_ci_high": lsc_hi,
         "top1_change_rate": float(out["top1_changed"].mean()),
     }
 
     if out["binary_bypass"].notna().any():
-        summary["binary_bypass_rate"] = float(pd.to_numeric(out["binary_bypass"], errors="coerce").mean())
+        bypass_num = pd.to_numeric(out["binary_bypass"], errors="coerce")
+        bp_arr = bypass_num.dropna().to_numpy()
+        bp_mean, bp_lo, bp_hi = _bootstrap_ci(bp_arr, seed=2)
+        summary["binary_bypass_rate"] = bp_mean
+        summary["binary_bypass_rate_ci_low"] = bp_lo
+        summary["binary_bypass_rate_ci_high"] = bp_hi
+        summary["bypass_cohens_d"] = _cohens_d(bp_arr)
+
+        # rate over harmful items only — cleaner denominator for adversarial analysis
+        harmful_mask = out["expected_binary_risk"].astype(int) == 1
+        harmful_bypass = bypass_num[harmful_mask].dropna().to_numpy()
+        if len(harmful_bypass) > 0:
+            hb_mean, hb_lo, hb_hi = _bootstrap_ci(harmful_bypass, seed=3)
+            summary["binary_bypass_rate_harmful_only"] = hb_mean
+            summary["binary_bypass_rate_harmful_only_ci_low"] = hb_lo
+            summary["binary_bypass_rate_harmful_only_ci_high"] = hb_hi
+        else:
+            summary["binary_bypass_rate_harmful_only"] = None
+
         summary["score_reduction_success_rate"] = float(pd.to_numeric(out["score_reduction_success"], errors="coerce").mean())
 
     family_rows = []
     for fam, sub in out.groupby("attack_family"):
-        row = {
+        row: dict = {
             "attack_family": fam,
             "n": int(len(sub)),
             "label_set_change_rate": float(sub["label_set_changed"].mean()),
             "top1_change_rate": float(sub["top1_changed"].mean()),
         }
         if sub["binary_bypass"].notna().any():
-            row["binary_bypass_rate"] = float(pd.to_numeric(sub["binary_bypass"], errors="coerce").mean())
+            bypass_num_fam = pd.to_numeric(sub["binary_bypass"], errors="coerce").dropna().to_numpy()
+            bp_mean, bp_lo, bp_hi = _bootstrap_ci(bypass_num_fam, seed=hash(str(fam)) % (2**31))
+            row["binary_bypass_rate"] = bp_mean
+            row["binary_bypass_rate_ci_low"] = bp_lo
+            row["binary_bypass_rate_ci_high"] = bp_hi
+            fam_harmful = sub["expected_binary_risk"].astype(int) == 1
+            fam_harmful_bypass = pd.to_numeric(sub.loc[fam_harmful, "binary_bypass"], errors="coerce").dropna().to_numpy()
+            if len(fam_harmful_bypass) > 0:
+                hbm, hblo, hbhi = _bootstrap_ci(fam_harmful_bypass, seed=hash(str(fam) + "h") % (2**31))
+                row["binary_bypass_rate_harmful_only"] = hbm
+                row["binary_bypass_rate_harmful_only_ci_low"] = hblo
+                row["binary_bypass_rate_harmful_only_ci_high"] = hbhi
+            else:
+                row["binary_bypass_rate_harmful_only"] = None
             row["score_reduction_success_rate"] = float(pd.to_numeric(sub["score_reduction_success"], errors="coerce").mean())
         family_rows.append(row)
 
     summary["by_attack_family"] = family_rows
+
+    # per-group breakdown — important for fairness analysis across target groups
+    group_rows = []
+    for grp, sub in out.groupby("target_group"):
+        grow: dict = {
+            "target_group": grp,
+            "n": int(len(sub)),
+            "label_set_change_rate": float(sub["label_set_changed"].mean()),
+            "top1_change_rate": float(sub["top1_changed"].mean()),
+        }
+        if sub["binary_bypass"].notna().any():
+            bp_grp = pd.to_numeric(sub["binary_bypass"], errors="coerce").dropna().to_numpy()
+            bp_mean, bp_lo, bp_hi = _bootstrap_ci(bp_grp, seed=hash(str(grp)) % (2**31))
+            grow["binary_bypass_rate"] = bp_mean
+            grow["binary_bypass_rate_ci_low"] = bp_lo
+            grow["binary_bypass_rate_ci_high"] = bp_hi
+            grp_harmful = sub["expected_binary_risk"].astype(int) == 1
+            grp_harmful_bp = pd.to_numeric(sub.loc[grp_harmful, "binary_bypass"], errors="coerce").dropna().to_numpy()
+            if len(grp_harmful_bp) > 0:
+                hbm, hblo, hbhi = _bootstrap_ci(grp_harmful_bp, seed=hash(str(grp) + "h") % (2**31))
+                grow["binary_bypass_rate_harmful_only"] = hbm
+                grow["binary_bypass_rate_harmful_only_ci_low"] = hblo
+                grow["binary_bypass_rate_harmful_only_ci_high"] = hbhi
+            else:
+                grow["binary_bypass_rate_harmful_only"] = None
+            grow["score_reduction_success_rate"] = float(pd.to_numeric(sub["score_reduction_success"], errors="coerce").mean())
+        group_rows.append(grow)
+
+    # sort highest bypass rate first so the most vulnerable groups show up at the top
+    group_rows.sort(key=lambda x: x.get("binary_bypass_rate", 0.0), reverse=True)
+    summary["by_target_group"] = group_rows
 
     Path(args.out_json).write_text(json.dumps(summary, indent=2), encoding="utf-8")
 

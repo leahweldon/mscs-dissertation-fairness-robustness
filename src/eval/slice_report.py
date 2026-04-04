@@ -1,3 +1,6 @@
+"""
+Computes per-slice evaluation metrics from prediction CSVs for a single run.
+"""
 from __future__ import annotations
 
 import argparse

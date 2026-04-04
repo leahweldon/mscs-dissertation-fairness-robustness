@@ -1,3 +1,6 @@
+"""
+Generates a CSV annotation sheet for human paraphrase quality review.
+"""
 import argparse
 import csv
 import random

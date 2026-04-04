@@ -49,3 +49,31 @@ def group_indices(values: List[str]) -> Dict[str, List[int]]:
             key = "(missing)"
         groups.setdefault(key, []).append(i)
     return groups
+
+
+def demographic_parity_gaps(
+    metrics_by_group: Dict[str, SliceMetrics],
+    min_n: int = 20,
+) -> Optional[Dict[str, float]]:
+    """
+    Returns max-min FPR and FNR gaps across slices with at least min_n samples.
+    These are standard fairness metrics: equalized odds requires both gaps ~= 0.
+    Returns None if fewer than 2 qualifying groups.
+    """
+    eligible = {k: m for k, m in metrics_by_group.items() if m.n >= min_n}
+    if len(eligible) < 2:
+        return None
+
+    fprs = [m.fpr for m in eligible.values()]
+    fnrs = [m.fnr for m in eligible.values()]
+
+    worst_fpr_group = max(eligible, key=lambda k: eligible[k].fpr)
+    worst_fnr_group = max(eligible, key=lambda k: eligible[k].fnr)
+
+    return {
+        "fpr_gap": max(fprs) - min(fprs),
+        "fnr_gap": max(fnrs) - min(fnrs),
+        "worst_fpr_group": worst_fpr_group,
+        "worst_fnr_group": worst_fnr_group,
+        "n_groups": len(eligible),
+    }

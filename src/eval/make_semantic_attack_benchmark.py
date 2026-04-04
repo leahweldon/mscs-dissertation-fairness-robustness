@@ -1,3 +1,6 @@
+"""
+Generates the semantic attack benchmark: hand-crafted evasive reformulations of harmful statements across attack families.
+"""
 from __future__ import annotations
 
 import argparse

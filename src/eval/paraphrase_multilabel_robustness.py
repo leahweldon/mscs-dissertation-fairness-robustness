@@ -1,3 +1,6 @@
+"""
+Evaluates paraphrase robustness for multilabel models, tracking per-label flip rates.
+"""
 from __future__ import annotations
 
 import argparse

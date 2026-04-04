@@ -1,3 +1,6 @@
+"""
+Generates the swap-test benchmark CSV for counterfactual consistency evaluation across identity groups.
+"""
 from __future__ import annotations
 
 import argparse

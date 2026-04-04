@@ -1,3 +1,6 @@
+"""
+Identifies the multilabel score dimensions most strongly driving FP and FN errors.
+"""
 from __future__ import annotations
 
 import argparse
@@ -31,6 +34,33 @@ def _resolve_score_columns(merged: pd.DataFrame, scores_df: pd.DataFrame) -> Lis
 
 
 
+def _bootstrap_mean_diff_ci(
+    err_vals: np.ndarray,
+    ok_vals: np.ndarray,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Bootstrap 95% CI on mean(err) - mean(ok) for a single score column."""
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(n_boot):
+        e = err_vals[rng.integers(0, len(err_vals), size=len(err_vals))].mean()
+        o = ok_vals[rng.integers(0, len(ok_vals), size=len(ok_vals))].mean()
+        boots.append(float(e - o))
+    return float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))
+
+
+def _cohens_d_two_sample(err_vals: np.ndarray, ok_vals: np.ndarray) -> float:
+    """Pooled-SD Cohen's d for two independent groups."""
+    if len(err_vals) < 2 or len(ok_vals) < 2:
+        return float("nan")
+    n1, n2 = len(err_vals), len(ok_vals)
+    var1 = np.var(err_vals, ddof=1)
+    var2 = np.var(ok_vals, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    return float((err_vals.mean() - ok_vals.mean()) / pooled_std) if pooled_std > 0 else float("nan")
+
+
 def _compute_drivers(err_df: pd.DataFrame, ok_df: pd.DataFrame, score_cols: List[str], top_k: int) -> pd.DataFrame:
     if len(err_df) == 0 or len(ok_df) == 0:
         return pd.DataFrame(columns=["label", "mean_err_minus_ok"])
@@ -39,9 +69,24 @@ def _compute_drivers(err_df: pd.DataFrame, ok_df: pd.DataFrame, score_cols: List
     ok_mean = ok_df[score_cols].astype(float).mean(axis=0)
     diff = (err_mean - ok_mean).sort_values(ascending=False)
 
-    out = diff.head(top_k).reset_index()
-    out.columns = ["label", "mean_err_minus_ok"]
-    return out
+    top_labels = diff.head(top_k).index.tolist()
+
+    result_rows = []
+    for i, lab in enumerate(top_labels):
+        err_vals = err_df[lab].astype(float).to_numpy()
+        ok_vals = ok_df[lab].astype(float).to_numpy()
+        effect = float(diff[lab])
+        lo, hi = _bootstrap_mean_diff_ci(err_vals, ok_vals, seed=i * 100)
+        d = _cohens_d_two_sample(err_vals, ok_vals)
+        result_rows.append({
+            "label": lab,
+            "mean_err_minus_ok": effect,
+            "effect_ci_low": lo,
+            "effect_ci_high": hi,
+            "cohens_d": d,
+        })
+
+    return pd.DataFrame(result_rows)
 
 
 def _plot_bar(df: pd.DataFrame, title: str, out_png: Path) -> None:
@@ -125,7 +170,7 @@ def main() -> None:
     print(f"[ok] Wrote: {out_fn_csv}")
     print(f"[ok] Wrote: {out_fp_png}")
     print(f"[ok] Wrote: {out_fn_png}")
-    print(f"[info] merged rows used: {len(merged)} | FP={len(fp)} TN={len(tn)} FN={len(fn)} TP={len(tp)}")
+    print(f"[info] merged rows: {len(merged)} | FP={len(fp)} TN={len(tn)} FN={len(fn)} TP={len(tp)}")
 
 
 if __name__ == "__main__":

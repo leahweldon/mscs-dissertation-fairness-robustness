@@ -1,3 +1,6 @@
+"""
+Aggregates paraphrase robustness metrics across models and datasets into a summary report.
+"""
 from __future__ import annotations
 
 import argparse
@@ -5,6 +8,10 @@ import csv
 import json
 from pathlib import Path
 from typing import Dict, Any, List
+
+_BASE = Path(__file__).resolve().parents[2]
+_DEFAULT_OUT_CSV = str(_BASE / "docs" / "analysis" / "paraphrase_robustness_summary.csv")
+_DEFAULT_OUT_MD = str(_BASE / "docs" / "analysis" / "paraphrase_robustness_summary.md")
 
 
 def _load_json(path: Path) -> Dict[str, Any]:
@@ -20,8 +27,8 @@ def _dataset_label(ds: Dict[str, Any]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run_dirs", nargs="+", required=True, help="One or more run directories")
-    ap.add_argument("--out_csv", required=True, help="Where to write the summary CSV")
-    ap.add_argument("--out_md", required=True, help="Where to write the summary markdown table")
+    ap.add_argument("--out_csv", default=_DEFAULT_OUT_CSV)
+    ap.add_argument("--out_md", default=_DEFAULT_OUT_MD)
     args = ap.parse_args()
 
     rows: List[Dict[str, Any]] = []
@@ -79,14 +86,20 @@ def main() -> None:
     out_md = Path(args.out_md)
     out_md.parent.mkdir(parents=True, exist_ok=True)
 
-    # Simple markdown table for quick copy into report
+    # Sort by flip_rate descending so worst rows show first
+    rows_valid = [r for r in rows if r.get("mean_abs_delta") is not None and r.get("flip_rate") is not None]
+    rows_valid.sort(key=lambda r: float(r["flip_rate"]), reverse=True)
+
     lines = []
     lines.append("| dataset | model | mean_abs_delta | flip_rate | n_pairs |")
     lines.append("|---|---|---:|---:|---:|")
-    for r in rows:
-        lines.append(
-            f"| {r['dataset']} | {r['model']} | {float(r['mean_abs_delta']):.4f} | {float(r['flip_rate']):.4f} | {int(r['n_pairs'])} |"
-        )
+    for r in rows_valid:
+        try:
+            lines.append(
+                f"| {r['dataset']} | {r['model']} | {float(r['mean_abs_delta']):.4f} | {float(r['flip_rate']):.4f} | {int(r['n_pairs'])} |"
+            )
+        except (TypeError, ValueError):
+            continue
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"[ok] wrote: {out_csv}")

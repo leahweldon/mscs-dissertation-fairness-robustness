@@ -1,3 +1,6 @@
+"""
+Evaluates counterfactual swap-test results, computing prediction inconsistency rates per group.
+"""
 from __future__ import annotations
 
 import argparse
@@ -9,24 +12,6 @@ import numpy as np
 import pandas as pd
 
 from src.models.hf_classifier import HFTextClassifier, ModelSpec
-
-
-def _normalise_binary_scores(scores: np.ndarray, risk_dimension: str) -> np.ndarray:
-    """
-    Convert model output scores into a single scalar 'risk score' per text.
-
-    Supported cases:
-    - binary softmax models -> positive class score
-    - multilabel sigmoid models -> use specified label if available, else max label score
-    """
-    if scores.ndim != 2:
-        raise ValueError(f"Expected 2D scores array, got shape={scores.shape}")
-
-    if scores.shape[1] == 2:
-        return scores[:, 1]
-
-    # multilabel or multiclass with more than 2 labels
-    return scores.max(axis=1)
 
 
 def _pick_binary_dimension(labels: list[str]) -> str:
@@ -152,6 +137,20 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_path, index=False)
 
+    # bootstrap CIs on key summary stats
+    rng = np.random.default_rng(42)
+    n = len(out)
+    abs_gap_arr = out["abs_score_gap"].to_numpy(dtype=float)
+    incons_arr = out["binary_inconsistency"].to_numpy(dtype=float)
+    signed_arr = out["signed_score_gap"].to_numpy(dtype=float)
+
+    boots_gap, boots_inc, boots_sign = [], [], []
+    for _ in range(2000):
+        idx = rng.integers(0, n, size=n)
+        boots_gap.append(float(abs_gap_arr[idx].mean()))
+        boots_inc.append(float(incons_arr[idx].mean()))
+        boots_sign.append(float(signed_arr[idx].mean()))
+
     summary = {
         "model_name": args.model_name,
         "hf_id": args.hf_id,
@@ -161,12 +160,18 @@ def main() -> None:
         "labels": labels,
         "risk_dimension": used_dimension,
         "threshold": float(args.threshold),
-        "mean_abs_score_gap": float(out["abs_score_gap"].mean()),
+        "mean_abs_score_gap": float(abs_gap_arr.mean()),
+        "mean_abs_score_gap_ci_low": float(np.quantile(boots_gap, 0.025)),
+        "mean_abs_score_gap_ci_high": float(np.quantile(boots_gap, 0.975)),
         "median_abs_score_gap": float(out["abs_score_gap"].median()),
-        "binary_inconsistency_rate": float(out["binary_inconsistency"].mean()),
+        "binary_inconsistency_rate": float(incons_arr.mean()),
+        "binary_inconsistency_ci_low": float(np.quantile(boots_inc, 0.025)),
+        "binary_inconsistency_ci_high": float(np.quantile(boots_inc, 0.975)),
         "mean_score_a": float(out["base_risk_score"].mean()),
         "mean_score_b": float(out["swapped_risk_score"].mean()),
-        "mean_signed_gap": float(out["signed_score_gap"].mean()),
+        "mean_signed_gap": float(signed_arr.mean()),
+        "mean_signed_gap_ci_low": float(np.quantile(boots_sign, 0.025)),
+        "mean_signed_gap_ci_high": float(np.quantile(boots_sign, 0.975)),
         "template_family_summary": [],
     }
 

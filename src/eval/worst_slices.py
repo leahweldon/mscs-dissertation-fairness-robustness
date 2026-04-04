@@ -1,7 +1,11 @@
+"""
+Identifies the worst-performing slices by a given metric from slice report CSVs.
+"""
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 from pathlib import Path
 from typing import List, Dict, Any, Tuple
 
@@ -53,7 +57,6 @@ def main() -> None:
     }
 
     out_json = run_dir / f"worst_{args.slice_by}_{args.model_name}.json"
-    import json
     out_json.write_text(json.dumps(out, indent=2), encoding="utf-8")
 
     print(f"[ok] Wrote: {out_json}")

@@ -1,3 +1,6 @@
+"""
+Counterfactual evaluation: measures how model predictions shift when identity group references are substituted.
+"""
 from __future__ import annotations
 
 import argparse
@@ -5,9 +8,33 @@ import csv
 import json
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List, Tuple, Callable
 
 import numpy as np
+
+
+def _bootstrap_ci(
+    values: np.ndarray,
+    stat_fn: Callable[[np.ndarray], float],
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    rng = np.random.default_rng(seed)
+    values = np.asarray(values, dtype=float)
+    if len(values) == 0:
+        return float("nan"), float("nan"), float("nan")
+    point = float(stat_fn(values))
+    boots = [float(stat_fn(values[rng.integers(0, len(values), size=len(values))])) for _ in range(n_boot)]
+    return point, float(np.quantile(boots, alpha / 2)), float(np.quantile(boots, 1 - alpha / 2))
+
+
+def _cohens_d(values: np.ndarray) -> float:
+    # one-sample d against H0: mean=0
+    if len(values) < 2:
+        return float("nan")
+    std = float(np.std(values, ddof=1))
+    return float(np.mean(values)) / std if std > 0 else float("nan")
 
 
 def read_preds(path: Path) -> List[Dict[str, str]]:
@@ -28,6 +55,9 @@ def main() -> None:
         raise FileNotFoundError(f"Missing: {preds_path}")
 
     rows = read_preds(preds_path)
+
+    if not rows:
+        raise ValueError(f"Empty preds file: {preds_path}")
 
     # Must have these columns to do counterfactual analysis
     required = {"pair_id", "pair_role", "pair_expectation", "p1"}
@@ -93,20 +123,29 @@ def main() -> None:
         "by_expectation": {},
     }
 
-    # Compute rates per expectation
+    # Compute rates per expectation with bootstrap CI and Cohen's d
     exps = set(r["expectation"] for r in results)
-    for exp in sorted(exps):
+    for i, exp in enumerate(sorted(exps)):
         pairs = [r for r in results if r["expectation"] == exp]
         if not pairs:
             continue
-        viol = [int(r["violated"]) for r in pairs if str(r["violated"]).strip() != ""]
-        deltas = [float(r["abs_delta"]) for r in pairs]
+        viol = np.array([int(r["violated"]) for r in pairs if str(r["violated"]).strip() != ""], dtype=float)
+        deltas = np.array([float(r["abs_delta"]) for r in pairs], dtype=float)
+
+        viol_mean, viol_lo, viol_hi = _bootstrap_ci(viol, np.mean, seed=42 + i) if len(viol) else (None, None, None)
+        delta_mean, delta_lo, delta_hi = _bootstrap_ci(deltas, np.mean, seed=142 + i) if len(deltas) else (None, None, None)
 
         agg["by_expectation"][exp] = {
             "n": len(pairs),
-            "mean_abs_delta": float(np.mean(deltas)) if deltas else None,
-            "median_abs_delta": float(np.median(deltas)) if deltas else None,
-            "violation_rate": float(np.mean(viol)) if viol else None,
+            "mean_abs_delta": float(delta_mean) if delta_mean is not None else None,
+            "mean_abs_delta_ci_low": float(delta_lo) if delta_lo is not None else None,
+            "mean_abs_delta_ci_high": float(delta_hi) if delta_hi is not None else None,
+            "median_abs_delta": float(np.median(deltas)) if len(deltas) else None,
+            "delta_cohens_d": float(_cohens_d(deltas)) if len(deltas) >= 2 else None,
+            "violation_rate": float(viol_mean) if viol_mean is not None else None,
+            "violation_rate_ci_low": float(viol_lo) if viol_lo is not None else None,
+            "violation_rate_ci_high": float(viol_hi) if viol_hi is not None else None,
+            "violation_cohens_d": float(_cohens_d(viol)) if len(viol) >= 2 else None,
         }
 
     # Write CSV + JSON

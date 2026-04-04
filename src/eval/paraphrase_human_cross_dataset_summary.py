@@ -1,3 +1,6 @@
+"""
+Aggregates human paraphrase quality annotation scores across datasets and backends.
+"""
 from __future__ import annotations
 
 import argparse

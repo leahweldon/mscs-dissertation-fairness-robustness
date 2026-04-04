@@ -1,3 +1,6 @@
+"""
+Computes Spearman rank correlations across datasets to assess model ranking stability.
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +9,10 @@ from typing import List, Dict
 
 import pandas as pd
 import numpy as np
+
+_BASE = Path(__file__).resolve().parents[2]
+_DEFAULT_SUMMARY = str(_BASE / "docs" / "analysis" / "cross_dataset_summary.csv")
+_DEFAULT_OUT = str(_BASE / "docs" / "analysis" / "ranking_stability.csv")
 
 
 def spearman_rank_corr(a: List[int], b: List[int]) -> float:
@@ -23,17 +30,15 @@ def spearman_rank_corr(a: List[int], b: List[int]) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--summary_csv", default="docs/analysis/cross_dataset_summary.csv")
+    ap.add_argument("--summary_csv", default=_DEFAULT_SUMMARY)
     ap.add_argument("--metric", choices=["f1_macro", "fnr"], default="f1_macro")
-    ap.add_argument("--out_csv", default="docs/analysis/ranking_stability.csv")
+    ap.add_argument("--out_csv", default=_DEFAULT_OUT)
     args = ap.parse_args()
 
     df = pd.read_csv(args.summary_csv)
 
-    # We group by dataset_id, rank models within dataset
     metric = args.metric
-    # For fnr, lower is better; for f1 higher is better
-    ascending = True if metric == "fnr" else False
+    ascending = True if metric == "fnr" else False  # fnr: lower better; f1: higher better
 
     # pivot: dataset -> model -> metric
     pivot = df.pivot_table(index="dataset_id", columns="model", values=metric, aggfunc="mean")

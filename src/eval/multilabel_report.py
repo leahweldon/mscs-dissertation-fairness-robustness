@@ -1,3 +1,6 @@
+"""
+Multilabel model report: per-label metrics, error analysis, and group driver breakdown.
+"""
 from __future__ import annotations
 
 import argparse
@@ -105,8 +108,7 @@ def main() -> None:
             seed=args.seed,
         )
 
-
-        row_ids = sampled["row_id"].astype(int).tolist()
+    row_ids = sampled["row_id"].astype(int).tolist()
     texts = sampled["text"].astype(str).tolist()
 
     spec = ModelSpec(

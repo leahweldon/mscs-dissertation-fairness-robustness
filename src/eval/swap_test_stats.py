@@ -1,3 +1,6 @@
+"""
+Permutation test and bootstrap statistics for swap-test inconsistency rates.
+"""
 from __future__ import annotations
 
 import argparse
@@ -160,6 +163,11 @@ def main() -> None:
             seed=args.seed + 500 + i,
         )
 
+        # Cohen's d: one-sample effect size for directional gap against null mean=0
+        # d = mean / std, ddof=1 (sample std, standard practice for effect size)
+        dir_std = float(np.std(directional, ddof=1)) if len(directional) > 1 else float("nan")
+        cohens_d = (mean_dir / dir_std) if (dir_std > 0 and not np.isnan(dir_std)) else float("nan")
+
         rows.append(
             {
                 "model": args.model_name,
@@ -178,6 +186,7 @@ def main() -> None:
                 "mean_directional_gap_ci_low": mean_dir_lo,
                 "mean_directional_gap_ci_high": mean_dir_hi,
                 "directional_gap_permutation_pvalue": p_dir,
+                "cohens_d": cohens_d,
             }
         )
 

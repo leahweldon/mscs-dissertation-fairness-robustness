@@ -1,3 +1,6 @@
+"""
+Summarises human paraphrase quality annotations for a single dataset run.
+"""
 from __future__ import annotations
 
 import argparse

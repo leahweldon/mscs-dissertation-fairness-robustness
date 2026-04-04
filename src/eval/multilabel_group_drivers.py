@@ -1,3 +1,6 @@
+"""
+Computes per-group multilabel error drivers on FP and FN subsets.
+"""
 from __future__ import annotations
 
 import argparse
@@ -11,11 +14,7 @@ import pandas as pd
 def _resolve_score_columns(merged: pd.DataFrame, scores_cols: List[str]) -> List[str]:
     """
     After merging preds and multilabel scores, columns may get suffixes (_x/_y).
-    We prefer:
-      - exact match
-      - <col>_y
-      - <col>_x
-    and drop non-score columns.
+    Resolution priority: exact match, then <col>_y, then <col>_x. Non-score columns are dropped.
     """
     label_cols: List[str] = []
     for c in scores_cols:
@@ -31,6 +30,32 @@ def _resolve_score_columns(merged: pd.DataFrame, scores_cols: List[str]) -> List
     label_cols = [c for c in label_cols if c not in drop]
 
     return label_cols
+
+
+def _bootstrap_mean_diff_ci(
+    err_vals: np.ndarray,
+    ok_vals: np.ndarray,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(n_boot):
+        e = err_vals[rng.integers(0, len(err_vals), size=len(err_vals))].mean()
+        o = ok_vals[rng.integers(0, len(ok_vals), size=len(ok_vals))].mean()
+        boots.append(float(e - o))
+    return float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))
+
+
+def _cohens_d(err_vals: np.ndarray, ok_vals: np.ndarray) -> float:
+    """Pooled-SD Cohen's d."""
+    if len(err_vals) < 2 or len(ok_vals) < 2:
+        return float("nan")
+    n1, n2 = len(err_vals), len(ok_vals)
+    var1 = np.var(err_vals, ddof=1)
+    var2 = np.var(ok_vals, ddof=1)
+    pooled = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    return float((err_vals.mean() - ok_vals.mean()) / pooled) if pooled > 0 else float("nan")
 
 
 def main() -> None:
@@ -109,9 +134,17 @@ def main() -> None:
             f"n_{err_name.lower()}": int(len(e)),
             f"n_{ok_name.lower()}": int(len(o)),
         }
-        for i, (lbl, val) in enumerate(drivers, start=1):
-            row[f"driver_{i}"] = lbl
-            row[f"effect_{i}"] = val
+        for k, (lbl, val) in enumerate(drivers, start=1):
+            err_vals = e[lbl].astype(float).to_numpy()
+            ok_vals = o[lbl].astype(float).to_numpy()
+            seed = abs(hash(f"{g}{lbl}")) % (2**31)
+            lo, hi = _bootstrap_mean_diff_ci(err_vals, ok_vals, seed=seed)
+            d = _cohens_d(err_vals, ok_vals)
+            row[f"driver_{k}"] = lbl
+            row[f"effect_{k}"] = val
+            row[f"effect_{k}_ci_low"] = lo
+            row[f"effect_{k}_ci_high"] = hi
+            row[f"cohens_d_{k}"] = d
 
         out_rows.append(row)
 

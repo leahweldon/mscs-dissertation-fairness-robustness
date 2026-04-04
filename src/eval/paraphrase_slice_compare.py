@@ -1,3 +1,6 @@
+"""
+Compares paraphrase robustness across backends for a given dataset and model, with statistical tests.
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,17 +9,31 @@ import re
 from pathlib import Path
 from typing import Dict, List, Any
 
+import yaml
+
 
 def _infer_backend(run_dir: Path) -> str:
     """
-    Guess the paraphrase backend from the run folder name.
-    This is deliberately simple and transparent.
+    Read the paraphrase backend from config_used.yaml if available,
+    falling back to directory name inference.
     """
+    cfg_path = run_dir / "config_used.yaml"
+    if cfg_path.exists():
+        try:
+            cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+            r = cfg.get("robustness") or {}
+            if r.get("enabled") and r.get("type") == "paraphrase":
+                backend = r.get("backend")
+                if backend:
+                    return str(backend)
+        except Exception:
+            pass
+    # fallback: infer from directory name
     name = run_dir.name.lower()
-    if "llm_api" in name:
-        return "llm_api"
     if "hf_t5" in name:
         return "hf_t5"
+    if "llm_api" in name:
+        return "llm_api"
     if "textattack" in name:
         return "textattack"
     if "rules" in name:
@@ -65,14 +82,18 @@ def main() -> None:
             continue
 
         for row in _read_slice_csv(slice_csv):
+            # the slice column is named after the slice_by value (e.g. "target_ident"),
+            # not literally "slice" — that was a bug that silently produced empty strings
+            slice_val = row.get(slice_by) or row.get("slice_value") or row.get("slice") or ""
             rows_out.append(
                 {
                     "run_dir": str(rd),
                     "backend": backend,
                     "slice_by": slice_by,
-                    "slice": row.get("slice", ""),
-                    "n": int(float(row.get("n", 0) or 0)),
+                    "slice": slice_val,
+                    "n": int(float(row.get("n_paraphrases", row.get("n", 0)) or 0)),
                     "mean_abs_delta": _to_float(row.get("mean_abs_delta")),
+                    "median_abs_delta": _to_float(row.get("median_abs_delta")),
                     "flip_rate": _to_float(row.get("flip_rate")),
                 }
             )
@@ -81,7 +102,7 @@ def main() -> None:
     out_csv.parent.mkdir(parents=True, exist_ok=True)
 
     if not rows_out:
-        out_csv.write_text("run_dir,backend,slice_by,slice,n,mean_abs_delta,flip_rate\n", encoding="utf-8")
+        out_csv.write_text("run_dir,backend,slice_by,slice,n,mean_abs_delta,median_abs_delta,flip_rate\n", encoding="utf-8")
         Path(args.out_md).write_text("# Paraphrase slice compare\n\nNo rows found.\n", encoding="utf-8")
         print(f"[ok] Wrote empty: {out_csv}")
         print(f"[ok] Wrote empty: {args.out_md}")
@@ -91,7 +112,8 @@ def main() -> None:
     with out_csv.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(
             f,
-            fieldnames=["run_dir", "backend", "slice_by", "slice", "n", "mean_abs_delta", "flip_rate"],
+            fieldnames=["run_dir", "backend", "slice_by", "slice", "n",
+                        "mean_abs_delta", "median_abs_delta", "flip_rate"],
         )
         w.writeheader()
         for r in rows_out:

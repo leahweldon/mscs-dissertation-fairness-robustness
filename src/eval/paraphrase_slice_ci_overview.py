@@ -1,3 +1,6 @@
+"""
+Cross-dataset CI overview of paraphrase robustness metrics, broken down by backend and model.
+"""
 from __future__ import annotations
 
 import argparse
@@ -107,7 +110,9 @@ def main() -> None:
     key_cols = [
         "dataset", "backend", "slice_value", "n_pairs",
         "mean_abs_delta", "mean_abs_delta_ci_low", "mean_abs_delta_ci_high", "mean_abs_delta_ci_width",
+        "delta_pvalue", "delta_cohens_d",
         "flip_rate", "flip_rate_ci_low", "flip_rate_ci_high", "flip_rate_ci_width",
+        "flip_pvalue", "flip_cohens_d",
         "run_dir",
     ]
     for c in key_cols:
@@ -117,19 +122,25 @@ def main() -> None:
     out_df = out_df[key_cols].sort_values(["dataset", "backend", "slice_value"], ascending=[True, True, True])
     out_df.to_csv(out_csv, index=False)
 
+    # sort by flip_rate for the md preview so the most interesting slices show first
+    show_df = out_df.copy()
+    if "flip_rate" in show_df.columns:
+        show_df = show_df.sort_values("flip_rate", ascending=False)
+
     md = []
     md.append("# Paraphrase slice CI overview")
     md.append("")
     md.append(f"- slice_by: `{args.slice_by}`")
     md.append(f"- model: `{args.model_name}`")
     md.append("")
-    md.append("Top 40 rows (sorted by dataset → backend → slice_value):")
+    md.append("Top 40 rows sorted by flip_rate descending (most affected slices first):")
     md.append("")
-    md.append(_md_table(out_df.head(40), [
-        "dataset","backend","slice_value","n_pairs",
-        "mean_abs_delta","mean_abs_delta_ci_width",
-        "flip_rate","flip_rate_ci_width",
-    ]))
+    display_cols = [
+        "dataset", "backend", "slice_value", "n_pairs",
+        "mean_abs_delta", "mean_abs_delta_ci_width", "delta_pvalue",
+        "flip_rate", "flip_rate_ci_width", "flip_pvalue", "flip_cohens_d",
+    ]
+    md.append(_md_table(show_df.head(40), [c for c in display_cols if c in show_df.columns]))
     md.append("")
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 

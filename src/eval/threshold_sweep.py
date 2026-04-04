@@ -1,3 +1,6 @@
+"""
+Sweeps decision thresholds and records F1, FPR, and FNR at each threshold for a single model run.
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Generates a markdown appendix listing multilabel model outputs and error driver files from a run.
+"""
 from __future__ import annotations
 
 import argparse

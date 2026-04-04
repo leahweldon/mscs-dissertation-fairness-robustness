@@ -1,3 +1,6 @@
+"""
+Computes per-slice paraphrase robustness metrics (flip rate, mean score delta) from robustness CSV outputs.
+"""
 from __future__ import annotations
 
 import argparse
@@ -84,7 +87,13 @@ def _aggregate(
         abs_deltas = [abs(_safe_float(rr.get("delta", "0"))) for rr in rows]
         abs_deltas_sorted = sorted(abs_deltas)
         n = len(rows)
-        med = abs_deltas_sorted[n // 2] if n > 0 else 0.0
+        # proper median: average the two middle values for even-length arrays
+        if n == 0:
+            med = 0.0
+        elif n % 2 == 1:
+            med = abs_deltas_sorted[n // 2]
+        else:
+            med = (abs_deltas_sorted[n // 2 - 1] + abs_deltas_sorted[n // 2]) / 2.0
         flips = [int(_safe_float(rr.get("flip", "0"))) for rr in rows]
         flip_rate = (sum(flips) / n) if n > 0 else 0.0
 

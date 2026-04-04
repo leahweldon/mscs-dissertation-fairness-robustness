@@ -1,3 +1,6 @@
+"""
+Generates the target-masking benchmark CSV, replacing explicit group references with masked tokens.
+"""
 from __future__ import annotations
 
 import argparse

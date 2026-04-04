@@ -1,3 +1,6 @@
+"""
+Aggregates per-model metrics across multiple run directories into a cross-dataset summary CSV.
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +10,9 @@ from typing import Dict, Any, List
 
 import pandas as pd
 
+_BASE = Path(__file__).resolve().parents[2]
+_DEFAULT_OUT = str(_BASE / "docs" / "analysis" / "cross_dataset_summary.csv")
+
 
 def load_json(p: Path) -> Dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8"))
@@ -15,7 +21,7 @@ def load_json(p: Path) -> Dict[str, Any]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run_dirs", nargs="+", required=True, help="List of run directories")
-    ap.add_argument("--out_csv", default="docs/analysis/cross_dataset_summary.csv")
+    ap.add_argument("--out_csv", default=_DEFAULT_OUT)
     args = ap.parse_args()
 
     rows: List[Dict[str, Any]] = []

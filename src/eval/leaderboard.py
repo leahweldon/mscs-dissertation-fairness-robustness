@@ -1,3 +1,6 @@
+"""
+Builds a per-slice leaderboard ranking models by F1, FPR, and FNR across identity groups.
+"""
 from __future__ import annotations
 
 import argparse

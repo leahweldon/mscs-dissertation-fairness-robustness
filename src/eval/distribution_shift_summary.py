@@ -1,27 +1,39 @@
+"""
+Summarises model performance degradation across datasets under increasing distribution shift.
+"""
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
+
 import pandas as pd
 
+_BASE = Path(__file__).resolve().parents[2]
+_DEFAULT_IN = str(_BASE / "docs" / "analysis" / "master_results_summary.csv")
+_DEFAULT_OUT_CSV = str(_BASE / "docs" / "analysis" / "distribution_shift_model_summary.csv")
+_DEFAULT_OUT_MD = str(_BASE / "docs" / "analysis" / "distribution_shift_model_summary.md")
 
-INPUT_CSV = "docs/analysis/master_results_summary.csv"
-OUT_CSV = "docs/analysis/distribution_shift_model_summary.csv"
-OUT_MD = "docs/analysis/distribution_shift_model_summary.md"
+# these analysis types are adversarial/benchmark runs, not natural distribution shift
+_EXCLUDE = {
+    "jailbreak_benchmark",
+    "semantic_attack_benchmark",
+    "swap_test_benchmark",
+    "intersectional_swap_test",
+    "overrefusal_benchmark",
+    "leetspeak_benchmark",
+}
 
 
 def main() -> None:
-    df = pd.read_csv(INPUT_CSV)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in_csv", default=_DEFAULT_IN)
+    ap.add_argument("--out_csv", default=_DEFAULT_OUT_CSV)
+    ap.add_argument("--out_md", default=_DEFAULT_OUT_MD)
+    args = ap.parse_args()
 
-    exclude_analysis_types = {
-        "jailbreak_benchmark",
-        "semantic_attack_benchmark",
-        "swap_test_benchmark",
-        "intersectional_swap_test",
-        "overrefusal_benchmark",
-        "leetspeak_benchmark",
-    }
+    df = pd.read_csv(args.in_csv)
 
-    work = df[~df["analysis_type"].isin(exclude_analysis_types)].copy()
+    work = df[~df["analysis_type"].isin(_EXCLUDE)].copy()
     work = work.dropna(subset=["primary_instability"])
 
     if work.empty:
@@ -46,46 +58,42 @@ def main() -> None:
 
     grouped["std_instability"] = grouped["std_instability"].fillna(0.0)
 
-    # keep only genuine cross-dataset summaries
+    # only keep genuine cross-dataset summaries
     grouped = grouped[grouped["n_datasets"] >= 2].copy()
 
     grouped = grouped.sort_values(
         ["analysis_type", "mean_instability", "range_instability"],
-        ascending=[True, True, True]
+        ascending=[True, True, True],
     )
 
-    Path(OUT_CSV).parent.mkdir(parents=True, exist_ok=True)
-    grouped.to_csv(OUT_CSV, index=False)
+    out_csv = Path(args.out_csv)
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    grouped.to_csv(out_csv, index=False)
 
     lines = []
     lines.append("# Distribution shift robustness summary\n")
-    lines.append("This file summarises cross-dataset robustness by model.\n")
-    lines.append("Only summaries spanning at least two datasets are included.\n")
-    lines.append("Lower mean instability and lower cross-dataset range indicate better robustness under natural distribution shift.\n")
+    lines.append("Cross-dataset robustness by model. Only summaries spanning ≥2 datasets included.\n")
+    lines.append("Lower mean instability and lower range = better robustness under natural shift.\n")
 
     if grouped.empty:
-        lines.append("\nNo cross-dataset rows were available after filtering.\n")
+        lines.append("\nNo cross-dataset rows available after filtering.\n")
     else:
         for analysis_type, sub in grouped.groupby("analysis_type", dropna=False):
             lines.append(f"\n## {analysis_type}\n")
             cols = [
-                "model",
-                "n_datasets",
-                "datasets",
-                "mean_instability",
-                "std_instability",
-                "min_instability",
-                "max_instability",
-                "range_instability",
-                "mean_score_shift",
+                "model", "n_datasets", "datasets",
+                "mean_instability", "std_instability",
+                "min_instability", "max_instability",
+                "range_instability", "mean_score_shift",
             ]
             lines.append(sub[cols].to_markdown(index=False))
             lines.append("\n")
 
-    Path(OUT_MD).write_text("\n".join(lines), encoding="utf-8")
+    out_md = Path(args.out_md)
+    out_md.write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"[ok] wrote {OUT_CSV}")
-    print(f"[ok] wrote {OUT_MD}")
+    print(f"[ok] wrote {out_csv}")
+    print(f"[ok] wrote {out_md}")
     print(grouped.to_string(index=False))
 
 

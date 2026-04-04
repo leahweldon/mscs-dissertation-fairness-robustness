@@ -1,3 +1,6 @@
+"""
+Sweeps decision thresholds and records fairness metrics (FPR/FNR gaps) per identity group.
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +10,7 @@ from pathlib import Path
 from typing import Dict, Any, List
 
 import numpy as np
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix, f1_score
 
 
 def read_preds(path: Path):
@@ -25,6 +28,29 @@ def fpr_fnr(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
     return {"fpr": float(fpr), "fnr": float(fnr)}
 
 
+def _bootstrap_gap_ci(
+    y: np.ndarray,
+    p1: np.ndarray,
+    idx_by_group: Dict[str, List[int]],
+    threshold: float,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Bootstrap 95% CI on max FPR gap across groups at a fixed threshold."""
+    rng = np.random.default_rng(seed)
+    groups = list(idx_by_group.keys())
+    boots = []
+    for _ in range(n_boot):
+        fprs = []
+        for g in groups:
+            idx = np.array(idx_by_group[g])
+            boot_idx = rng.choice(idx, size=len(idx), replace=True)
+            m = fpr_fnr(y[boot_idx], (p1[boot_idx] >= threshold).astype(int))
+            fprs.append(m["fpr"])
+        boots.append(max(fprs) - min(fprs))
+    return float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run_dir", required=True)
@@ -32,7 +58,8 @@ def main() -> None:
     ap.add_argument("--slice_by", default="target_ident")
     ap.add_argument("--min_n", type=int, default=50)
     ap.add_argument("--steps", type=int, default=41)
-    ap.add_argument("--prob_col", default="p1", help="Probability column to use (e.g., p1 or p1_temp)")  # 0..1 step 0.025
+    ap.add_argument("--prob_col", default="p1", help="Probability column to use (e.g., p1 or p1_temp)")
+    ap.add_argument("--n_boot", type=int, default=2000)
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -58,6 +85,9 @@ def main() -> None:
     for t in thresholds:
         y_pred = (p1 >= float(t)).astype(int)
 
+        # global F1 at this threshold
+        f1_global = float(f1_score(y, y_pred, average="macro", zero_division=0))
+
         per_group = {}
         fprs = []
         fnrs = []
@@ -68,11 +98,17 @@ def main() -> None:
             fprs.append(m["fpr"])
             fnrs.append(m["fnr"])
 
+        fpr_gap = float(max(fprs) - min(fprs))
+        gap_lo, gap_hi = _bootstrap_gap_ci(y, p1, valid_groups, float(t),
+                                           n_boot=args.n_boot, seed=int(t * 1000) % (2**31))
         sweep.append({
             "threshold": float(t),
+            "f1_macro": f1_global,
             "worst_fpr": float(max(fprs)),
             "best_fpr": float(min(fprs)),
-            "fpr_gap": float(max(fprs) - min(fprs)),
+            "fpr_gap": fpr_gap,
+            "fpr_gap_ci_low": gap_lo,
+            "fpr_gap_ci_high": gap_hi,
             "worst_fnr": float(max(fnrs)),
             "best_fnr": float(min(fnrs)),
             "fnr_gap": float(max(fnrs) - min(fnrs)),
@@ -93,8 +129,8 @@ def main() -> None:
     out_csv = run_dir / f"fairness_threshold_sweep_{args.model_name}__{suffix}.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=[
-            "threshold",
-            "worst_fpr", "best_fpr", "fpr_gap",
+            "threshold", "f1_macro",
+            "worst_fpr", "best_fpr", "fpr_gap", "fpr_gap_ci_low", "fpr_gap_ci_high",
             "worst_fnr", "best_fnr", "fnr_gap",
         ])
         w.writeheader()

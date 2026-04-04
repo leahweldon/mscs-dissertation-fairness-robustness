@@ -1,3 +1,6 @@
+"""
+Extracts and formats per-class precision, recall, and F1 from a run metrics JSON.
+"""
 from __future__ import annotations
 
 import argparse

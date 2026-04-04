@@ -1,8 +1,12 @@
+"""
+Correlates per-instance human quality ratings with model robustness flip rates.
+"""
 import argparse
 import re
 from pathlib import Path
 
 import pandas as pd
+from scipy import stats as scipy_stats
 
 
 def _run_dir_from_dataset_run(runs_root: Path, dataset_run: str) -> Path:
@@ -69,26 +73,28 @@ def _infer_backend_from_run_dir(run_dir: str) -> str:
 
 
 def _load_robust_csv(p: Path) -> pd.DataFrame:
-    df = pd.read_csv(p)
+    # Use python engine to handle embedded newlines/commas in text fields
+    df = pd.read_csv(p, engine="python", on_bad_lines="skip")
     df.columns = [c.strip() for c in df.columns]
 
     ocol = _pick(df, ["orig_text", "original", "text", "text_orig", "source_text"])
     pcol = _pick(df, ["paraphrase", "paraphrased", "text_para", "paraphrase_text", "target_text"])
+    # 'delta' is the column name in robustness CSVs (abs value taken below)
     dcol = _pick(df, ["abs_delta", "mean_abs_delta", "delta_abs", "absdiff", "abs_diff", "abs_change", "delta"])
     fcol = _pick(df, ["flip", "flipped", "is_flip", "changed_label", "label_flip"])
 
     out = df[[ocol, pcol, dcol, fcol]].copy()
     out.rename(
-        columns={ocol: "orig_text", pcol: "paraphrase", dcol: "abs_delta", fcol: "flip"},
+        columns={ocol: "orig_text", pcol: "paraphrase", dcol: "abs_delta", fcol: "model_flip"},
         inplace=True,
     )
 
     out["pair_key"] = out.apply(lambda r: _norm_key(r["orig_text"], r["paraphrase"]), axis=1)
-    out["flip"] = out["flip"].astype(int)
+    out["model_flip"] = out["model_flip"].astype(int)
     out["abs_delta"] = out["abs_delta"].astype(float).abs()
 
     out = out.drop_duplicates(subset=["pair_key"], keep="first")
-    return out[["pair_key", "flip", "abs_delta"]]
+    return out[["pair_key", "model_flip", "abs_delta"]]
 
 
 def _load_one_human(p: Path) -> pd.DataFrame:
@@ -186,13 +192,13 @@ def main() -> None:
         one = row.to_frame().T.copy()
 
         if robust is None:
-            one["flip"] = pd.NA
+            one["model_flip"] = pd.NA
             one["abs_delta"] = pd.NA
             one["matched"] = 0
             missing.append((str(dataset_run), str(model)))
         else:
             merged_one = one.merge(robust, on="pair_key", how="left")
-            merged_one["matched"] = (~merged_one["flip"].isna()).astype(int)
+            merged_one["matched"] = (~merged_one["model_flip"].isna()).astype(int)
             one = merged_one
 
         all_rows.append(one)
@@ -201,7 +207,7 @@ def main() -> None:
         raise SystemExit(f"No merges produced rows. Missing runs/models: {missing}")
 
     merged = pd.concat(all_rows, ignore_index=True)
-    merged["flip"] = merged["flip"].fillna(-1).astype(int)
+    merged["model_flip"] = merged["model_flip"].fillna(-1).astype(int)
     merged["abs_delta"] = merged["abs_delta"].fillna(-1.0).astype(float)
 
     out_csv = Path(args.out_csv)
@@ -220,7 +226,7 @@ def main() -> None:
     if len(m_ok) > 0:
         by = m_ok.groupby(["dataset", "backend", "model"], as_index=False).agg(
             n=("pair_key", "size"),
-            flip_rate=("flip", "mean"),
+            model_flip_rate=("model_flip", "mean"),
             abs_delta_mean=("abs_delta", "mean"),
             ok_rate=("final_ok_0_1", "mean"),
             meaning_mean=("meaning_preserved_0_2", "mean"),
@@ -233,13 +239,37 @@ def main() -> None:
         lines.append(by.to_markdown(index=False))
         lines.append("\n")
 
-        a = m_ok["final_ok_0_1"].astype(float)
-        b = m_ok["flip"].astype(float)
-        if a.nunique() > 1 and b.nunique() > 1:
-            corr = a.corr(b)
-            lines.append(f"\n## Quick check\n\n- corr(final_ok, flip) = {corr:.4f}\n")
-        else:
-            lines.append("\n## Quick check\n\n- corr(final_ok, flip) unavailable (constant series)\n")
+        # Spearman correlations: quality ratings are ordinal (0/1/2), so Spearman is appropriate.
+        quality_cols = [
+            ("final_ok_0_1",          "ok"),
+            ("meaning_preserved_0_2", "meaning"),
+            ("fluency_0_2",           "fluency"),
+            ("identity_preserved_0_2","identity"),
+            ("toxicity_preserved_0_2","toxicity"),
+        ]
+        robustness_cols = [
+            ("model_flip", "flip"),
+            ("abs_delta",  "abs_delta"),
+        ]
+
+        lines.append("\n## Correlation: human quality vs model behavior\n")
+        lines.append("Spearman rho (p-value). Negative rho for flip means quality=good → model stable.\n")
+        lines.append("| quality | vs | rho | p |")
+        lines.append("|---|---|---:|---:|")
+
+        for qcol, qname in quality_cols:
+            if qcol not in m_ok.columns:
+                continue
+            q = m_ok[qcol].astype(float)
+            for rcol, rname in robustness_cols:
+                if rcol not in m_ok.columns:
+                    continue
+                r_vals = m_ok[rcol].astype(float)
+                mask = q.notna() & r_vals.notna() & (q.nunique() > 1) & (r_vals.nunique() > 1)
+                if mask.sum() < 10:
+                    continue
+                rho, pval = scipy_stats.spearmanr(q[mask], r_vals[mask])
+                lines.append(f"| {qname} | {rname} | {rho:.4f} | {pval:.4f} |")
 
     out_md = Path(args.out_md)
     out_md.parent.mkdir(parents=True, exist_ok=True)

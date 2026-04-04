@@ -1,3 +1,6 @@
+"""
+Computes per-slice evaluation metrics with bootstrap CIs from a single run's prediction CSV.
+"""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +27,7 @@ def main() -> None:
     ap.add_argument("--slice_by", required=True)
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--min_n", type=int, default=20)
-    ap.add_argument("--n_boot", type=int, default=500)
+    ap.add_argument("--n_boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
