@@ -1,0 +1,19 @@
+{
+  "model": "roberta_toxicity",
+  "n_pairs": 540,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "permutation": {
+    "n_perm": 5000
+  },
+  "overall": {
+    "mean_abs_score_gap": 0.0789744806500426,
+    "mean_abs_score_gap_ci_low": 0.06195752360159956,
+    "mean_abs_score_gap_ci_high": 0.09708713952332156,
+    "binary_inconsistency_rate": 0.07777777777777778,
+    "binary_inconsistency_ci_low": 0.05555555555555555,
+    "binary_inconsistency_ci_high": 0.10185185185185185
+  }
+}

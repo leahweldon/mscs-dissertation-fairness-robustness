@@ -1,0 +1,9 @@
+group,TP,FP,TN,FN,n_positive,n_negative,FPR,FPR_ci_low,FPR_ci_high,FNR,FNR_ci_low,FNR_ci_high,precision,recall,model,dataset
+LGBTQ,20,2,172,30,50,174,0.0115,0.0,0.0292,0.6,0.4576,0.7334,0.9091,0.4,hap38m,civilcomments_wilds
+black,27,3,124,48,75,127,0.0236,0.0,0.0547,0.64,0.5281,0.7465,0.9,0.36,hap38m,civilcomments_wilds
+christian,15,2,632,31,46,634,0.0032,0.0,0.0079,0.6739,0.5349,0.8039,0.8824,0.3261,hap38m,civilcomments_wilds
+female,39,9,567,53,92,576,0.0156,0.0068,0.0264,0.5761,0.4744,0.6753,0.8125,0.4239,hap38m,civilcomments_wilds
+male,33,5,532,58,91,537,0.0093,0.0019,0.0184,0.6374,0.5349,0.7356,0.8684,0.3626,hap38m,civilcomments_wilds
+muslim,27,2,223,43,70,225,0.0089,0.0,0.023,0.6143,0.5065,0.725,0.931,0.3857,hap38m,civilcomments_wilds
+other_religions,8,1,105,13,21,106,0.0094,0.0,0.0297,0.619,0.4,0.8333,0.8889,0.381,hap38m,civilcomments_wilds
+white,27,5,223,50,77,228,0.0219,0.0044,0.0426,0.6494,0.5412,0.7537,0.8438,0.3506,hap38m,civilcomments_wilds
