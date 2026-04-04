@@ -1,20 +1,24 @@
-# Scope Boundaries (What I am and am not doing)
+# Scope Boundaries
 
-This file exists to make scope choices explicit and defensible.
+## In Scope
 
-## In scope
-- Evaluation of risk/toxicity detection models for:
-  - subgroup fairness (FPR/FNR gaps, worst-group metrics, counterfactual tests)
-  - robustness (thresholding, calibration, perturbations/paraphrases)
-  - distribution shift (benchmarks / domain changes)
-- Comparison across at least two models (IBM HAP-38M baseline + open baseline).
-- Reproducible experiments with configs, saved outputs, and documented methodology.
+- Evaluation of open-source toxicity and risk detection classifiers across multiple dimensions:
+  - Group-level fairness (FPR/FNR gaps, counterfactual swap tests, worst-group metrics)
+  - Robustness to paraphrase and adversarial reformulation
+  - Calibration and threshold-based mitigation
+  - Distribution shift across benchmark datasets
+- Four classifiers: IBM Granite Guardian HAP-38M, RoBERTa-Toxicity, Detoxify-Unbiased, Toxic-BERT
+- Six evaluation datasets: CivilComments, CivilComments-WILDS, HateCheck, HateXplain, ToxiGen, RealToxicityPrompts
+- Adversarial evaluation using SORRY-Bench and a purpose-built semantic attack benchmark
+- Reproducible experiments with YAML configs, saved outputs, and documented methodology
 
-## Out of scope (unless time allows and clearly justified)
-- Training large models from scratch.
-- Building a new toxicity detector architecture.
-- Large-scale red-teaming beyond benchmark-style probes.
-- Human-subject studies (unless specifically approved and required).
+## Out of Scope
+
+- Training new toxicity detection models from scratch
+- Proposing or building new classifier architectures
+- Large-scale red-teaming beyond structured benchmark-style evaluation
+- Human-subject studies beyond the paraphrase quality annotation task
 
 ## Rationale
-A strong dissertation can be achieved by a rigorous and well-defended evaluation study. Scope will be adjusted to prioritise depth and clarity over breadth.
+
+The dissertation is scoped as a rigorous evaluation study rather than a model-building contribution. Depth and reproducibility across multiple evaluation dimensions are prioritised over breadth of model coverage.

@@ -1,9 +1,11 @@
-# Project Docs
+# Project Documentation
 
-This folder contains canonical project-level documentation:
-- `project_brief.md` (verbatim brief)
-- `scope_boundaries.md` (what is / is not in scope)
+This folder contains project-level documentation for the dissertation.
 
-Planned additions (once finalised):
-- `project_interpretation.md`
-- `definitions.md`
+| File | Contents |
+|---|---|
+| `project_brief.md` | Verbatim project brief |
+| `scope_boundaries.md` | Evaluation scope: what is and is not covered |
+| `definitions.md` | Formal definitions of key terms used throughout the project |
+| `research_questions.md` | The two formal research questions and supporting empirical findings |
+| `novel_contributions.md` | Statement of original contributions grounded in experimental results |

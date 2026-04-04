@@ -2,11 +2,9 @@
 
 This document explains how experiments in this repository are configured, executed, logged, and reproduced.
 
-The goal is not only to make the code runnable, but to make the dissertation results traceable to exact experiment configurations, software dependencies, and run artifacts.
+The goal is not only to make the code runnable, but to make the dissertation's results traceable to exact experiment configurations, software dependencies, and run artifacts.
 
 ## Scope
-
-This repository is designed to support reproducible evaluation of fairness, robustness, calibration, and related behaviour in risk-detection models.
 
 Reproducibility in this project rests on five main mechanisms:
 
@@ -323,18 +321,18 @@ The resulting artifacts will appear under:
 results/runs/<timestamp>_exp10_civilcomments_multi_models/
 ```
 
-From that run directory, downstream analysis scripts in [`src/eval`](../src/eval) can be used to reproduce the summary figures and tables used in the dissertation.
+From that run directory, downstream analysis scripts in [`src/eval`](../src/eval) can be used to reproduce the summary figures and tables.
 
 ## Recommended citation and provenance practice
 
-For dissertation reproducibility, each reported figure or table should ideally be traceable to:
+Each reported figure or table is traceable to:
 
 - the config file used
 - the run directory produced
 - any downstream analysis scripts used
 - the final CSV/PNG/Markdown summary artifact
 
-This repository already records much of the required provenance at run level; the remaining discipline is to maintain a clean mapping from dissertation outputs back to those run artifacts.
+This repository records the required provenance at run level; maintaining a clean mapping from experimental outputs back to those run artifacts completes the chain.
 
 ## Git provenance
 
