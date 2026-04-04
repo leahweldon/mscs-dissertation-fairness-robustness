@@ -5,8 +5,8 @@ Returns per-label scores with shape (n, K).
 Downstream code decides how to project those scores into a binary p(toxic)
 when the dataset labels are binary.
 
-We also expose id2label/label2id from the model config where available,
-so the run artifacts are self-describing (important for report defensibility).
+Also exposes id2label/label2id from the model config where available, so
+run artifacts are self-describing.
 """
 
 from __future__ import annotations
@@ -50,8 +50,7 @@ class HFTextClassifier:
 
         self.num_labels = int(getattr(self.model.config, "num_labels", 2))
 
-        # Model label metadata (not always populated, but often is).
-        # We store it to make results defensible and self-contained.
+        # Model label metadata — not always populated, but preserved where available.
         raw_id2label = getattr(self.model.config, "id2label", None) or {}
         raw_label2id = getattr(self.model.config, "label2id", None) or {}
 

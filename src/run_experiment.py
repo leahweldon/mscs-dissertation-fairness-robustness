@@ -1,3 +1,7 @@
+"""
+Main experiment runner: loads a YAML config, runs one or more models over a dataset,
+writes prediction CSVs and metrics JSON, and optionally runs paraphrase robustness evaluation.
+"""
 from __future__ import annotations
 
 import argparse
@@ -139,7 +143,6 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     dataset_cfg = cfg.get("dataset", {})
     dataset_type = dataset_cfg.get("type", "toy_csv")
 
-    print(f"[debug] dataset_type={dataset_type}")
 
     # ---- toy small
     if dataset_type == "toy_csv":
@@ -283,6 +286,26 @@ def _load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
         return {"texts": texts, "y_true": y_true, "meta": meta,
                 "dataset_info": dataset_info}
 
+    # ---- SORRY-Bench
+    if dataset_type == "sorry_bench":
+        from src.data.loaders.sorry_bench import load_sorry_bench
+        max_items = dataset_cfg.get("max_items", None)
+        seed = int(dataset_cfg.get("seed", 42))
+        mutation = dataset_cfg.get("mutation", None)
+        data_dir = dataset_cfg.get("data_dir", None)
+
+        if max_items is not None:
+            max_items = int(max_items)
+
+        texts, y_true, meta, dataset_info = load_sorry_bench(
+            mutation=mutation,
+            max_items=max_items,
+            seed=seed,
+            data_dir=data_dir,
+        )
+        return {"texts": texts, "y_true": y_true, "meta": meta,
+                "dataset_info": dataset_info}
+
     raise ValueError(f"Unsupported dataset.type: {dataset_type}")
 # -------------------------
 # Robustness sampling helper
@@ -329,13 +352,8 @@ def _run_one_model(
     task_cfg: Dict[str, Any],
 ) -> Dict[str, Any]:
     """
-    Run one model over a dataset and write:
-      - preds_<model>.csv
-      - metrics_<model>.json
-
-    Supports:
-      - task.type = "classification_binary"
-      - task.type = "classification_multiclass"
+    Run one model over a dataset, writing preds_<model>.csv and metrics_<model>.json.
+    Handles both binary and multiclass classification tasks.
     """
     task_type = str(task_cfg.get("type", "classification_binary")).strip().lower()
     threshold = float(task_cfg.get("threshold", 0.5))
@@ -609,7 +627,7 @@ def main() -> None:
 
 
         if stratify_by:
-            # If we have a meta field to stratify on (e.g. target_ident), do a simple balanced sample by that field.
+            # Balanced sample by a meta field (e.g. target_ident) when stratification is requested.
             import random
             rng = random.Random(seed)
 

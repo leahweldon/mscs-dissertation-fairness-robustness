@@ -1,12 +1,9 @@
 """
 Run logging utilities.
 
-Each experiment run writes into a timestamped folder, containing:
-- config copy
-- metadata (git commit hash, environment details)
-- outputs (predictions, metrics, plots)
-
-This makes results traceable and reproducible.
+Each experiment run writes into a timestamped directory under results/runs/,
+containing a copy of the config, a metadata snapshot (git commit, platform,
+Python version), and all output files (predictions, metrics, plots).
 """
 
 from __future__ import annotations

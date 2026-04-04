@@ -1,8 +1,8 @@
 """
 Common dataset schema.
 
-We standardise on a minimal schema so loaders can be swapped without rewriting
-the evaluation pipeline.
+All loaders return the same minimal structure so the evaluation pipeline
+is independent of the data source.
 """
 
 from __future__ import annotations
@@ -11,4 +11,4 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class TextExample:
     text: str
-    label: int  # 0/1 for binary tasks (Extend to multiclass later)
+    label: int  # 0/1 for binary tasks
