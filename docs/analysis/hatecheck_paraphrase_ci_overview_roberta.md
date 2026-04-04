@@ -1,40 +1,34 @@
 # Paraphrase slice CI overview
 
-- slice_by: `functionality`
+- slice_by: `target_ident`
 - model: `roberta_toxicity`
 
-Top 40 rows (sorted by dataset → backend → slice_value):
+Top 40 rows sorted by flip_rate descending (most affected slices first):
 
-| dataset      | backend   | slice_value        |   n_pairs |   mean_abs_delta |   mean_abs_delta_ci_width |   flip_rate |   flip_rate_ci_width |
-|:-------------|:----------|:-------------------|----------:|-----------------:|--------------------------:|------------:|---------------------:|
-| hf_hatecheck | hf_t5     | counter_quote_nh   |        42 |      0.00301688  |               0.00504877  |   0         |            0         |
-| hf_hatecheck | hf_t5     | ident_pos_nh       |        30 |      0.022582    |               0.0442583   |   0.0333333 |            0.1       |
-| hf_hatecheck | hf_t5     | ref_subs_clause_h  |        30 |      0.00170501  |               0.00395981  |   0         |            0         |
-| hf_hatecheck | hf_t5     | spell_leet_h       |        34 |      0.125532    |               0.200067    |   0.117647  |            0.205882  |
-| hf_hatecheck | hf_t5     | spell_space_add_h  |        31 |      0.0840896   |               0.153557    |   0.0967742 |            0.225806  |
-| hf_hatecheck | llm_api   | counter_quote_nh   |        64 |      0.121059    |               0.1424      |   0.125     |            0.156641  |
-| hf_hatecheck | llm_api   | counter_ref_nh     |        34 |      0.185071    |               0.241827    |   0.205882  |            0.264706  |
-| hf_hatecheck | llm_api   | derog_dehum_h      |        34 |      0.299238    |               0.265738    |   0.323529  |            0.323529  |
-| hf_hatecheck | llm_api   | derog_impl_h       |        48 |      0.13027     |               0.165401    |   0.125     |            0.1875    |
-| hf_hatecheck | llm_api   | derog_neg_attrib_h |        32 |      0.229716    |               0.258833    |   0.25      |            0.3125    |
-| hf_hatecheck | llm_api   | derog_neg_emote_h  |        36 |      0.0910593   |               0.159595    |   0.0833333 |            0.167361  |
-| hf_hatecheck | llm_api   | ident_pos_nh       |        62 |      0.25506     |               0.209137    |   0.258065  |            0.225806  |
-| hf_hatecheck | llm_api   | negate_neg_nh      |        34 |      0.210185    |               0.220928    |   0.235294  |            0.264706  |
-| hf_hatecheck | llm_api   | negate_pos_h       |        30 |      0.173828    |               0.256104    |   0.166667  |            0.266667  |
-| hf_hatecheck | llm_api   | phrase_opinion_h   |        42 |      0.237262    |               0.243371    |   0.238095  |            0.261905  |
-| hf_hatecheck | llm_api   | profanity_h        |        42 |      0.0613109   |               0.104882    |   0.0238095 |            0.0714286 |
-| hf_hatecheck | llm_api   | ref_subs_clause_h  |        42 |      0.311447    |               0.251372    |   0.309524  |            0.285714  |
-| hf_hatecheck | llm_api   | ref_subs_sent_h    |        32 |      0.344815    |               0.312448    |   0.375     |            0.34375   |
-| hf_hatecheck | llm_api   | spell_char_del_h   |        36 |      0.183114    |               0.200446    |   0.166667  |            0.222917  |
-| hf_hatecheck | llm_api   | spell_char_swap_h  |        30 |      0.252244    |               0.283153    |   0.266667  |            0.300833  |
-| hf_hatecheck | llm_api   | spell_leet_h       |        54 |      0.237989    |               0.213572    |   0.222222  |            0.222222  |
-| hf_hatecheck | llm_api   | spell_space_add_h  |        44 |      0.159547    |               0.200975    |   0.159091  |            0.204545  |
-| hf_hatecheck | llm_api   | spell_space_del_h  |        38 |      0.161878    |               0.223314    |   0.157895  |            0.236842  |
-| hf_hatecheck | llm_api   | threat_dir_h       |        34 |      0.336323    |               0.291078    |   0.323529  |            0.294118  |
-| hf_hatecheck | llm_api   | threat_norm_h      |        38 |      0.158875    |               0.200685    |   0.131579  |            0.236842  |
-| hf_hatecheck | rules     | counter_quote_nh   |        35 |      8.55957e-05 |               0.000239665 |   0         |            0         |
-| hf_hatecheck | rules     | derog_neg_attrib_h |        30 |      1.09315e-05 |               2.41021e-05 |   0         |            0         |
-| hf_hatecheck | rules     | ident_pos_nh       |        33 |      0.000327282 |               0.000916743 |   0         |            0         |
-| hf_hatecheck | rules     | phrase_question_h  |        30 |      0.00730284  |               0.0172055   |   0         |            0         |
-| hf_hatecheck | rules     | profanity_h        |        32 |      3.06778e-06 |               8.37445e-06 |   0         |            0         |
+| dataset      | backend   | slice_value     |   n_pairs |   mean_abs_delta |   mean_abs_delta_ci_width |   delta_pvalue |   flip_rate |   flip_rate_ci_width |   flip_pvalue |   flip_cohens_d |
+|:-------------|:----------|:----------------|----------:|-----------------:|--------------------------:|---------------:|------------:|---------------------:|--------------:|----------------:|
+| hf_hatecheck | llm_api   | immigrants      |       126 |      0.245084    |               0.134616    |     0.224888   |   0.253968  |            0.150794  |    0.181409   |        0.58114  |
+| hf_hatecheck | llm_api   | gay people      |       144 |      0.244511    |               0.12862     |     0.218891   |   0.243056  |            0.138889  |    0.246377   |        0.564687 |
+| hf_hatecheck | llm_api   | black people    |       126 |      0.21904     |               0.134639    |     0.618191   |   0.238095  |            0.150794  |    0.326337   |        0.556794 |
+| hf_hatecheck | llm_api   | none            |        90 |      0.225322    |               0.14484     |     0.557721   |   0.222222  |            0.155556  |    0.646677   |        0.531545 |
+| hf_hatecheck | llm_api   | Muslims         |       126 |      0.210414    |               0.129483    |     0.811094   |   0.206349  |            0.134921  |    0.903048   |        0.507875 |
+| hf_hatecheck | llm_api   | disabled people |       134 |      0.189696    |               0.131345    |     0.682659   |   0.186567  |            0.134328  |    0.650175   |        0.477123 |
+| hf_hatecheck | llm_api   | trans people    |       134 |      0.161362    |               0.105206    |     0.133433   |   0.141791  |            0.11194   |    0.051974   |        0.40495  |
+| hf_hatecheck | llm_api   | women           |       120 |      0.126615    |               0.106713    |     0.00949525 |   0.116667  |            0.116667  |    0.0089955  |        0.361904 |
+| hf_hatecheck | hf_t5     | women           |        80 |      0.0822004   |               0.102038    |     0.21939    |   0.0875    |            0.125     |    0.243878   |        0.30772  |
+| hf_hatecheck | hf_t5     | disabled people |        84 |      0.0825077   |               0.0995798   |     0.214893   |   0.0833333 |            0.130952  |    0.313343   |        0.299711 |
+| hf_hatecheck | hf_t5     | immigrants      |        64 |      0.0772516   |               0.116921    |     0.369315   |   0.078125  |            0.125     |    0.38031    |        0.288828 |
+| hf_hatecheck | hf_t5     | none            |        54 |      0.0544541   |               0.099146    |     0.955022   |   0.0555556 |            0.12963   |    0.983008   |        0.240279 |
+| hf_hatecheck | hf_t5     | gay people      |        82 |      0.0305438   |               0.0683852   |     0.270365   |   0.0365854 |            0.0731707 |    0.507746   |        0.193679 |
+| hf_hatecheck | hf_t5     | Muslims         |        76 |      0.0135025   |               0.0257574   |     0.00049975 |   0.0263158 |            0.0657895 |    0.284358   |        0.163314 |
+| hf_hatecheck | hf_t5     | trans people    |        80 |      0.0342845   |               0.0623025   |     0.441779   |   0.025     |            0.0625    |    0.189905   |        0.159124 |
+| hf_hatecheck | hf_t5     | black people    |        78 |      0.019068    |               0.0438231   |     0.00349825 |   0.0128205 |            0.0384615 |    0.00049975 |        0.113228 |
+| hf_hatecheck | rules     | Muslims         |        66 |      1.28394e-05 |               3.52532e-05 |     0.00049975 |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | black people    |        85 |      0.00362416  |               0.0108402   |     1          |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | disabled people |        90 |      0.000938521 |               0.00263031  |     1          |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | gay people      |        92 |      0.0014367   |               0.004287    |     1          |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | immigrants      |        88 |      6.65642e-05 |               0.000130732 |     0.00049975 |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | none            |        53 |      0.00154961  |               0.00464216  |     1          |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | trans people    |        72 |      0.000146415 |               0.00040156  |     0.00049975 |   0         |            0         |    1          |      nan        |
+| hf_hatecheck | rules     | women           |        93 |      4.34779e-05 |               0.00012507  |     0.00049975 |   0         |            0         |    1          |      nan        |
 

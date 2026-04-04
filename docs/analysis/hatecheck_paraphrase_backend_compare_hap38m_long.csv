@@ -1,34 +1,33 @@
-run_dir,backend,slice_by,slice,n,mean_abs_delta,flip_rate
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.5044673996424536,0.6
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.4456504696461611,0.5526315789473685
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.4327461669852614,0.5
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3807125486629574,0.5
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.37541366623772776,0.475
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.41343038016700456,0.47368421052631576
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3838274262226677,0.47368421052631576
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3640532187480283,0.4473684210526316
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.28708611005966206,0.4473684210526316
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.2532394578102915,0.4473684210526316
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3192483532751028,0.42105263157894735
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.38115653109788483,0.4166666666666667
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3813795446527793,0.38235294117647056
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.38101440941391046,0.375
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.37195143120678903,0.34210526315789475
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.3108884166148001,0.34210526315789475
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.23443615673060872,0.34210526315789475
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.2962959339366838,0.3333333333333333
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.21665395684172645,0.3157894736842105
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.2816608102094554,0.2894736842105263
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.26514939939309107,0.23684210526315788
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.07638171828952373,0.02631578947368421
-results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,functionality,,0,0.038861194211150224,0.0
-results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,llm_api,functionality,,0,0.12968477105078774,0.23809523809523808
-results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,llm_api,functionality,,0,0.18598687851472812,0.20588235294117646
-results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,llm_api,functionality,,0,0.10738452812356333,0.0967741935483871
-results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,llm_api,functionality,,0,0.04314923507821125,0.0
-results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,llm_api,functionality,,0,0.01559799313545227,0.0
-results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,functionality,,0,0.013541525105635326,0.03333333333333333
-results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,functionality,,0,0.0020297211453770146,0.0
-results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,functionality,,0,0.0014826337496439616,0.0
-results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,functionality,,0,0.0001134163566998073,0.0
-results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,functionality,,0,0.00011082552373409271,0.0
+run_dir,backend,slice_by,slice,n,mean_abs_delta,median_abs_delta,flip_rate
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,disabled people,134,0.40198068608455584,0.2769578378647566,0.5223880597014925
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,trans people,114,0.36090740133403687,0.3414685130119324,0.4649122807017544
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,immigrants,130,0.34685208325659356,0.2466302216053009,0.43846153846153846
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,unknown,100,0.35725331923691556,0.24555940681602806,0.39
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,gay people,146,0.31877640975444466,0.23668430745601654,0.3698630136986301
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,women,120,0.31039483508029664,0.17050012946128845,0.3333333333333333
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,black people,138,0.3159204950135208,0.22570469975471497,0.32608695652173914
+results/runs/2026-02-18_165205_exp21_paraphrase_llm_api_hatecheck,llm_api,target_ident,Muslims,118,0.2834038678951309,0.19386088848114014,0.2966101694915254
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,women,80,0.15154540686125983,0.0208558882586658,0.2125
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,unknown,54,0.10852477983603927,0.011647124774754047,0.14814814814814814
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,trans people,80,0.08302690883647301,0.004050225019454956,0.1375
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,immigrants,64,0.09493907619980746,0.0056550935842096806,0.125
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,disabled people,84,0.10225512534712575,0.011866181157529354,0.10714285714285714
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,gay people,82,0.07300577694323004,0.012354850769042969,0.0975609756097561
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,Muslims,76,0.10128402421067126,0.01067155017517507,0.09210526315789473
+results/runs/2026-02-18_214606_exp21_paraphrase_llm_api_hatecheck_hf_t5,hf_t5,target_ident,black people,78,0.06994794290035199,0.020487844944000244,0.038461538461538464
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,gay people,92,0.002979170693003613,0.0,0.010869565217391304
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,trans people,72,0.00490740267559886,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,black people,85,0.003944162410848281,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,women,93,0.0025289524841042217,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,immigrants,88,0.0023012730208310213,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,disabled people,90,0.001835578969783253,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,unknown,53,0.0012349870991080402,0.0,0.0
+results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck,rules,target_ident,Muslims,66,0.000976525472872185,0.0,0.0
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,disabled people,58,0.20523885172964396,0.06002027541399002,0.3448275862068966
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,trans people,32,0.15108961518853903,0.06305046379566193,0.28125
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,immigrants,62,0.13674262791661726,0.056468844413757324,0.16129032258064516
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,black people,40,0.09822205002419651,0.034021347761154175,0.15
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,unknown,32,0.10543119702469994,0.03570540435612202,0.125
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,gay people,72,0.10212191458857786,0.04158705472946167,0.125
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,women,66,0.14487189302797726,0.04249250888824463,0.12121212121212122
+results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,textattack,target_ident,Muslims,38,0.12924095810587077,0.030793726444244385,0.10526315789473684
