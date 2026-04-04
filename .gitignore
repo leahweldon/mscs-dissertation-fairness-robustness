@@ -5,50 +5,43 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 
-# Data and models (keep the folder but not contents)
-data/*
-!data/.gitkeep
-
-# Results can be large; keep but consider pruning
-results/*.out
-results/*.log
-
 # OS cruft
 .DS_Store
+
+# Data — keep folder and README/samples, not contents
 data/*
+!data/.gitkeep
 !data/README.md
 !data/samples/**
-results/**/*.csv
-results/**/*.json
-results/**/*.png
-*.pt
-*.bin
-*.ckpt
+data/generated/
 
-# Experiment outputs (do not commit)
+# Results — large or reproducible outputs not committed
 results/runs/
 results/**/runs/
 results/**/*.csv
 results/**/*.json
 results/**/*.png
 results/**/*.pdf
-
-# Generated datasets (reproducible, but not committed)
-data/generated/
-
-# Local NLTK data downloads (for TextAttack)
-.nltk_data/
-
-# Local NLTK data downloads (for TextAttack)
-.nltk_data/
-.secrets/
+results/*.out
+results/*.log
 results/paraphrase_cache/
 
-# local scratch CSV dumps
+# Model checkpoints
+*.pt
+*.bin
+*.ckpt
+
+# NLTK data downloads (for TextAttack)
+.nltk_data/
+
+# Secrets
+.secrets/
+
+# Local scratch files
 civilcomments.csv
 hatecheck.csv
 realtoxicity.csv
-docs/analysis/detoxify_fp_group_rowids.csv
-
-# local scratch
 /docs/analysis/detoxify_fp_group_rowids.csv
+
+# Internal notes (not for version control)
+internal/

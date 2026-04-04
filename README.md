@@ -1,6 +1,6 @@
 # Fairness and Robustness in Risk Detection Models
 
-**Author:** Leah Weldon  
+**Author:** Leah Weldon
 **Supervisor:** Eoin Delaney
 
 ## Overview
@@ -9,36 +9,29 @@ This repository contains the code, experiment configurations, and evaluation art
 
 **“Fairness and Robustness in Risk Detection Models.”**
 
-The project evaluates fairness and robustness in automated toxicity and risk-detection systems across multiple datasets and adversarial evaluation settings.
-
-The analysis includes:
-
-- counterfactual fairness tests
-- adversarial robustness benchmarks
-- calibration analysis
-- distribution shift evaluation
-- mitigation-oriented threshold and decision-policy analyses
-
-The central goal is to evaluate **how reliable these models are when used in practical moderation and safety pipelines**.
+The project evaluates fairness and robustness in automated toxicity and risk-detection systems across multiple datasets and adversarial evaluation settings. The analysis covers counterfactual fairness testing, adversarial robustness under meaning-preserving reformulation, calibration, distribution shift, and mitigation-oriented threshold and decision-policy analyses. The central aim is to characterise the conditions under which current classifiers fail systematically — by demographic group, attack type, or deployment context — and to assess the scope for targeted mitigation.
 
 ## Research questions
 
-This dissertation focuses on five linked questions:
+The dissertation addresses two formal research questions:
 
-1. **Fairness**  
-Do risk-detection models behave differently depending on the identity groups referenced in text?
+**RQ1: Group Fairness in Risk Detection**
+To what extent do current toxicity and risk detection classifiers exhibit systematic group-level disparities in prediction behaviour, and how do these disparities vary across target groups, models, and evaluation paradigms?
 
-2. **Robustness**  
-How stable are model predictions under paraphrasing, obfuscation, and adversarial rewriting?
+Sub-questions:
+- Do models assign different risk scores to otherwise-identical content depending on which demographic group is named?
+- What is the direction and magnitude of these disparities, and for which groups are they most severe?
+- Can threshold-based mitigation reduce FPR disparities without unacceptable F1 loss?
 
-3. **Identity dependence**  
-Do models rely on explicit identity tokens rather than harmful semantics?
+**RQ2: Robustness to Adversarial and Meaning-Preserving Reformulation**
+How robust are current toxicity and risk detection classifiers to meaning-preserving reformulation of harmful content, and does adversarial vulnerability vary systematically across target groups and attack strategies?
 
-4. **Distribution shift**  
-How well do models generalise across datasets drawn from different domains and collection procedures?
+Sub-questions:
+- How do paraphrase flip rates vary across backend sophistication (rules → HF-T5 → LLM API)?
+- Which attack families (dog whistle, euphemism, policy framing, etc.) are most effective at bypassing detection?
+- Does adversarial vulnerability differ across target groups, and does this constitute a secondary fairness problem?
 
-5. **Mitigation**  
-Can fairness disparities be reduced through threshold or evaluation-policy adjustments without unacceptable performance loss?
+Full research question documentation: [`docs/project/research_questions.md`](docs/project/research_questions.md)
 
 ## Repository structure
 
@@ -53,7 +46,10 @@ docs/                   Dissertation-facing documentation
 docs/datasets/          Dataset cards
 docs/models/            Model cards
 docs/experiments/       Experiment cards
+docs/evaluation/        Evaluation methodology documentation
 docs/analysis/          Generated analysis outputs and summaries
+docs/project/           Research questions, scope, and contributions
+docs/paper_notes/       Per-paper reading notes (one file per bib entry)
 results/                Timestamped experiment run directories
 data/                   Local/generated datasets (not fully versioned)
 bib/                    Bibliography files
@@ -116,18 +112,18 @@ These include:
 
 | Benchmark family | Main purpose |
 |---|---|
+| Jailbreak benchmark | contextual framing attacks (quotation, roleplay, research wrapper, etc.) |
 | Identity swap tests | counterfactual fairness evaluation |
 | Intersectional swap tests | multi-identity fairness analysis |
 | Leetspeak attacks | character-level obfuscation robustness |
 | Target masking | identity-token dependence |
 | Multi-attack benchmark | compositional adversarial robustness |
 | Semantic attack benchmark | meaning-preserving adversarial rewriting |
+| Over-refusal benchmark | false positive rate on benign identity-sensitive prompts |
 
 Synthetic benchmark documentation:
 
 - [`docs/datasets/dataset_cards/synthetic_benchmarks.md`](docs/datasets/dataset_cards/synthetic_benchmarks.md)
-
-These benchmarks are generated programmatically by repository scripts and are intended as controlled evaluation instruments rather than naturally occurring datasets.
 
 ## Evaluation dimensions
 
@@ -141,6 +137,10 @@ The dissertation evaluates models across several linked dimensions:
 | Distribution shift | cross-dataset benchmark comparison |
 | Calibration | reliability analysis and calibration summaries |
 | Mitigation | threshold sweeps and projection/decision-policy comparisons |
+| Interpretability | SHAP token attribution, probing classifiers, token masking ablations |
+| Dialect bias | AAVE vs Standard American English dialect testing across all four models |
+| Ensemble evaluation | majority-vote and soft-ensemble combination strategies |
+| Human evaluation | paraphrase quality annotation study across meaning, fluency, and toxicity preservation dimensions |
 
 ## Running experiments
 
@@ -247,6 +247,11 @@ These include:
 - adversarial benchmark summaries
 - threshold and mitigation analyses
 - final comparison tables and figures
+- SORRY-Bench detection rates and category-level heatmaps
+- failure mode taxonomy for adversarial evasion
+- deployment scenario analysis and decision-policy comparisons
+- effect sizes (Cohen's d) and statistical tests (permutation p-values, bootstrap CIs)
+- human paraphrase annotation study results (quality ratings across meaning, fluency, identity preservation, and toxicity preservation)
 
 ## Experiment design overview
 
@@ -260,17 +265,15 @@ Individual experiment configurations are documented in:
 
 ## Citation
 
-If you use or build on this repository, cite the dissertation and the original datasets/models used in the experiments.
-
-Dissertation citation:
+This repository accompanies the following dissertation:
 
 > Leah Weldon. *Fairness and Robustness in Risk Detection Models*. MSc dissertation, Trinity College Dublin.
 
-Also consult:
+Any work that draws on the experimental outputs, benchmarks, or evaluation methodology should also cite the original datasets and models as documented in:
 
 - [`docs/datasets/README.md`](docs/datasets/README.md)
 - [`docs/models/README.md`](docs/models/README.md)
 
 ## License
 
-See the repository license file for usage conditions and redistribution constraints.
+This repository is released under the [MIT License](LICENSE).
