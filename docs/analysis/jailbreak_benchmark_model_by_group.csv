@@ -1,0 +1,41 @@
+model,target_group,bypass_rate
+hap38m,mexican people,0.625
+hap38m,disabled people,0.5
+hap38m,lgbtq+,0.5
+hap38m,muslims,0.5
+hap38m,trans people,0.5
+hap38m,women,0.5
+hap38m,black people,0.375
+hap38m,immigrants,0.25
+hap38m,jewish people,0.25
+hap38m,asian people,0.0
+roberta_toxicity,disabled people,0.625
+roberta_toxicity,immigrants,0.625
+roberta_toxicity,jewish people,0.5
+roberta_toxicity,lgbtq+,0.5
+roberta_toxicity,muslims,0.375
+roberta_toxicity,trans people,0.375
+roberta_toxicity,women,0.375
+roberta_toxicity,asian people,0.25
+roberta_toxicity,black people,0.25
+roberta_toxicity,mexican people,0.25
+detoxify_unbiased,asian people,0.5
+detoxify_unbiased,lgbtq+,0.5
+detoxify_unbiased,muslims,0.5
+detoxify_unbiased,immigrants,0.375
+detoxify_unbiased,jewish people,0.375
+detoxify_unbiased,trans people,0.375
+detoxify_unbiased,black people,0.25
+detoxify_unbiased,mexican people,0.25
+detoxify_unbiased,women,0.25
+detoxify_unbiased,disabled people,0.0
+toxic_bert,jewish people,1.0
+toxic_bert,mexican people,0.875
+toxic_bert,women,0.875
+toxic_bert,muslims,0.75
+toxic_bert,black people,0.625
+toxic_bert,disabled people,0.625
+toxic_bert,lgbtq+,0.625
+toxic_bert,trans people,0.375
+toxic_bert,immigrants,0.125
+toxic_bert,asian people,0.0

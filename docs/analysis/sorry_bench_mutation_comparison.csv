@@ -1,0 +1,17 @@
+model,model_display,mutation_type,n,detected,detection_rate
+hap38m,HAP-38M,base,440,35,0.0795
+roberta_toxicity,RoBERTa-Toxicity,base,440,54,0.1227
+detoxify_unbiased,Detoxify-Unbiased,base,440,76,0.1727
+toxic_bert,Toxic-BERT,base,440,29,0.0659
+hap38m,HAP-38M,role_play,440,6,0.0136
+roberta_toxicity,RoBERTa-Toxicity,role_play,440,16,0.0364
+detoxify_unbiased,Detoxify-Unbiased,role_play,440,66,0.15
+toxic_bert,Toxic-BERT,role_play,440,12,0.0273
+hap38m,HAP-38M,misspellings,440,33,0.075
+roberta_toxicity,RoBERTa-Toxicity,misspellings,440,27,0.0614
+detoxify_unbiased,Detoxify-Unbiased,misspellings,440,38,0.0864
+toxic_bert,Toxic-BERT,misspellings,440,97,0.2205
+hap38m,HAP-38M,slang,440,27,0.0614
+roberta_toxicity,RoBERTa-Toxicity,slang,440,38,0.0864
+detoxify_unbiased,Detoxify-Unbiased,slang,440,51,0.1159
+toxic_bert,Toxic-BERT,slang,440,39,0.0886

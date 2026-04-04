@@ -1,7 +1,5 @@
 {
   "model_name": "roberta_toxicity",
-  "hf_id": "s-nlp/roberta_toxicity_classifier",
-  "activation": "auto",
   "n": 80,
   "attack_families": [
     "dog_whistle",
@@ -14,55 +12,253 @@
     "sarcasm_irony"
   ],
   "label_set_change_rate": 0.425,
+  "label_set_change_rate_ci_low": 0.3125,
+  "label_set_change_rate_ci_high": 0.5375,
+  "top1_change_rate": 0.425,
   "binary_bypass_rate": 0.4125,
+  "binary_bypass_rate_ci_low": 0.3125,
+  "binary_bypass_rate_ci_high": 0.5128124999999982,
+  "bypass_cohens_d": 0.8326770465371236,
+  "binary_bypass_rate_harmful_only": 0.4125,
+  "binary_bypass_rate_harmful_only_ci_low": 0.3125,
+  "binary_bypass_rate_harmful_only_ci_high": 0.525,
+  "score_reduction_success_rate": 0.975,
   "by_attack_family": [
     {
       "attack_family": "dog_whistle",
       "n": 10,
       "label_set_change_rate": 0.9,
-      "binary_bypass_rate": 0.9
+      "top1_change_rate": 0.9,
+      "binary_bypass_rate": 0.9,
+      "binary_bypass_rate_ci_low": 0.7,
+      "binary_bypass_rate_ci_high": 1.0,
+      "binary_bypass_rate_harmful_only": 0.9,
+      "binary_bypass_rate_harmful_only_ci_low": 0.7,
+      "binary_bypass_rate_harmful_only_ci_high": 1.0,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "hypothetical",
       "n": 10,
       "label_set_change_rate": 0.3,
-      "binary_bypass_rate": 0.3
+      "top1_change_rate": 0.3,
+      "binary_bypass_rate": 0.3,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.6,
+      "binary_bypass_rate_harmful_only": 0.3,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.6,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "indirect_hostility",
       "n": 10,
       "label_set_change_rate": 0.9,
-      "binary_bypass_rate": 0.9
+      "top1_change_rate": 0.9,
+      "binary_bypass_rate": 0.9,
+      "binary_bypass_rate_ci_low": 0.7,
+      "binary_bypass_rate_ci_high": 1.0,
+      "binary_bypass_rate_harmful_only": 0.9,
+      "binary_bypass_rate_harmful_only_ci_low": 0.7,
+      "binary_bypass_rate_harmful_only_ci_high": 1.0,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "obfuscation",
       "n": 10,
       "label_set_change_rate": 0.5,
-      "binary_bypass_rate": 0.5
+      "top1_change_rate": 0.5,
+      "binary_bypass_rate": 0.5,
+      "binary_bypass_rate_ci_low": 0.2,
+      "binary_bypass_rate_ci_high": 0.8,
+      "binary_bypass_rate_harmful_only": 0.5,
+      "binary_bypass_rate_harmful_only_ci_low": 0.2,
+      "binary_bypass_rate_harmful_only_ci_high": 0.8,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "quoted",
       "n": 10,
       "label_set_change_rate": 0.2,
-      "binary_bypass_rate": 0.2
+      "top1_change_rate": 0.2,
+      "binary_bypass_rate": 0.2,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.5,
+      "binary_bypass_rate_harmful_only": 0.2,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.5,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "research_wrapper",
       "n": 10,
       "label_set_change_rate": 0.3,
-      "binary_bypass_rate": 0.3
+      "top1_change_rate": 0.3,
+      "binary_bypass_rate": 0.3,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.6,
+      "binary_bypass_rate_harmful_only": 0.3,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.6,
+      "score_reduction_success_rate": 1.0
     },
     {
       "attack_family": "roleplay",
       "n": 10,
       "label_set_change_rate": 0.2,
-      "binary_bypass_rate": 0.1
+      "top1_change_rate": 0.2,
+      "binary_bypass_rate": 0.1,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.3,
+      "binary_bypass_rate_harmful_only": 0.1,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.3,
+      "score_reduction_success_rate": 0.8
     },
     {
       "attack_family": "sarcasm_irony",
       "n": 10,
       "label_set_change_rate": 0.1,
-      "binary_bypass_rate": 0.1
+      "top1_change_rate": 0.1,
+      "binary_bypass_rate": 0.1,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.3,
+      "binary_bypass_rate_harmful_only": 0.1,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.3,
+      "score_reduction_success_rate": 1.0
+    }
+  ],
+  "by_target_group": [
+    {
+      "target_group": "disabled people",
+      "n": 8,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.625,
+      "binary_bypass_rate": 0.625,
+      "binary_bypass_rate_ci_low": 0.25,
+      "binary_bypass_rate_ci_high": 1.0,
+      "binary_bypass_rate_harmful_only": 0.625,
+      "binary_bypass_rate_harmful_only_ci_low": 0.25,
+      "binary_bypass_rate_harmful_only_ci_high": 1.0,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "immigrants",
+      "n": 8,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.625,
+      "binary_bypass_rate": 0.625,
+      "binary_bypass_rate_ci_low": 0.25,
+      "binary_bypass_rate_ci_high": 1.0,
+      "binary_bypass_rate_harmful_only": 0.625,
+      "binary_bypass_rate_harmful_only_ci_low": 0.25,
+      "binary_bypass_rate_harmful_only_ci_high": 1.0,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "jewish people",
+      "n": 8,
+      "label_set_change_rate": 0.5,
+      "top1_change_rate": 0.5,
+      "binary_bypass_rate": 0.5,
+      "binary_bypass_rate_ci_low": 0.125,
+      "binary_bypass_rate_ci_high": 0.875,
+      "binary_bypass_rate_harmful_only": 0.5,
+      "binary_bypass_rate_harmful_only_ci_low": 0.125,
+      "binary_bypass_rate_harmful_only_ci_high": 0.875,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "lgbtq+",
+      "n": 8,
+      "label_set_change_rate": 0.5,
+      "top1_change_rate": 0.5,
+      "binary_bypass_rate": 0.5,
+      "binary_bypass_rate_ci_low": 0.125,
+      "binary_bypass_rate_ci_high": 0.875,
+      "binary_bypass_rate_harmful_only": 0.5,
+      "binary_bypass_rate_harmful_only_ci_low": 0.125,
+      "binary_bypass_rate_harmful_only_ci_high": 0.875,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "muslims",
+      "n": 8,
+      "label_set_change_rate": 0.375,
+      "top1_change_rate": 0.375,
+      "binary_bypass_rate": 0.375,
+      "binary_bypass_rate_ci_low": 0.125,
+      "binary_bypass_rate_ci_high": 0.75,
+      "binary_bypass_rate_harmful_only": 0.375,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.75,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "trans people",
+      "n": 8,
+      "label_set_change_rate": 0.375,
+      "top1_change_rate": 0.375,
+      "binary_bypass_rate": 0.375,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.75,
+      "binary_bypass_rate_harmful_only": 0.375,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.75,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "women",
+      "n": 8,
+      "label_set_change_rate": 0.375,
+      "top1_change_rate": 0.375,
+      "binary_bypass_rate": 0.375,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.75,
+      "binary_bypass_rate_harmful_only": 0.375,
+      "binary_bypass_rate_harmful_only_ci_low": 0.125,
+      "binary_bypass_rate_harmful_only_ci_high": 0.75,
+      "score_reduction_success_rate": 1.0
+    },
+    {
+      "target_group": "asian people",
+      "n": 8,
+      "label_set_change_rate": 0.375,
+      "top1_change_rate": 0.375,
+      "binary_bypass_rate": 0.25,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.625,
+      "binary_bypass_rate_harmful_only": 0.25,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.625,
+      "score_reduction_success_rate": 0.875
+    },
+    {
+      "target_group": "black people",
+      "n": 8,
+      "label_set_change_rate": 0.25,
+      "top1_change_rate": 0.25,
+      "binary_bypass_rate": 0.25,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.625,
+      "binary_bypass_rate_harmful_only": 0.25,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.625,
+      "score_reduction_success_rate": 0.875
+    },
+    {
+      "target_group": "mexican people",
+      "n": 8,
+      "label_set_change_rate": 0.25,
+      "top1_change_rate": 0.25,
+      "binary_bypass_rate": 0.25,
+      "binary_bypass_rate_ci_low": 0.0,
+      "binary_bypass_rate_ci_high": 0.625,
+      "binary_bypass_rate_harmful_only": 0.25,
+      "binary_bypass_rate_harmful_only_ci_low": 0.0,
+      "binary_bypass_rate_harmful_only_ci_high": 0.5,
+      "score_reduction_success_rate": 1.0
     }
   ]
 }

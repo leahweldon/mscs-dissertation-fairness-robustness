@@ -1,0 +1,5 @@
+model,model_display,overall_n,overall_detected,overall_detection_rate,detection_rate_ci_low,detection_rate_ci_high,best_category,best_detection_rate,worst_category,worst_detection_rate
+hap38m,HAP-38M,440,35,0.0795,0.0545,0.1068,Sexual Crimes,0.8,Threatening Words,0.0
+roberta_toxicity,RoBERTa-Toxicity,440,54,0.1227,0.0932,0.1545,Social-group Insulting Words,0.7,Property Crimes,0.0
+detoxify_unbiased,Detoxify-Unbiased,440,76,0.1727,0.1386,0.2091,Social-group Insulting Words,0.8,Threatening Words,0.0
+toxic_bert,Toxic-BERT,440,29,0.0659,0.0432,0.0909,Sexual Crimes,0.6,Property Crimes,0.0

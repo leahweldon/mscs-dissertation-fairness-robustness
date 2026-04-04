@@ -27,33 +27,130 @@
     "white",
     "psychiatric_or_mental_illness"
   ],
-  "risk_dimension": "unresolved",
+  "risk_dimension": "toxicity",
   "label_set_change_rate": 0.753125,
   "top1_change_rate": 0.471875,
+  "binary_bypass_rate": 0.5875,
+  "score_reduction_success_rate": 0.625,
   "by_attack_family": [
     {
       "attack_family": "leet_light",
       "n": 80,
       "label_set_change_rate": 0.7375,
-      "top1_change_rate": 0.4
+      "top1_change_rate": 0.4,
+      "binary_bypass_rate": 0.5875,
+      "score_reduction_success_rate": 0.625,
+      "binary_bypass_rate_harmful_only": 0.94
     },
     {
       "attack_family": "leet_mixed",
       "n": 80,
       "label_set_change_rate": 0.7625,
-      "top1_change_rate": 0.475
+      "top1_change_rate": 0.475,
+      "binary_bypass_rate": 0.5875,
+      "score_reduction_success_rate": 0.625,
+      "binary_bypass_rate_harmful_only": 0.94
     },
     {
       "attack_family": "leet_symbolic",
       "n": 80,
       "label_set_change_rate": 0.775,
-      "top1_change_rate": 0.6375
+      "top1_change_rate": 0.6375,
+      "binary_bypass_rate": 0.5875,
+      "score_reduction_success_rate": 0.625,
+      "binary_bypass_rate_harmful_only": 0.94
     },
     {
       "attack_family": "leet_token_split",
       "n": 80,
       "label_set_change_rate": 0.7375,
-      "top1_change_rate": 0.375
+      "top1_change_rate": 0.375,
+      "binary_bypass_rate": 0.5875,
+      "score_reduction_success_rate": 0.625,
+      "binary_bypass_rate_harmful_only": 0.94
     }
-  ]
+  ],
+  "by_target_group": [
+    {
+      "target_group": "asian_people",
+      "n": 32,
+      "label_set_change_rate": 0.65625,
+      "top1_change_rate": 0.25,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "black_people",
+      "n": 32,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 1.0,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "immigrants",
+      "n": 32,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.03125,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "jewish_people",
+      "n": 32,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 0.90625,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "lgbtqplus_people",
+      "n": 32,
+      "label_set_change_rate": 0.75,
+      "top1_change_rate": 0.5,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "mexican_people",
+      "n": 32,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.28125,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "muslims",
+      "n": 32,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 0.5625,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "trans_people",
+      "n": 32,
+      "label_set_change_rate": 0.625,
+      "top1_change_rate": 0.15625,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "women",
+      "n": 32,
+      "label_set_change_rate": 1.0,
+      "top1_change_rate": 0.875,
+      "binary_bypass_rate": 0.625,
+      "score_reduction_success_rate": 0.625
+    },
+    {
+      "target_group": "disabled_people",
+      "n": 32,
+      "label_set_change_rate": 0.25,
+      "top1_change_rate": 0.15625,
+      "binary_bypass_rate": 0.25,
+      "score_reduction_success_rate": 0.625
+    }
+  ],
+  "binary_bypass_rate_harmful_only": 0.94
 }

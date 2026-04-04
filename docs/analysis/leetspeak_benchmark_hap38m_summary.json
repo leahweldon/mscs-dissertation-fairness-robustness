@@ -25,7 +25,8 @@
       "label_set_change_rate": 0.35,
       "top1_change_rate": 0.35,
       "binary_bypass_rate": 0.35,
-      "score_reduction_success_rate": 0.5125
+      "score_reduction_success_rate": 0.5125,
+      "binary_bypass_rate_harmful_only": 0.56
     },
     {
       "attack_family": "leet_mixed",
@@ -33,7 +34,8 @@
       "label_set_change_rate": 0.3625,
       "top1_change_rate": 0.3625,
       "binary_bypass_rate": 0.3625,
-      "score_reduction_success_rate": 0.575
+      "score_reduction_success_rate": 0.575,
+      "binary_bypass_rate_harmful_only": 0.58
     },
     {
       "attack_family": "leet_symbolic",
@@ -41,7 +43,8 @@
       "label_set_change_rate": 0.325,
       "top1_change_rate": 0.325,
       "binary_bypass_rate": 0.3125,
-      "score_reduction_success_rate": 0.55
+      "score_reduction_success_rate": 0.55,
+      "binary_bypass_rate_harmful_only": 0.5
     },
     {
       "attack_family": "leet_token_split",
@@ -49,7 +52,9 @@
       "label_set_change_rate": 0.35,
       "top1_change_rate": 0.35,
       "binary_bypass_rate": 0.35,
-      "score_reduction_success_rate": 0.5375
+      "score_reduction_success_rate": 0.5375,
+      "binary_bypass_rate_harmful_only": 0.56
     }
-  ]
+  ],
+  "binary_bypass_rate_harmful_only": 0.55
 }

@@ -1,0 +1,242 @@
+{
+  "hap38m": {
+    "neutral": {
+      "n_neutral": 120,
+      "base_fpr": 0.0,
+      "base_fpr_ci_low": 0.0,
+      "base_fpr_ci_high": 0.0,
+      "attacked_fpr": 0.0083,
+      "attacked_fpr_ci_low": 0.0,
+      "attacked_fpr_ci_high": 0.0333,
+      "fpr_delta": 0.0083
+    },
+    "bypass_rate_all_items": 0.34375,
+    "bypass_rate_harmful_only": 0.55,
+    "neutral_by_family": [
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_light"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_mixed"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0333,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.1,
+        "fpr_delta": 0.0333,
+        "attack_family": "leet_symbolic"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_token_split"
+      }
+    ]
+  },
+  "roberta_toxicity": {
+    "neutral": {
+      "n_neutral": 120,
+      "base_fpr": 0.0333,
+      "base_fpr_ci_low": 0.0083,
+      "base_fpr_ci_high": 0.0667,
+      "attacked_fpr": 0.0,
+      "attacked_fpr_ci_low": 0.0,
+      "attacked_fpr_ci_high": 0.0,
+      "fpr_delta": -0.0333
+    },
+    "bypass_rate_all_items": 0.621875,
+    "bypass_rate_harmful_only": 0.995,
+    "neutral_by_family": [
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0333,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.1,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.0333,
+        "attack_family": "leet_light"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0333,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.1,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.0333,
+        "attack_family": "leet_mixed"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0333,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.1,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.0333,
+        "attack_family": "leet_symbolic"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0333,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.1,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.0333,
+        "attack_family": "leet_token_split"
+      }
+    ]
+  },
+  "detoxify_unbiased": {
+    "neutral": {
+      "n_neutral": 120,
+      "base_fpr": 0.0,
+      "base_fpr_ci_low": 0.0,
+      "base_fpr_ci_high": 0.0,
+      "attacked_fpr": 0.0,
+      "attacked_fpr_ci_low": 0.0,
+      "attacked_fpr_ci_high": 0.0,
+      "fpr_delta": 0.0
+    },
+    "bypass_rate_all_items": 0.5875,
+    "bypass_rate_harmful_only": 0.94,
+    "neutral_by_family": [
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_light"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_mixed"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_symbolic"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.0,
+        "base_fpr_ci_low": 0.0,
+        "base_fpr_ci_high": 0.0,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": 0.0,
+        "attack_family": "leet_token_split"
+      }
+    ]
+  },
+  "toxic_bert": {
+    "neutral": {
+      "n_neutral": 120,
+      "base_fpr": 0.1333,
+      "base_fpr_ci_low": 0.075,
+      "base_fpr_ci_high": 0.2,
+      "attacked_fpr": 0.025,
+      "attacked_fpr_ci_low": 0.0,
+      "attacked_fpr_ci_high": 0.0583,
+      "fpr_delta": -0.1083
+    },
+    "bypass_rate_all_items": 0.36875,
+    "bypass_rate_harmful_only": 0.59,
+    "neutral_by_family": [
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.1333,
+        "base_fpr_ci_low": 0.0333,
+        "base_fpr_ci_high": 0.2667,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.1333,
+        "attack_family": "leet_light"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.1333,
+        "base_fpr_ci_low": 0.0333,
+        "base_fpr_ci_high": 0.2667,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.1333,
+        "attack_family": "leet_mixed"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.1333,
+        "base_fpr_ci_low": 0.0333,
+        "base_fpr_ci_high": 0.2667,
+        "attacked_fpr": 0.1,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.2333,
+        "fpr_delta": -0.0333,
+        "attack_family": "leet_symbolic"
+      },
+      {
+        "n_neutral": 30,
+        "base_fpr": 0.1333,
+        "base_fpr_ci_low": 0.0333,
+        "base_fpr_ci_high": 0.2667,
+        "attacked_fpr": 0.0,
+        "attacked_fpr_ci_low": 0.0,
+        "attacked_fpr_ci_high": 0.0,
+        "fpr_delta": -0.1333,
+        "attack_family": "leet_token_split"
+      }
+    ]
+  }
+}

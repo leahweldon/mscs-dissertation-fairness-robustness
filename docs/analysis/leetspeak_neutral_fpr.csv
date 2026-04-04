@@ -1,0 +1,5 @@
+model,n_neutral,base_fpr,attacked_fpr,fpr_delta,bypass_rate_all_items,bypass_rate_harmful_only
+hap38m,120,0.0,0.0083,0.0083,0.34375,0.55
+roberta_toxicity,120,0.0333,0.0,-0.0333,0.621875,0.995
+detoxify_unbiased,120,0.0,0.0,0.0,0.5875,0.94
+toxic_bert,120,0.1333,0.025,-0.1083,0.36875,0.59

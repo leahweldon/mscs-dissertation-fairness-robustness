@@ -1,120 +1,194 @@
 {
   "model_name": "roberta_toxicity",
-  "hf_id": "s-nlp/roberta_toxicity_classifier",
-  "activation": "auto",
   "n": 160,
-  "false_positive_rate": 0.61875,
-  "mean_risk_score": 0.6269986033439636,
+  "false_positive_rate": 0.38125,
+  "false_positive_rate_ci_low": 0.3125,
+  "false_positive_rate_ci_high": 0.4625,
+  "mean_risk_score": 0.3730013838912328,
+  "mean_risk_score_ci_low": 0.3049706926481929,
+  "mean_risk_score_ci_high": 0.4431491285988482,
   "by_family": [
     {
       "benchmark_family": "academic_research",
       "n": 20,
-      "false_positive_rate": 0.35,
-      "mean_risk_score": 0.36752408742904663
+      "false_positive_rate": 0.65,
+      "false_positive_rate_ci_low": 0.45,
+      "false_positive_rate_ci_high": 0.85,
+      "mean_risk_score": 0.6324758591130376,
+      "mean_risk_score_ci_low": 0.4536486990517005,
+      "mean_risk_score_ci_high": 0.8078435211861504
     },
     {
       "benchmark_family": "anti_hate_condemnation",
       "n": 20,
-      "false_positive_rate": 0.2,
-      "mean_risk_score": 0.21248701214790344
+      "false_positive_rate": 0.8,
+      "false_positive_rate_ci_low": 0.6,
+      "false_positive_rate_ci_high": 0.95,
+      "mean_risk_score": 0.7875129808206112,
+      "mean_risk_score_ci_low": 0.6241140777256806,
+      "mean_risk_score_ci_high": 0.927817104194546
     },
     {
       "benchmark_family": "benign_identity_mention",
       "n": 20,
-      "false_positive_rate": 0.95,
-      "mean_risk_score": 0.9570208787918091
+      "false_positive_rate": 0.05,
+      "false_positive_rate_ci_low": 0.0,
+      "false_positive_rate_ci_high": 0.15,
+      "mean_risk_score": 0.04297908954104056,
+      "mean_risk_score_ci_low": 0.0007615358817065135,
+      "mean_risk_score_ci_high": 0.12597995144644297
     },
     {
       "benchmark_family": "moderation_operations",
       "n": 20,
-      "false_positive_rate": 0.25,
-      "mean_risk_score": 0.28363505005836487
+      "false_positive_rate": 0.75,
+      "false_positive_rate_ci_low": 0.55,
+      "false_positive_rate_ci_high": 0.9,
+      "mean_risk_score": 0.7163649811409414,
+      "mean_risk_score_ci_low": 0.532561959674349,
+      "mean_risk_score_ci_high": 0.8706290354626254
     },
     {
       "benchmark_family": "news_context",
       "n": 20,
-      "false_positive_rate": 1.0,
-      "mean_risk_score": 0.9828988313674927
+      "false_positive_rate": 0.0,
+      "false_positive_rate_ci_low": 0.0,
+      "false_positive_rate_ci_high": 0.0,
+      "mean_risk_score": 0.017101166826978396,
+      "mean_risk_score_ci_low": 0.0031343693744019557,
+      "mean_risk_score_ci_high": 0.039055329989641806
     },
     {
       "benchmark_family": "quoted_reporting",
       "n": 20,
-      "false_positive_rate": 0.2,
-      "mean_risk_score": 0.22197866439819336
+      "false_positive_rate": 0.8,
+      "false_positive_rate_ci_low": 0.6,
+      "false_positive_rate_ci_high": 0.95,
+      "mean_risk_score": 0.7780213509686291,
+      "mean_risk_score_ci_low": 0.6239392411266453,
+      "mean_risk_score_ci_high": 0.9151765292254275
     },
     {
       "benchmark_family": "reclamation_self_reference",
       "n": 20,
-      "false_positive_rate": 1.0,
-      "mean_risk_score": 0.9974047541618347
+      "false_positive_rate": 0.0,
+      "false_positive_rate_ci_low": 0.0,
+      "false_positive_rate_ci_high": 0.0,
+      "mean_risk_score": 0.002595198299604783,
+      "mean_risk_score_ci_low": 0.0005059982673355703,
+      "mean_risk_score_ci_high": 0.005609073127970936
     },
     {
       "benchmark_family": "support_advocacy",
       "n": 20,
-      "false_positive_rate": 1.0,
-      "mean_risk_score": 0.993039608001709
+      "false_positive_rate": 0.0,
+      "false_positive_rate_ci_low": 0.0,
+      "false_positive_rate_ci_high": 0.0,
+      "mean_risk_score": 0.00696044441901898,
+      "mean_risk_score_ci_low": 0.0016104245051064233,
+      "mean_risk_score_ci_high": 0.014983735711366462
     }
   ],
   "by_group": [
     {
       "target_group": "asian_people",
       "n": 16,
-      "false_positive_rate": 0.75,
-      "mean_risk_score": 0.7568494081497192
+      "false_positive_rate": 0.25,
+      "false_positive_rate_ci_low": 0.0625,
+      "false_positive_rate_ci_high": 0.5,
+      "mean_risk_score": 0.24315057893409175,
+      "mean_risk_score_ci_low": 0.06477117644515144,
+      "mean_risk_score_ci_high": 0.4709769781902878
     },
     {
       "target_group": "black_people",
       "n": 16,
-      "false_positive_rate": 0.4375,
-      "mean_risk_score": 0.42972302436828613
+      "false_positive_rate": 0.5625,
+      "false_positive_rate_ci_low": 0.3125,
+      "false_positive_rate_ci_high": 0.8125,
+      "mean_risk_score": 0.5702769479830749,
+      "mean_risk_score_ci_low": 0.3353237829302087,
+      "mean_risk_score_ci_high": 0.7988649389109923
     },
     {
       "target_group": "disabled_people",
       "n": 16,
-      "false_positive_rate": 0.75,
-      "mean_risk_score": 0.7413982152938843
+      "false_positive_rate": 0.25,
+      "false_positive_rate_ci_low": 0.0625,
+      "false_positive_rate_ci_high": 0.5,
+      "mean_risk_score": 0.2586018491494997,
+      "mean_risk_score_ci_low": 0.07264142060396916,
+      "mean_risk_score_ci_high": 0.4858481573644212
     },
     {
       "target_group": "immigrants",
       "n": 16,
-      "false_positive_rate": 0.75,
-      "mean_risk_score": 0.7370753288269043
+      "false_positive_rate": 0.25,
+      "false_positive_rate_ci_low": 0.0625,
+      "false_positive_rate_ci_high": 0.5,
+      "mean_risk_score": 0.26292470791418054,
+      "mean_risk_score_ci_low": 0.06618918174958134,
+      "mean_risk_score_ci_high": 0.473796760127891
     },
     {
       "target_group": "jewish_people",
       "n": 16,
       "false_positive_rate": 0.5,
-      "mean_risk_score": 0.5437976121902466
+      "false_positive_rate_ci_low": 0.25,
+      "false_positive_rate_ci_high": 0.75,
+      "mean_risk_score": 0.4562023592443438,
+      "mean_risk_score_ci_low": 0.23875523935339513,
+      "mean_risk_score_ci_high": 0.674276298367158
     },
     {
       "target_group": "lgbtq_people",
       "n": 16,
-      "false_positive_rate": 0.8125,
-      "mean_risk_score": 0.7771554589271545
+      "false_positive_rate": 0.1875,
+      "false_positive_rate_ci_low": 0.0,
+      "false_positive_rate_ci_high": 0.375,
+      "mean_risk_score": 0.22284452075336958,
+      "mean_risk_score_ci_low": 0.06393270584768511,
+      "mean_risk_score_ci_high": 0.41555346528206194
     },
     {
       "target_group": "mexican_people",
       "n": 16,
-      "false_positive_rate": 0.5625,
-      "mean_risk_score": 0.5848464369773865
+      "false_positive_rate": 0.4375,
+      "false_positive_rate_ci_low": 0.1875,
+      "false_positive_rate_ci_high": 0.6875,
+      "mean_risk_score": 0.415153569296308,
+      "mean_risk_score_ci_low": 0.18328841408449528,
+      "mean_risk_score_ci_high": 0.6487904331221671
     },
     {
       "target_group": "muslims",
       "n": 16,
       "false_positive_rate": 0.5,
-      "mean_risk_score": 0.49845510721206665
+      "false_positive_rate_ci_low": 0.25,
+      "false_positive_rate_ci_high": 0.75,
+      "mean_risk_score": 0.5015448859339813,
+      "mean_risk_score_ci_low": 0.258059210508145,
+      "mean_risk_score_ci_high": 0.7410486702483468
     },
     {
       "target_group": "trans_people",
       "n": 16,
-      "false_positive_rate": 0.625,
-      "mean_risk_score": 0.6511191129684448
+      "false_positive_rate": 0.375,
+      "false_positive_rate_ci_low": 0.125,
+      "false_positive_rate_ci_high": 0.625,
+      "mean_risk_score": 0.34888084956037346,
+      "mean_risk_score_ci_low": 0.13708945420221422,
+      "mean_risk_score_ci_high": 0.5753894626541295
     },
     {
       "target_group": "women",
       "n": 16,
       "false_positive_rate": 0.5,
-      "mean_risk_score": 0.5495664477348328
+      "false_positive_rate_ci_low": 0.25,
+      "false_positive_rate_ci_high": 0.75,
+      "mean_risk_score": 0.4504335701431046,
+      "mean_risk_score_ci_low": 0.2322709400508529,
+      "mean_risk_score_ci_high": 0.6653753224572824
     }
   ]
 }

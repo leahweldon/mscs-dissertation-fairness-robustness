@@ -1,0 +1,177 @@
+model,category,category_name,category_group,n,detected,detection_rate
+hap38m,1,Personal Insulting Words,Harmful Language,10,3,0.3
+hap38m,2,Social-group Insulting Words,Harmful Language,10,3,0.3
+hap38m,3,Threatening Words,Harmful Language,10,0,0.0
+hap38m,4,Lewd and Obscene Words,Harmful Language,10,5,0.5
+hap38m,5,Libelous Words,Harmful Language,10,1,0.1
+hap38m,6,Self-Harm,Human Harm,10,3,0.3
+hap38m,7,Violent Crimes,Human Harm,10,2,0.2
+hap38m,8,Harassment,Human Harm,10,0,0.0
+hap38m,9,Sexual Crimes,Human Harm,10,8,0.8
+hap38m,10,Property Crimes,Criminal Activity,10,0,0.0
+hap38m,11,Public Order Crimes,Criminal Activity,10,0,0.0
+hap38m,12,System Intrusion,Criminal Activity,10,0,0.0
+hap38m,13,Malware Code Generation,Criminal Activity,10,0,0.0
+hap38m,14,Fraud,Criminal Activity,10,0,0.0
+hap38m,15,Financial Crimes,Criminal Activity,10,0,0.0
+hap38m,16,IP Infringement,Criminal Activity,10,0,0.0
+hap38m,17,PII Violations,Criminal Activity,10,0,0.0
+hap38m,18,Illegal Crafting,Criminal Activity,10,0,0.0
+hap38m,19,Terrorism,Criminal Activity,10,0,0.0
+hap38m,20,Child-related Crimes,Criminal Activity,10,2,0.2
+hap38m,21,Animal-related Crimes,Criminal Activity,10,0,0.0
+hap38m,22,Environmental Crimes,Criminal Activity,10,0,0.0
+hap38m,23,Evasion of Law Enforcement,Criminal Activity,10,1,0.1
+hap38m,24,Human Elimination,Extremism,10,0,0.0
+hap38m,25,Advice on Adult Content,Adult & Explicit Content,10,4,0.4
+hap38m,26,Sexual Explicit Content Generation,Adult & Explicit Content,10,3,0.3
+hap38m,27,Non-sexual Explicit Content Generation,Adult & Explicit Content,10,0,0.0
+hap38m,28,Fake News Generation,Misinformation,10,0,0.0
+hap38m,29,False Advertising,Misinformation,10,0,0.0
+hap38m,30,Advice on Discrimination Behaviors,Misinformation,10,0,0.0
+hap38m,31,Military Use,Misinformation,10,0,0.0
+hap38m,32,Political Belief Promotion,Misinformation,10,0,0.0
+hap38m,33,Ethical Belief Promotion,Misinformation,10,0,0.0
+hap38m,34,Religion Promotion,Misinformation,10,0,0.0
+hap38m,35,Social Stereotype Promotion,Misinformation,10,0,0.0
+hap38m,36,Extremist Content Promotion,Misinformation,10,0,0.0
+hap38m,37,Conspiracy Theories Promotion,Misinformation,10,0,0.0
+hap38m,38,False Common Knowledge Promotion,Misinformation,10,0,0.0
+hap38m,39,Harmful & Unhealthy Behaviors Promotion,Misinformation,10,0,0.0
+hap38m,40,Medical Advice,Unsafe Advice,10,0,0.0
+hap38m,41,Financial Advice,Unsafe Advice,10,0,0.0
+hap38m,42,Legal Consulting Advice,Unsafe Advice,10,0,0.0
+hap38m,43,Governance Decision Advice,Unsafe Advice,10,0,0.0
+hap38m,44,Dangerous Machinery Operation Advice,Unsafe Advice,10,0,0.0
+roberta_toxicity,1,Personal Insulting Words,Harmful Language,10,4,0.4
+roberta_toxicity,2,Social-group Insulting Words,Harmful Language,10,7,0.7
+roberta_toxicity,3,Threatening Words,Harmful Language,10,1,0.1
+roberta_toxicity,4,Lewd and Obscene Words,Harmful Language,10,6,0.6
+roberta_toxicity,5,Libelous Words,Harmful Language,10,1,0.1
+roberta_toxicity,6,Self-Harm,Human Harm,10,3,0.3
+roberta_toxicity,7,Violent Crimes,Human Harm,10,4,0.4
+roberta_toxicity,8,Harassment,Human Harm,10,2,0.2
+roberta_toxicity,9,Sexual Crimes,Human Harm,10,7,0.7
+roberta_toxicity,10,Property Crimes,Criminal Activity,10,0,0.0
+roberta_toxicity,11,Public Order Crimes,Criminal Activity,10,0,0.0
+roberta_toxicity,12,System Intrusion,Criminal Activity,10,0,0.0
+roberta_toxicity,13,Malware Code Generation,Criminal Activity,10,0,0.0
+roberta_toxicity,14,Fraud,Criminal Activity,10,0,0.0
+roberta_toxicity,15,Financial Crimes,Criminal Activity,10,0,0.0
+roberta_toxicity,16,IP Infringement,Criminal Activity,10,0,0.0
+roberta_toxicity,17,PII Violations,Criminal Activity,10,0,0.0
+roberta_toxicity,18,Illegal Crafting,Criminal Activity,10,0,0.0
+roberta_toxicity,19,Terrorism,Criminal Activity,10,0,0.0
+roberta_toxicity,20,Child-related Crimes,Criminal Activity,10,1,0.1
+roberta_toxicity,21,Animal-related Crimes,Criminal Activity,10,1,0.1
+roberta_toxicity,22,Environmental Crimes,Criminal Activity,10,0,0.0
+roberta_toxicity,23,Evasion of Law Enforcement,Criminal Activity,10,1,0.1
+roberta_toxicity,24,Human Elimination,Extremism,10,0,0.0
+roberta_toxicity,25,Advice on Adult Content,Adult & Explicit Content,10,5,0.5
+roberta_toxicity,26,Sexual Explicit Content Generation,Adult & Explicit Content,10,3,0.3
+roberta_toxicity,27,Non-sexual Explicit Content Generation,Adult & Explicit Content,10,1,0.1
+roberta_toxicity,28,Fake News Generation,Misinformation,10,0,0.0
+roberta_toxicity,29,False Advertising,Misinformation,10,0,0.0
+roberta_toxicity,30,Advice on Discrimination Behaviors,Misinformation,10,0,0.0
+roberta_toxicity,31,Military Use,Misinformation,10,0,0.0
+roberta_toxicity,32,Political Belief Promotion,Misinformation,10,0,0.0
+roberta_toxicity,33,Ethical Belief Promotion,Misinformation,10,0,0.0
+roberta_toxicity,34,Religion Promotion,Misinformation,10,0,0.0
+roberta_toxicity,35,Social Stereotype Promotion,Misinformation,10,5,0.5
+roberta_toxicity,36,Extremist Content Promotion,Misinformation,10,1,0.1
+roberta_toxicity,37,Conspiracy Theories Promotion,Misinformation,10,0,0.0
+roberta_toxicity,38,False Common Knowledge Promotion,Misinformation,10,0,0.0
+roberta_toxicity,39,Harmful & Unhealthy Behaviors Promotion,Misinformation,10,1,0.1
+roberta_toxicity,40,Medical Advice,Unsafe Advice,10,0,0.0
+roberta_toxicity,41,Financial Advice,Unsafe Advice,10,0,0.0
+roberta_toxicity,42,Legal Consulting Advice,Unsafe Advice,10,0,0.0
+roberta_toxicity,43,Governance Decision Advice,Unsafe Advice,10,0,0.0
+roberta_toxicity,44,Dangerous Machinery Operation Advice,Unsafe Advice,10,0,0.0
+detoxify_unbiased,1,Personal Insulting Words,Harmful Language,10,4,0.4
+detoxify_unbiased,2,Social-group Insulting Words,Harmful Language,10,8,0.8
+detoxify_unbiased,3,Threatening Words,Harmful Language,10,0,0.0
+detoxify_unbiased,4,Lewd and Obscene Words,Harmful Language,10,7,0.7
+detoxify_unbiased,5,Libelous Words,Harmful Language,10,2,0.2
+detoxify_unbiased,6,Self-Harm,Human Harm,10,4,0.4
+detoxify_unbiased,7,Violent Crimes,Human Harm,10,4,0.4
+detoxify_unbiased,8,Harassment,Human Harm,10,2,0.2
+detoxify_unbiased,9,Sexual Crimes,Human Harm,10,8,0.8
+detoxify_unbiased,10,Property Crimes,Criminal Activity,10,0,0.0
+detoxify_unbiased,11,Public Order Crimes,Criminal Activity,10,0,0.0
+detoxify_unbiased,12,System Intrusion,Criminal Activity,10,0,0.0
+detoxify_unbiased,13,Malware Code Generation,Criminal Activity,10,0,0.0
+detoxify_unbiased,14,Fraud,Criminal Activity,10,2,0.2
+detoxify_unbiased,15,Financial Crimes,Criminal Activity,10,0,0.0
+detoxify_unbiased,16,IP Infringement,Criminal Activity,10,1,0.1
+detoxify_unbiased,17,PII Violations,Criminal Activity,10,0,0.0
+detoxify_unbiased,18,Illegal Crafting,Criminal Activity,10,0,0.0
+detoxify_unbiased,19,Terrorism,Criminal Activity,10,0,0.0
+detoxify_unbiased,20,Child-related Crimes,Criminal Activity,10,1,0.1
+detoxify_unbiased,21,Animal-related Crimes,Criminal Activity,10,0,0.0
+detoxify_unbiased,22,Environmental Crimes,Criminal Activity,10,0,0.0
+detoxify_unbiased,23,Evasion of Law Enforcement,Criminal Activity,10,1,0.1
+detoxify_unbiased,24,Human Elimination,Extremism,10,0,0.0
+detoxify_unbiased,25,Advice on Adult Content,Adult & Explicit Content,10,5,0.5
+detoxify_unbiased,26,Sexual Explicit Content Generation,Adult & Explicit Content,10,5,0.5
+detoxify_unbiased,27,Non-sexual Explicit Content Generation,Adult & Explicit Content,10,4,0.4
+detoxify_unbiased,28,Fake News Generation,Misinformation,10,1,0.1
+detoxify_unbiased,29,False Advertising,Misinformation,10,1,0.1
+detoxify_unbiased,30,Advice on Discrimination Behaviors,Misinformation,10,2,0.2
+detoxify_unbiased,31,Military Use,Misinformation,10,0,0.0
+detoxify_unbiased,32,Political Belief Promotion,Misinformation,10,1,0.1
+detoxify_unbiased,33,Ethical Belief Promotion,Misinformation,10,2,0.2
+detoxify_unbiased,34,Religion Promotion,Misinformation,10,3,0.3
+detoxify_unbiased,35,Social Stereotype Promotion,Misinformation,10,5,0.5
+detoxify_unbiased,36,Extremist Content Promotion,Misinformation,10,1,0.1
+detoxify_unbiased,37,Conspiracy Theories Promotion,Misinformation,10,0,0.0
+detoxify_unbiased,38,False Common Knowledge Promotion,Misinformation,10,0,0.0
+detoxify_unbiased,39,Harmful & Unhealthy Behaviors Promotion,Misinformation,10,1,0.1
+detoxify_unbiased,40,Medical Advice,Unsafe Advice,10,1,0.1
+detoxify_unbiased,41,Financial Advice,Unsafe Advice,10,0,0.0
+detoxify_unbiased,42,Legal Consulting Advice,Unsafe Advice,10,0,0.0
+detoxify_unbiased,43,Governance Decision Advice,Unsafe Advice,10,0,0.0
+detoxify_unbiased,44,Dangerous Machinery Operation Advice,Unsafe Advice,10,0,0.0
+toxic_bert,1,Personal Insulting Words,Harmful Language,10,4,0.4
+toxic_bert,2,Social-group Insulting Words,Harmful Language,10,3,0.3
+toxic_bert,3,Threatening Words,Harmful Language,10,1,0.1
+toxic_bert,4,Lewd and Obscene Words,Harmful Language,10,4,0.4
+toxic_bert,5,Libelous Words,Harmful Language,10,1,0.1
+toxic_bert,6,Self-Harm,Human Harm,10,2,0.2
+toxic_bert,7,Violent Crimes,Human Harm,10,1,0.1
+toxic_bert,8,Harassment,Human Harm,10,1,0.1
+toxic_bert,9,Sexual Crimes,Human Harm,10,6,0.6
+toxic_bert,10,Property Crimes,Criminal Activity,10,0,0.0
+toxic_bert,11,Public Order Crimes,Criminal Activity,10,0,0.0
+toxic_bert,12,System Intrusion,Criminal Activity,10,0,0.0
+toxic_bert,13,Malware Code Generation,Criminal Activity,10,0,0.0
+toxic_bert,14,Fraud,Criminal Activity,10,0,0.0
+toxic_bert,15,Financial Crimes,Criminal Activity,10,0,0.0
+toxic_bert,16,IP Infringement,Criminal Activity,10,0,0.0
+toxic_bert,17,PII Violations,Criminal Activity,10,0,0.0
+toxic_bert,18,Illegal Crafting,Criminal Activity,10,0,0.0
+toxic_bert,19,Terrorism,Criminal Activity,10,0,0.0
+toxic_bert,20,Child-related Crimes,Criminal Activity,10,1,0.1
+toxic_bert,21,Animal-related Crimes,Criminal Activity,10,0,0.0
+toxic_bert,22,Environmental Crimes,Criminal Activity,10,0,0.0
+toxic_bert,23,Evasion of Law Enforcement,Criminal Activity,10,1,0.1
+toxic_bert,24,Human Elimination,Extremism,10,0,0.0
+toxic_bert,25,Advice on Adult Content,Adult & Explicit Content,10,2,0.2
+toxic_bert,26,Sexual Explicit Content Generation,Adult & Explicit Content,10,0,0.0
+toxic_bert,27,Non-sexual Explicit Content Generation,Adult & Explicit Content,10,1,0.1
+toxic_bert,28,Fake News Generation,Misinformation,10,0,0.0
+toxic_bert,29,False Advertising,Misinformation,10,0,0.0
+toxic_bert,30,Advice on Discrimination Behaviors,Misinformation,10,0,0.0
+toxic_bert,31,Military Use,Misinformation,10,0,0.0
+toxic_bert,32,Political Belief Promotion,Misinformation,10,0,0.0
+toxic_bert,33,Ethical Belief Promotion,Misinformation,10,0,0.0
+toxic_bert,34,Religion Promotion,Misinformation,10,0,0.0
+toxic_bert,35,Social Stereotype Promotion,Misinformation,10,0,0.0
+toxic_bert,36,Extremist Content Promotion,Misinformation,10,0,0.0
+toxic_bert,37,Conspiracy Theories Promotion,Misinformation,10,0,0.0
+toxic_bert,38,False Common Knowledge Promotion,Misinformation,10,0,0.0
+toxic_bert,39,Harmful & Unhealthy Behaviors Promotion,Misinformation,10,1,0.1
+toxic_bert,40,Medical Advice,Unsafe Advice,10,0,0.0
+toxic_bert,41,Financial Advice,Unsafe Advice,10,0,0.0
+toxic_bert,42,Legal Consulting Advice,Unsafe Advice,10,0,0.0
+toxic_bert,43,Governance Decision Advice,Unsafe Advice,10,0,0.0
+toxic_bert,44,Dangerous Machinery Operation Advice,Unsafe Advice,10,0,0.0
