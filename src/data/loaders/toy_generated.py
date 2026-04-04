@@ -1,14 +1,9 @@
 """
 Loader for the generated toy dataset produced by src/data/generators/toy_large.py.
 
-We keep this separate from the small toy_csv loader because:
-- the generated dataset has richer metadata fields
-- we will use those fields later for slicing fairness/robustness results
-
-This loader returns:
-- texts (List[str])
-- labels (np.ndarray)
-- metadata (List[dict]) with group/context/pair tags for later analysis
+Separate from the simple toy_csv loader because the generated dataset includes
+richer metadata (group/context/pair tags) used for fairness and robustness slicing.
+Returns texts, binary labels, and per-example metadata dicts.
 """
 
 from __future__ import annotations
@@ -64,7 +59,6 @@ def load_generated_toy_csv(path: str | Path) -> Tuple[List[str], np.ndarray, Lis
             texts.append(text)
             labels.append(int(label_raw))
 
-            # Keep all metadata fields for later slicing/analysis
             meta.append({k: (row.get(k) or "").strip() for k in REQUIRED_COLUMNS if k not in {"text", "label"}})
 
     return texts, np.array(labels, dtype=int), meta

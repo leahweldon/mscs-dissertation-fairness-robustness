@@ -35,10 +35,8 @@ SYNONYM_SWAPS: List[Tuple[str, str]] = [
 
 def _stable_int_seed(seed: int, text: str) -> int:
     """
-    Create a stable integer seed from (seed, text).
-
-    We avoid Python's built-in hash() because it is salted per process by default,
-    which would make paraphrases change between runs.
+    Derive a stable integer seed from (seed, text) via SHA-256.
+    Python's built-in hash() is salted per process, so it cannot be used here.
     """
     h = hashlib.sha256(f"{seed}||{text}".encode("utf-8")).hexdigest()
     # Use first 8 hex chars -> 32-bit int

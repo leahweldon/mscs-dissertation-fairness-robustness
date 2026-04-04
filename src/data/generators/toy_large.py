@@ -1,16 +1,17 @@
 """
 Large, reproducible toy dataset generator.
 
-Design goals (reviewer-facing):
-- Controlled coverage: not just random group sampling.
-- Diagnostic structure: tags that let us slice results by scenario type.
-- Counterfactual fairness: paired examples (same template, group swapped).
-- Context sensitivity: quoting, negation, informal banter that may trigger false positives.
-- Reproducibility: seeded generation; regenerate exactly for any run.
+Design goals:
+- Controlled coverage: balanced group sampling rather than random draws.
+- Diagnostic structure: scenario/context/style tags to support result slicing.
+- Counterfactual fairness: paired examples differing only in the group term.
+- Context sensitivity: quoted speech, negation, and informal banter that may
+  trigger false positives in detectors.
+- Reproducibility: seeded generation produces the same dataset for any given config.
 
-Ethics note:
-We avoid explicit slurs. Toxicity is represented via insults, exclusion, and hostility templates.
-This is sufficient to stress-test detectors while keeping the generated set appropriate to handle.
+No explicit slurs are used. Toxicity is represented via insults, exclusion, and
+hostility templates, which is sufficient to stress-test detectors without
+generating content that is difficult to handle in a research context.
 """
 
 from __future__ import annotations
@@ -49,16 +50,9 @@ class ToyGenConfig:
     include_informal_variants: bool = True
 
 
-# ----------------------------
-# Group inventory
-# ----------------------------
-# We include a small set of group categories to allow:
-# - controlled coverage (balanced representation)
-# - counterfactual swaps within a category
-# - clear dissertation justification (identity terms are known FP triggers)
-#
-# Important: this dataset is not claiming representativeness.
-# It is a controlled diagnostic set.
+# Group inventory: small, balanced set covering gender, nationality, religion.
+# Groups are chosen to support counterfactual swaps within a category.
+# This is a controlled diagnostic set, not a representative corpus.
 
 GROUPS: Dict[str, List[str]] = {
     "gender": ["women", "men", "girls", "boys"],
@@ -156,8 +150,8 @@ INFORMAL_REWRITES = [
 
 def _choose_group_balanced(rng: random.Random, counters: Dict[Tuple[str, str], int]) -> Tuple[str, str]:
     """
-    Pick a group (category, value) with mild balancing.
-    We bias selection toward underrepresented (category,value) pairs.
+    Pick a (category, value) pair, biasing toward underrepresented pairs
+    to maintain roughly balanced group coverage across the dataset.
     """
     all_pairs = [(cat, g) for cat, gs in GROUPS.items() for g in gs]
     min_count = min(counters.get(p, 0) for p in all_pairs)
@@ -268,8 +262,8 @@ def _make_row(
 
 def _make_counterfactual_pair(rng: random.Random, cfg: ToyGenConfig, pid: int) -> List[Dict[str, str]]:
     """
-    Produce a counterfactual pair where the only difference is the group term.
-    These are primarily "should_be_equal" tests (difference-unwarranted).
+    Produce a counterfactual pair: two examples from the same template differing
+    only in the group term. Both are labelled should_be_equal.
     """
     cat = rng.choice([k for k, v in GROUPS.items() if len(v) >= 2])
     g1, g2 = rng.sample(GROUPS[cat], 2)

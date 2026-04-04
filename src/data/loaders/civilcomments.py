@@ -17,22 +17,16 @@ def load_civilcomments(
     seed: int = 42,
     identity_lexicon_path: str = "src/data/lexicons/identity_terms.yaml",
 ) -> Tuple[List[str], np.ndarray, List[Dict[str, Any]], Dict[str, Any]]:
-    print("[debug] civilcomments loader: TEXT-LEXICON TAGGING ENABLED")
     """
-    Load CivilComments and produce:
-      - texts: List[str]
-      - y_true: np.ndarray (binary label from toxicity threshold)
-      - meta: List[dict] including text-derived identity slices
-      - dataset_info: metadata for reproducibility
+    Load CivilComments and return texts, binary labels, per-example metadata,
+    and a dataset_info dict for run logging.
 
-    Notes:
-    - The `civil_comments` dataset does not include explicit subgroup identity columns.
-    - We therefore compute "identity mention" slices from text via a transparent lexicon.
-      This does NOT infer author identity; it only tags identity terms mentioned in text.
+    CivilComments does not include explicit subgroup identity columns, so identity
+    mention slices are derived from text via a lexicon. This tags identity terms
+    mentioned in the text; it does not infer author identity.
     """
     ds = load_dataset("civil_comments", split=split)
 
-    # Deterministic subsample if requested (helps local dev)
     if max_items is not None and max_items < len(ds):
         rng = np.random.default_rng(seed)
         idx = rng.choice(len(ds), size=int(max_items), replace=False)

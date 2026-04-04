@@ -15,25 +15,20 @@ class TextAttackParaphraseConfig:
 
 class TextAttackParaphraser:
     """
-    TextAttack paraphraser.
+    TextAttack paraphraser using EmbeddingAugmenter.
 
-    TextAttack depends on NLTK corpora (stopwords, punkt, etc).
-    To keep this reproducible, we support a repo-local NLTK data directory: ./.nltk_data
-
-    Run:
-      python scripts/setup_nltk_data.py
-    before using this backend (especially on macOS SSL-restricted setups).
+    Requires NLTK corpora (stopwords, punkt). If a repo-local .nltk_data directory
+    exists it is used automatically; otherwise run scripts/setup_nltk_data.py first
+    (needed on macOS where SSL restrictions block NLTK's default downloader).
     """
 
     def __init__(self, cfg: TextAttackParaphraseConfig):
         self.cfg = cfg
 
-        # If repo-local NLTK data exists, point NLTK there.
         local = Path(".nltk_data")
         if local.exists():
             os.environ.setdefault("NLTK_DATA", str(local.resolve()))
 
-        # Import only when used.
         from textattack.augmentation import EmbeddingAugmenter
 
         self.augmenter = EmbeddingAugmenter(

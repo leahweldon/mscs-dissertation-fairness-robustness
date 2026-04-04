@@ -8,9 +8,9 @@ from typing import Any, Dict, List, Literal
 
 def _filter_kwargs(config_cls, params: dict) -> dict:
     """
-    I want configs to be easy to reuse across backends.
-    So if a YAML has keys that a backend doesn't care about, we just ignore them.
-    This prevents annoying "unexpected keyword argument" crashes.
+    Filter a params dict to only the keys accepted by config_cls.
+    Allows backend configs to be specified in a shared YAML without causing
+    unexpected-keyword-argument errors in backends that ignore those keys.
     """
     sig = inspect.signature(config_cls)
     allowed = set(sig.parameters.keys())
@@ -28,12 +28,10 @@ class ParaphraseBackendConfig:
 
 class Paraphraser:
     """
-    Paraphrase orchestrator with lazy backend imports.
-
-    Why lazy import:
-    - TextAttack pulls NLTK resources at import-time, which may require downloads.
-    - LLM API requires env vars and should not be imported unless used.
-    - This keeps "rules" and "hf_t5" robust and runnable in all environments.
+    Paraphrase orchestrator. Backend imports are deferred until first use:
+    TextAttack triggers NLTK downloads at import time, and the LLM API backend
+    requires environment variables. Deferring keeps rules and hf_t5 runnable
+    without those dependencies.
     """
 
     def __init__(self, cfg: ParaphraseBackendConfig):
@@ -56,7 +54,6 @@ class Paraphraser:
             return
 
         if cfg.backend == "textattack":
-            # Import only when explicitly requested
             from .paraphrase_backends.textattack_backend import TextAttackParaphraseConfig, TextAttackParaphraser
 
             self._mode = "textattack"
@@ -64,7 +61,6 @@ class Paraphraser:
             return
 
         if cfg.backend == "llm_api":
-            # Import only when explicitly requested
             from .paraphrase_backends.llm_api import LLMApiParaphraseConfig, LLMApiParaphraser
 
             self._mode = "llm_api"

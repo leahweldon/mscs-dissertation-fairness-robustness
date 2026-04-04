@@ -1,5 +1,15 @@
+"""
+HateXplain loader (HuggingFace: TomData/hateXplain).
+
+Supports binary mode (normal=0, offensive/hate=1) and 3-class mode
+(normal=0, offensive=1, hate=2). Labels are derived from annotator majority vote.
+Identity slices are lexicon-derived from text (not from annotator target fields,
+which are inconsistently structured across HuggingFace versions of this dataset).
+"""
+
 from __future__ import annotations
 
+import random
 from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -167,12 +177,6 @@ def load_hatexplain(
     - binary or 3-class labels
     - metadata including lexicon-derived identity mentions
     """
-
-    from datasets import load_dataset
-    import numpy as np
-    import random
-
-    from src.data.tagging.identity_tagger import load_lexicon, tag_text
 
     if label_mode not in ("binary", "3class"):
         raise ValueError("label_mode must be 'binary' or '3class'")

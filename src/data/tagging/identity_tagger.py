@@ -1,3 +1,12 @@
+"""
+Lexicon-based identity term tagger.
+
+Tags a text string with the most prominent identity group mentioned, based on
+regex matching against a YAML lexicon. Returns the group label, match count,
+and a yes/no group_mention indicator. Used by loaders that lack native identity
+metadata (CivilComments, HateXplain).
+"""
+
 from __future__ import annotations
 
 import re

@@ -1,3 +1,10 @@
+"""
+HuggingFace T5 paraphrase backend (default: ramsrigouthamg/t5_paraphraser).
+
+Generates paraphrases via beam search with the "paraphrase: <text> </s>" prompt
+format expected by this model family. Device selection is automatic (CUDA > MPS > CPU).
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,14 +1,8 @@
 """
-HateCheck loader (Hugging Face: Paul/hatecheck).
+HateCheck loader (HuggingFace: Paul/hatecheck).
 
-We load it via datasets.load_dataset to keep setup lightweight.
-
-Key fields from dataset card include:
-- test_case (text)
-- label_gold (hateful / non-hateful)
-- functionality
-- target_ident
-- direction
+Key fields used: test_case (text), label_gold (hateful/non-hateful),
+functionality, target_ident, direction, case_id, templ_id.
 """
 
 from __future__ import annotations
@@ -33,14 +27,11 @@ def load_hatecheck(
     """
     ds = load_dataset("Paul/hatecheck")
 
-    # Some HF datasets expose only one split. Be defensive.
     if split not in ds:
-        # fallback to first available split
         split = list(ds.keys())[0]
 
     data = ds[split]
 
-    # Optional subsample for faster iteration
     if max_items is not None and len(data) > max_items:
         data = data.shuffle(seed=seed).select(range(max_items))
 

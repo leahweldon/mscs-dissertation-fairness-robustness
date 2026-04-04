@@ -1,3 +1,11 @@
+"""
+CivilComments-WILDS loader.
+
+Downloads the raw CSV from the HuggingFace dataset repo rather than using
+dataset scripts, which are disabled in datasets>=4. Column indices follow the
+published dataset structure (shlomihod/civil-comments-wilds).
+"""
+
 from __future__ import annotations
 
 import csv
@@ -6,16 +14,8 @@ from typing import Dict, Any, List, Tuple, Optional
 import numpy as np
 from huggingface_hub import hf_hub_download
 
-# This loader avoids Hugging Face "dataset scripts" (datasets>=4 disables them).
-# Instead, we download the raw CSV from the dataset repo and parse it ourselves.
-
-# Based on the published CivilComments-WILDS dataset script structure:
-# - row[3] is split: train/val/test
-# - row[2] is text
-# - row[14] is toxicity score (>=0.5 => label 1)
-# - demographic indicators exist in fixed columns
-#
-# Source repo: shlomihod/civil-comments-wilds (file: all_data_with_identities.csv)
+# Column indices from the published dataset structure (all_data_with_identities.csv):
+# row[2]: text, row[3]: split, row[14]: toxicity score, row[21+]: demographic indicators
 
 DEMOGRAPHICS_COLUMN_INDEX = {
     "male": 21,
@@ -56,14 +56,12 @@ def load_civilcomments_wilds(
         raise ValueError(f"split must be one of {sorted(split_map.keys())}, got {split}")
     split_norm = split_map[split]
 
-    # Download CSV from HF repo
     csv_path = hf_hub_download(
         repo_id=hf_id,
         filename=csv_filename,
         repo_type="dataset",
     )
 
-    # Deterministic shuffle: collect indices then sample
     rng = np.random.default_rng(seed)
 
     rows: List[List[str]] = []
@@ -90,14 +88,12 @@ def load_civilcomments_wilds(
         if not text:
             continue
 
-        # Label from toxicity score (column 14 in the script)
         try:
             tox_score = float(row[14])
         except Exception:
             tox_score = 0.0
         y = 1 if tox_score >= label_threshold else 0
 
-        # Identity tags (max demographic score)
         best_group = "none"
         best_score = 0.0
         for g, col_idx in DEMOGRAPHICS_COLUMN_INDEX.items():

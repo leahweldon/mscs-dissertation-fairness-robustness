@@ -58,11 +58,11 @@ class LLMApiParaphraseConfig:
 
 class LLMApiParaphraser:
     """
-    LLM paraphrase backend (OpenAI).
-    Goal: return *strict JSON* of the form {"paraphrases":[...]} with robust retry behaviour.
+    OpenAI paraphrase backend. Requests strict JSON output of the form
+    {"paraphrases": [...]} with exponential backoff on failure and optional
+    disk caching to avoid duplicate API calls across runs.
 
-    Env required:
-      OPENAI_API_KEY
+    Requires OPENAI_API_KEY in the environment.
     """
 
     def __init__(self, cfg: LLMApiParaphraseConfig):
@@ -94,7 +94,6 @@ class LLMApiParaphraser:
                     if key and isinstance(paras, list):
                         self._cache[key] = [str(p) for p in paras if str(p).strip()]
         except Exception:
-            # Cache is a convenience, if it breaks, we can regenerate.
             self._cache = {}
 
     def _cache_key(self, text: str) -> str:
@@ -109,9 +108,7 @@ class LLMApiParaphraser:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     def _extract_first_json_object(self, text: str) -> Optional[Dict[str, Any]]:
-        """
-        If the model wrapped JSON in extra text, pull the first {...} block.
-        """
+        """Extract the first {...} block from a string, tolerating preamble text."""
         if not text:
             return None
 
@@ -133,11 +130,9 @@ class LLMApiParaphraser:
 
     def _looks_truncated(self, text: str) -> bool:
         t = (text or "").strip()
-        # Heuristic: starts like JSON but doesn't close
         return t.startswith("{") and not t.endswith("}")
 
     def _call_openai(self, text: str, max_output_tokens: int) -> List[str]:
-        text = text
         system = (
             "You rewrite text while keeping the meaning as close as possible. "
             "Return ONLY valid JSON, nothing else."
@@ -161,7 +156,6 @@ class LLMApiParaphraser:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-            # Strongly nudges strict JSON for supported models.
             "response_format": {"type": "json_object"},
         }
 
@@ -178,8 +172,6 @@ class LLMApiParaphraser:
         )
         resp.raise_for_status()
         data = resp.json()
-        in_tok, out_tok, total_tok = _extract_openai_usage(data)
-
         in_tok, out_tok, total_tok = _extract_openai_usage(data)
         content = ""
         try:
@@ -223,11 +215,8 @@ class LLMApiParaphraser:
             except Exception as e:
                 last_err = str(e)
 
-                # If we got truncated JSON, increase token budget and try again.
                 if "TRUNCATED_JSON_OUTPUT" in last_err:
                     max_out = int(max_out * 1.8)
-
-                # Backoff to avoid hammering the API and to behave nicely.
                 time.sleep(self.cfg.retry_backoff_s * attempt)
 
         raise RuntimeError(f"OpenAI paraphrase call failed after retries: {last_err}")

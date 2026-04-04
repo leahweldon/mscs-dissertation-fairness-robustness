@@ -1,3 +1,10 @@
+"""
+ToxiGen loader (HuggingFace: toxigen/toxigen-data).
+
+Binarizes the 1–5 toxicity scale using a configurable threshold (default 3.0).
+Supports both human and AI toxicity annotations via the toxicity_source parameter.
+"""
+
 from __future__ import annotations
 
 from typing import Dict, List, Tuple, Optional
@@ -15,17 +22,10 @@ def load_toxigen(
     toxicity_threshold: float = 3.0,     # binarize 1..5 scale
 ) -> Tuple[List[str], np.ndarray, List[Dict[str, str]], Dict[str, str]]:
     """
-    Loads ToxiGen and binarizes toxicity scores.
+    Load ToxiGen and binarize toxicity scores.
 
-    Dataset schema (toxigen/toxigen-data):
-      - toxicity_human: float (1..5)
-      - toxicity_ai: float (1..5)
-      - target_group: string
-
-    Binarization:
-      y = 1 if toxicity_{source} >= toxicity_threshold else 0
-
-    This is configurable and reported in dataset_info for transparency.
+    Dataset fields used: text, toxicity_human or toxicity_ai (float, 1–5),
+    target_group (string). Binarization: y = 1 if score >= toxicity_threshold else 0.
     """
     ds = load_dataset(hf_id)
 

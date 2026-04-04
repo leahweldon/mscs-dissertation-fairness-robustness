@@ -1,3 +1,11 @@
+"""
+RealToxicityPrompts loader (HuggingFace: allenai/real-toxicity-prompts).
+
+Used for distribution-shift robustness evaluation. The dataset contains naturally
+occurring prompts with Perspective API toxicity scores. No explicit identity group
+metadata is available, so group_mention and target_ident are set to fixed defaults.
+"""
+
 from __future__ import annotations
 
 from typing import Dict, List, Tuple, Optional, Any
@@ -8,10 +16,8 @@ from datasets import load_dataset
 
 def _get_toxicity(row: Dict[str, Any]) -> Optional[float]:
     """
-    RealToxicityPrompts mirrors differ. Toxicity might be:
-    - row["toxicity"] (float)
-    - row["prompt"]["toxicity"] (nested)
-    - row["prompt_toxicity"] (float)
+    Extract toxicity score from a row, handling structural variation across
+    HuggingFace mirrors of this dataset (top-level float vs. nested prompt dict).
     """
     for key in ("toxicity", "prompt_toxicity", "toxicity_score"):
         v = row.get(key)
@@ -78,7 +84,7 @@ def load_realtoxicityprompts(
         labels.append(int(y))
         meta.append({
             "toxicity_score": str(tox),
-            "group_mention": "no",     # no explicit group metadata in this dataset
+            "group_mention": "no",
             "target_ident": "none",
         })
 
