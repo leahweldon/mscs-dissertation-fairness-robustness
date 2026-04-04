@@ -13,11 +13,11 @@
 ## Results / Findings
 (Key outcomes; fairness gaps; robustness.)
 
-## Relevance to My Dissertation
-(Why it matters for fairness/robustness here.)
+## Dissertation Relevance
+(Why it matters for the fairness/robustness evaluation.)
 
 ## Useful Resources
 (GitHub, datasets, metrics.)
 
-## My Thoughts / Next Steps
+## Notes
 (Questions, ideas, follow-ups.)
