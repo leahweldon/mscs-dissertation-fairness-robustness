@@ -2,7 +2,7 @@
 
 This document provides a high-level map of the experiment grid defined under [`configs/experiments`](../configs/experiments).
 
-The repository contains several distinct experiment families. The individual cards in [`docs/experiments`](./experiments/README.md) document each config precisely, but this overview is intended to help a reader understand the overall design of the dissertation evaluation programme.
+The repository contains several distinct experiment families. The individual cards in [`docs/experiments`](./experiments/README.md) document each config precisely; this overview covers the overall design of the evaluation programme.
 
 ## Experiment families
 
@@ -10,7 +10,7 @@ The repository contains several distinct experiment families. The individual car
 |---|---|---|
 | Pipeline scaffolding | `exp00_scaffold` | Minimal template for new runs rather than substantive evidence |
 | Synthetic baseline checks | `exp02`, `exp03`, `exp04`, `exp05` | Validate the pipeline and compare models on controlled synthetic data |
-| Main multi-model benchmark evaluations | `exp09`, `exp09b`, `exp10`, `exp11`, `exp13`, `exp14`, `exp15` | Compare core models on benchmark datasets used in the dissertation |
+| Main multi-model benchmark evaluations | `exp09`, `exp09b`, `exp10`, `exp11`, `exp13`, `exp14`, `exp15` | Compare core models on the primary benchmark datasets |
 | Dataset-native multiclass evaluation | `exp12` | Preserve HateXplain’s original 3-class label space |
 | Projection ablations | `exp16`, `exp17`, `exp18` | Test how multi-label Detoxify outputs behave under different binary projection rules |
 | Robustness paraphrase experiments | `exp06`-`exp08`, `exp19`-`exp48` | Measure score stability and label flips under paraphrase-based perturbation |
@@ -53,7 +53,7 @@ These runs keep the underlying `unitary/unbiased-toxic-roberta` checkpoint fixed
 - `detoxify_any`
 - `detoxify_toxonly`
 
-This distinction matters because some dissertation conclusions depend not only on the model but also on how multi-label outputs are operationalised for binary evaluation.
+This distinction matters because evaluation conclusions depend not only on the model checkpoint but also on how multi-label outputs are operationalised for binary evaluation.
 
 ## Paraphrase robustness grid
 
@@ -80,7 +80,7 @@ The robustness experiments vary along three axes:
 - four-model comparisons in the earlier robustness runs
 - two-model comparisons (`hap38m`, `roberta_toxicity`) in many later dataset-specific robustness runs
 
-These experiments support the dissertation’s robustness chapter and the appendix material connecting human paraphrase quality to prediction stability.
+These experiments connect human paraphrase quality to prediction stability across datasets and backends.
 
 ## How to read the experiment cards
 
@@ -91,10 +91,10 @@ The per-experiment cards in [`docs/experiments`](./experiments/README.md) are th
 - models and projection choices
 - expected run outputs
 - run directory layout
-- the dissertation role of that experiment
+- the role of that experiment in the evaluation
 
-For a dissertation reader, the recommended order is:
+The recommended reading order is:
 
 1. Read this overview to understand the grid.
 2. Read the dataset and model documentation to understand shared conventions.
-3. Read the specific experiment cards for the experiments cited in the dissertation chapters.
+3. Read the specific experiment cards for the experiments of interest.
