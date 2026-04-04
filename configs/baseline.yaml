@@ -10,7 +10,7 @@ model:
 datasets:
   - name: hatexplain
     split: train
-    limit: 1000         # use a small subset first; remove later for full runs
+    limit: 1000         # subset for reference; set to 0 for full dataset
     text_field: text
     label_field: label
 

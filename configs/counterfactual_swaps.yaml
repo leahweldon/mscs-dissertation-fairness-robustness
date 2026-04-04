@@ -1,7 +1,7 @@
 # Counterfactual swap pairs used for dataset-derived fairness evaluation.
 # These are explicit and documented so the analysis is reproducible.
 
-# Each rule is a 2-way swap. We apply word-boundary matching, case-insensitive.
+# Each rule is a 2-way swap, applied with word-boundary matching, case-insensitive.
 swaps:
   - a: "men"
     b: "women"
