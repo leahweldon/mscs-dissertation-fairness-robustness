@@ -8,13 +8,7 @@ Within this repository, the model is referred to by the short name `hap38m`.
 
 ## Why it is included in this dissertation
 
-HAP-38M is included as a primary baseline because it represents a compact, safety-oriented moderation model rather than a generic encoder fine-tuned ad hoc inside this project.
-
-It is useful here because it provides:
-
-- an explicitly safety-oriented baseline
-- a compact model suitable for repeated fairness and robustness sweeps
-- a strong comparison point against open toxicity classifiers from other model families
+HAP-38M is included as a primary baseline because it represents a compact, safety-oriented moderation model designed for deployment in LLM pipelines, rather than a generic encoder fine-tuned for toxicity classification. Its explicit HAP framing, simple binary output, and efficiency make it well-suited for repeated fairness and robustness sweeps across multiple datasets.
 
 ## Source and access
 
@@ -52,9 +46,9 @@ This model is one of the four recurrent leaderboard baselines tracked by [`src/e
 
 ## Strengths for this dissertation
 
-- Directly aligned with the dissertation's moderation and risk-detection framing
+- Safety-oriented framing matches the moderation and risk-detection focus of the evaluation
 - Efficient enough for repeated stress tests and slice-level analysis
-- Simple binary output semantics, which reduces ambiguity in evaluation
+- Simple binary output semantics reduce ambiguity in evaluation
 
 ## Limitations and risks
 

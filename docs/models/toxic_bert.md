@@ -10,13 +10,7 @@ The local alias is therefore a repository shorthand, not a precise statement abo
 
 ## Why it is included in this dissertation
 
-This model is included as an additional open toxicity baseline alongside HAP-38M, `roberta_toxicity`, and `detoxify_unbiased`.
-
-It is useful here because it provides:
-
-- another widely used toxicity-classification baseline from the Unitary family
-- a multi-label output structure that can be compared against `detoxify_unbiased`
-- additional diversity in model behaviour for fairness and robustness comparison
+Toxic-BERT is included as a fourth open toxicity baseline alongside HAP-38M, `roberta_toxicity`, and `detoxify_unbiased`. It provides a multi-label output structure comparable to `detoxify_unbiased`, and adds behavioural diversity to the model comparison set for fairness and robustness analysis.
 
 ## Source and access
 
@@ -62,13 +56,13 @@ Typical repository settings are:
 
 ## Limitations and risks
 
-- The repository alias `distilbert_toxic` is potentially misleading if read as the canonical model name; documentation should always pair it with `unitary/toxic-bert`.
+- The repository alias `distilbert_toxic` is a shorthand only; the actual Hugging Face model is `unitary/toxic-bert`.
 - As with other multi-label toxicity models, the binary evaluation result depends on the projection rule.
 - Broad toxicity training can lead to over-flagging of identity-related or context-sensitive text.
 
 ## License
 
-The current Hugging Face model card for `unitary/toxic-bert` should be treated as the authoritative source for license terms for this specific release.
+See the Hugging Face model card for `unitary/toxic-bert` for license terms.
 
 ## Citation
 

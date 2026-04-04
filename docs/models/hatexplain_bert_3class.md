@@ -8,13 +8,7 @@ Within the repository, this model is referred to as `hatexplain_bert_3class`.
 
 ## Why it is included in this dissertation
 
-This model is not one of the cross-dataset four-model baselines. Instead, it is included for a narrower purpose: to evaluate a model that is directly aligned with the native 3-class HateXplain label space.
-
-It is useful here because it allows:
-
-- a dataset-native multiclass evaluation on HateXplain
-- comparison between repository-wide binary simplification and native 3-class modelling
-- closer inspection of `normal`, `offensive`, and `hate` distinctions that binary mapping suppresses
+This model is not one of the cross-dataset four-model baselines. It is included for a narrower purpose: evaluating a model trained directly on the native 3-class HateXplain label space. This enables comparison between the repository-wide binary simplification and native 3-class modelling, and allows closer inspection of the `normal`, `offensive`, and `hate` distinctions that binary projection suppresses.
 
 ## Source and access
 
@@ -59,7 +53,7 @@ Unlike the binary baselines, this model is evaluated in the multiclass pipeline 
 
 ## License
 
-The current Hugging Face model card for `Hate-speech-CNERG/bert-base-uncased-hatexplain` should be treated as the authoritative source for license terms for this specific release.
+See the Hugging Face model card for `Hate-speech-CNERG/bert-base-uncased-hatexplain` for license terms.
 
 ## Citation
 

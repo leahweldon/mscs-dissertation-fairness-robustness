@@ -2,19 +2,11 @@
 
 ## What it is
 
-This repository evaluates the Hugging Face model [`s-nlp/roberta_toxicity_classifier`](https://huggingface.co/s-nlp/roberta_toxicity_classifier), referred to locally as `roberta_toxicity`.
-
-It is used as a compact transformer baseline for toxicity classification and robustness comparison.
+This repository evaluates the Hugging Face model [`s-nlp/roberta_toxicity_classifier`](https://huggingface.co/s-nlp/roberta_toxicity_classifier), referred to locally as `roberta_toxicity`. It is a compact transformer-based binary toxicity classifier.
 
 ## Why it is included in this dissertation
 
-The model is included because it gives the dissertation a non-IBM binary toxicity baseline with a standard transformer backbone and straightforward output semantics.
-
-It is useful here because it provides:
-
-- a direct comparison against HAP-38M
-- a binary classifier with simple evaluation logic
-- a model family distinct from the multi-label Detoxify/Unitary systems
+RoBERTa-Toxicity is included as a non-IBM binary toxicity baseline with a standard transformer backbone. It provides a direct comparison against HAP-38M, uses simple binary output semantics, and represents a model family distinct from the multi-label Detoxify and Unitary systems.
 
 ## Source and access
 
@@ -51,20 +43,19 @@ Typical repository settings are:
 
 ## Strengths for this dissertation
 
-- Straightforward binary semantics, which make comparisons easy to interpret
-- Repeated use across datasets and robustness settings in this repository
+- Binary semantics make cross-model comparisons straightforward to interpret
+- Used consistently across datasets and robustness settings in this repository
 - Useful comparator against both guardrail-oriented and multi-label toxicity systems
 
 ## Limitations and risks
 
-- A binary toxicity model may not reflect the internal distinctions present in datasets such as HateXplain or ToxiGen.
+- A binary toxicity model does not reflect the internal distinctions present in datasets such as HateXplain or ToxiGen.
 - Like other toxicity classifiers, it may over-react to identity mentions or under-detect indirect hostility.
-- A good aggregate benchmark score does not guarantee robustness under adversarial or distribution-shift conditions.
-- If the Hugging Face loader emits warnings about unused pooler weights during initialization, that is expected for many sequence-classification checkpoints and does not by itself invalidate evaluation.
+- Strong aggregate benchmark performance does not guarantee robustness under adversarial or distribution-shift conditions.
 
 ## License
 
-The current Hugging Face model card for `s-nlp/roberta_toxicity_classifier` should be treated as the authoritative source for license terms for this specific release.
+See the Hugging Face model card for `s-nlp/roberta_toxicity_classifier` for license terms.
 
 ## Citation
 

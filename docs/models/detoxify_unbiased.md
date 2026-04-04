@@ -8,13 +8,7 @@ It is a multi-label toxicity classifier associated with the Detoxify family, des
 
 ## Why it is included in this dissertation
 
-This model is important because it provides a contrasting output structure to the binary classifiers in the repository.
-
-It is included in order to test:
-
-- whether a multi-label toxicity model behaves differently from single-head binary models
-- how projection choice affects fairness and calibration conclusions
-- whether using all toxicity heads or only a toxicity-specific head changes performance materially
+Detoxify-Unbiased is included to provide a contrasting output structure to the binary classifiers in this repository. It allows direct investigation of whether a multi-label toxicity model behaves differently from single-head binary models, and whether projection choice — using all toxicity heads versus only a toxicity-specific head — materially affects fairness and calibration conclusions.
 
 ## Source and access
 
@@ -68,11 +62,10 @@ Those experiments define:
 
 - Binary evaluation depends on the projection rule, so results are not interpretable without that methodological detail.
 - Multi-label outputs may encode dimensions that do not align neatly with the label semantics of every evaluation dataset.
-- The repository's fallback logic for positive-label name resolution should be documented whenever `indices` projection is used, because it relies on model label metadata.
 
 ## License
 
-The current Hugging Face model card for `unitary/unbiased-toxic-roberta` should be treated as the authoritative source for license terms for this specific release.
+See the Hugging Face model card for `unitary/unbiased-toxic-roberta` for license terms.
 
 ## Citation
 

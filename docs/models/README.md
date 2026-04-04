@@ -1,20 +1,16 @@
 # Model Documentation
 
-This folder contains the canonical model cards for the classifiers evaluated in the dissertation.
-
-As with the dataset cards, these documents are written at two levels:
-
-- what the underlying published model is
-- how the model is actually used inside this repository
-
-That distinction matters because the repository sometimes applies a model through a task-specific projection layer rather than using its native output space directly.
+This folder contains model cards for the classifiers evaluated in the dissertation. Each card documents both the underlying published model and how it is used within this repository — a distinction that matters because the repository sometimes applies a projection layer rather than using a model's native output space directly.
 
 ## Model cards
 
+### Primary baselines (all datasets)
 - [Granite Guardian HAP-38M](./hap38m.md)
 - [RoBERTa Toxicity Classifier](./roberta_toxicity.md)
 - [Detoxify Unbiased Toxic RoBERTa](./detoxify_unbiased.md)
 - [Unitary Toxic-BERT](./toxic_bert.md)
+
+### Supplementary (HateXplain 3-class evaluation only)
 - [HateXplain BERT 3-Class Classifier](./hatexplain_bert_3class.md)
 
 ## Documentation standard used in this folder
