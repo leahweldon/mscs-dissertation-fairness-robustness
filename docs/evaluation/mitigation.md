@@ -18,13 +18,14 @@ The mitigation pipeline builds on threshold-sensitive performance and fairness a
 
 Core scripts:
 
-- [`src/eval/threshold_sweep.py`](../../src/eval/threshold_sweep.py)
-- [`src/eval/fairness_threshold_sweep.py`](../../src/eval/fairness_threshold_sweep.py)
-- [`src/viz/threshold_plots.py`](../../src/viz/threshold_plots.py)
-- [`src/viz/fairness_threshold_plots.py`](../../src/viz/fairness_threshold_plots.py)
-- [`src/viz/threshold_compare_plots.py`](../../src/viz/threshold_compare_plots.py)
+- [`src/eval/threshold_sweep.py`](../../src/eval/threshold_sweep.py): sweeps thresholds and records F1, FPR, FNR at each step for a single model run
+- [`src/eval/fairness_threshold_sweep.py`](../../src/eval/fairness_threshold_sweep.py): sweeps thresholds and records per-group FPR/FNR gaps at each step
+- [`src/viz/threshold_plots.py`](../../src/viz/threshold_plots.py): plots F1, FPR, FNR across the sweep for a single run (writes to run directory)
+- [`src/viz/fairness_threshold_plots.py`](../../src/viz/fairness_threshold_plots.py): plots FPR/FNR gaps across the sweep for a single run (writes to run directory)
+- [`src/viz/fairness_threshold_compare.py`](../../src/viz/fairness_threshold_compare.py): overlays worst FPR, worst FNR, and gap curves for two models on a single figure (writes to run directory)
+- [`src/viz/threshold_compare_plots.py`](../../src/viz/threshold_compare_plots.py): side-by-side threshold curves before and after temperature scaling (writes to run directory)
 
-The current dissertation-facing mitigation outputs are already consolidated in [`../analysis/`](../analysis).
+The main mitigation outputs are consolidated in [`../analysis/`](../analysis).
 
 ## Threshold sweeps
 
@@ -75,7 +76,7 @@ These outputs compare:
 - baseline fairness disparity
 - mitigated fairness disparity
 
-The principal disparity metric currently foregrounded in the analysis outputs is `fpr_gap`.
+The principal disparity metric in the current analysis outputs is `fpr_gap`.
 
 ## Constrained mitigation using a performance floor
 
@@ -83,7 +84,7 @@ The principal disparity metric currently foregrounded in the analysis outputs is
 
 The repository supports a constrained version of mitigation in which a new threshold is selected only if model performance remains above a specified floor relative to baseline.
 
-This is methodologically important because unconstrained threshold search can produce trivial or misleading fairness improvements by collapsing the decision policy.
+Unconstrained threshold search can produce trivial or misleading fairness improvements by collapsing the decision policy, so the constrained variant is the primary reported result.
 
 ### Current outputs
 
@@ -103,14 +104,14 @@ These files record, for each model:
 - mitigated performance
 - disparity and performance deltas
 
-### `95%` and `97%` style performance-floor analysis
+### `97%` performance-floor variant
 
 The current analysis directory also contains an explicit `97%` style performance-floor summary:
 
 - [`../analysis/mitigation_threshold_summary_97.csv`](../analysis/mitigation_threshold_summary_97.csv)
 - [`../analysis/mitigation_97_tradeoff_plot.png`](../analysis/mitigation_97_tradeoff_plot.png)
 
-Methodologically, this should be read as a downstream threshold-selection rule applied to sweep outputs, not as a universal hard-coded constant built into the entire experiment runner. In other words, the repository supports constrained mitigation analysis with performance-floor criteria, and the current dissertation artifacts include at least one explicit `97%` variant.
+The `97%` variant is a downstream threshold-selection rule applied to sweep outputs, not a universal hard-coded constant built into the experiment runner. The repository supports constrained mitigation analysis with different performance-floor criteria; the current artifacts include this `97%` variant alongside the default constrained outputs.
 
 ## Baseline versus mitigated thresholds
 
@@ -125,7 +126,7 @@ The current combined and comparison files include:
 - [`../analysis/mitigation_disparity_plot.png`](../analysis/mitigation_disparity_plot.png)
 - [`../analysis/mitigation_disparity_plot_constrained.png`](../analysis/mitigation_disparity_plot_constrained.png)
 
-These artifacts make the baseline-versus-mitigated comparison explicit, which is important for dissertation transparency.
+The `mitigation_joined_<model>.csv` files contain the full fairness threshold sweep for each model and serve as the input to [`src/eval/pareto_frontier.py`](../../src/eval/pareto_frontier.py). Note that `toxic_bert` (`distilbert_toxic`) is excluded from mitigation analysis; joined files exist only for `hap38m`, `roberta_toxicity`, and `detoxify_unbiased`.
 
 ## Relationship between mitigation and calibration
 
@@ -133,7 +134,7 @@ The repository also compares threshold-based mitigation with calibration-oriente
 
 Relevant files:
 
-- [`../analysis/mitigation_calibration_comparison.csv`](../analysis/mitigation_calibration_comparison.csv)
+- [`../analysis/mitigation_calibration_comparison.csv`](../analysis/mitigation_calibration_comparison.csv): per-model table with columns `baseline_fpr_gap`, `threshold_mitigated_fpr_gap`, `baseline_performance`, `threshold_mitigated_performance`, `calibration_ece`, and `calibration_brier`
 - calibration outputs documented in [Calibration](./calibration.md)
 
 Conceptually:
@@ -155,19 +156,27 @@ If a model’s binary score is produced by projection through:
 
 then the threshold being mitigated is the threshold on that projected operational score. This is a property of the dissertation pipeline as configured in the experiment, not only of the base model checkpoint.
 
-## Where mitigation outputs are written
+## Current mitigation artifacts in `docs/analysis`
 
-The main dissertation-facing mitigation outputs currently live under [`../analysis/`](../analysis), especially:
+The full set of mitigation outputs in `docs/analysis`:
 
-- [`../analysis/mitigation_threshold_summary.csv`](../analysis/mitigation_threshold_summary.csv)
-- [`../analysis/mitigation_threshold_summary_97.csv`](../analysis/mitigation_threshold_summary_97.csv)
-- [`../analysis/mitigation_threshold_summary_constrained.csv`](../analysis/mitigation_threshold_summary_constrained.csv)
-- [`../analysis/mitigation_findings_constrained.md`](../analysis/mitigation_findings_constrained.md)
+- [`../analysis/mitigation_threshold_summary.csv`](../analysis/mitigation_threshold_summary.csv): per-model summary with `baseline_threshold`, `mitigation_threshold`, `baseline_disparity`, `mitigated_disparity`, `disparity_delta`
+- [`../analysis/mitigation_threshold_summary_constrained.csv`](../analysis/mitigation_threshold_summary_constrained.csv): constrained variant with `performance_floor_used` and `performance_delta` columns
+- [`../analysis/mitigation_threshold_summary_97.csv`](../analysis/mitigation_threshold_summary_97.csv): `97%` performance-floor variant
+- [`../analysis/mitigation_findings_constrained.md`](../analysis/mitigation_findings_constrained.md): per-model constrained mitigation findings
+- [`../analysis/mitigation_joined_hap38m.csv`](../analysis/mitigation_joined_hap38m.csv): full fairness threshold sweep for hap38m
+- [`../analysis/mitigation_joined_roberta_toxicity.csv`](../analysis/mitigation_joined_roberta_toxicity.csv): full fairness threshold sweep for roberta_toxicity
+- [`../analysis/mitigation_joined_detoxify_unbiased.csv`](../analysis/mitigation_joined_detoxify_unbiased.csv): full fairness threshold sweep for detoxify_unbiased
+- [`../analysis/mitigation_tradeoff_hap38m.png`](../analysis/mitigation_tradeoff_hap38m.png)
+- [`../analysis/mitigation_tradeoff_roberta_toxicity.png`](../analysis/mitigation_tradeoff_roberta_toxicity.png)
+- [`../analysis/mitigation_tradeoff_detoxify_unbiased.png`](../analysis/mitigation_tradeoff_detoxify_unbiased.png)
+- [`../analysis/mitigation_97_tradeoff_plot.png`](../analysis/mitigation_97_tradeoff_plot.png)
 - [`../analysis/mitigation_vs_baseline_plot.png`](../analysis/mitigation_vs_baseline_plot.png)
 - [`../analysis/mitigation_disparity_plot.png`](../analysis/mitigation_disparity_plot.png)
 - [`../analysis/mitigation_disparity_plot_constrained.png`](../analysis/mitigation_disparity_plot_constrained.png)
+- [`../analysis/mitigation_calibration_comparison.csv`](../analysis/mitigation_calibration_comparison.csv)
 
-Run-directory threshold sweep files remain the low-level provenance source for those summaries.
+Run-directory threshold sweep files (`threshold_sweep_<model>__<prob_col>.csv`, `fairness_threshold_sweep_<model>__<prob_col>.csv`) remain the provenance source for these consolidated outputs.
 
 ## Limitations
 

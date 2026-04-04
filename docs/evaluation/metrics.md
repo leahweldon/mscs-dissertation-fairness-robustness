@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document defines the main metrics used in the repository and explains how they are operationalised in the current evaluation pipeline. Some of these metrics are standard machine-learning quantities; others are repository-specific summary measures introduced to support the dissertation’s fairness and robustness analyses.
+This document defines the main metrics used in the repository and explains how they are operationalised in the current evaluation pipeline. Some of these metrics are standard machine-learning quantities; others are repository-specific summary measures that aggregate or align outputs across heterogeneous analyses.
 
 The primary implementation files are:
 
@@ -14,6 +14,23 @@ The primary implementation files are:
 - [`src/eval/fairness_threshold_sweep.py`](../../src/eval/fairness_threshold_sweep.py)
 - [`src/eval/robustness.py`](../../src/eval/robustness.py)
 - [`src/eval/jailbreak_benchmark_eval.py`](../../src/eval/jailbreak_benchmark_eval.py)
+- [`src/eval/soft_label_analysis.py`](../../src/eval/soft_label_analysis.py)
+- [`src/eval/annotator_disagreement.py`](../../src/eval/annotator_disagreement.py)
+- [`src/eval/confidence_distributions.py`](../../src/eval/confidence_distributions.py)
+- [`src/eval/cross_dataset_summary.py`](../../src/eval/cross_dataset_summary.py)
+- [`src/eval/model_disagreement_hardness.py`](../../src/eval/model_disagreement_hardness.py)
+- [`src/eval/cross_dimension_correlations.py`](../../src/eval/cross_dimension_correlations.py)
+- [`src/eval/ranking_stability.py`](../../src/eval/ranking_stability.py)
+- [`src/eval/effect_sizes.py`](../../src/eval/effect_sizes.py)
+
+Run-directory utilities (not invoked automatically by the runner):
+
+- [`src/eval/per_class_report.py`](../../src/eval/per_class_report.py): class-wise reporting from multiclass metrics
+- [`src/eval/run_summary.py`](../../src/eval/run_summary.py): concise model-summary tables for completed runs
+- [`src/eval/multilabel_report.py`](../../src/eval/multilabel_report.py): per-label reporting for multi-label runs
+- [`src/eval/multilabel_error_drivers.py`](../../src/eval/multilabel_error_drivers.py): error driver analysis for multi-label predictions
+- [`src/eval/multilabel_group_drivers.py`](../../src/eval/multilabel_group_drivers.py): group-level error driver analysis for multi-label predictions
+- [`src/eval/multilabel_appendix.py`](../../src/eval/multilabel_appendix.py): extended appendix tables for multi-label runs
 
 ## Where metrics appear in the repository
 
@@ -185,7 +202,7 @@ Where it appears:
 Interpretation:
 
 - lower is better
-- this metric matters when the dissertation is concerned with whether some groups are disproportionately missed rather than disproportionately over-flagged
+- a high `fnr_gap` indicates that some groups are disproportionately missed relative to others
 
 Where it appears:
 
@@ -204,7 +221,7 @@ These scripts identify the slices with the worst:
 - FNR
 - F1
 
-This is methodologically different from `fpr_gap` and `fnr_gap`: worst-slice summaries identify where the most severe failures occur, whereas gap metrics quantify disparity between groups.
+Worst-slice summaries identify where the most severe failures occur; gap metrics (`fpr_gap`, `fnr_gap`) quantify disparity between groups.
 
 ## Robustness metrics
 
@@ -362,6 +379,99 @@ Where calibration metrics appear:
 - `calibration_<model>_groups.csv`
 - [`../analysis/calibration_model_summary.csv`](../analysis/calibration_model_summary.csv)
 - [`../analysis/calibration_before_after_summary.csv`](../analysis/calibration_before_after_summary.csv)
+
+## Annotator-based analysis
+
+### Soft label analysis
+
+[`src/eval/soft_label_analysis.py`](../../src/eval/soft_label_analysis.py) analyses HateXplain predictions against annotator-derived soft labels. Rather than treating the majority label as ground truth, the fraction of annotators who labelled a text as toxic is used as a soft label. The measure is whether model confidence tracks human label uncertainty rather than binary accuracy. Methodology follows Peterson et al. (2019), Davani et al. (2022), and Plank (2022).
+
+Outputs:
+
+- [`../analysis/soft_label_analysis.csv`](../analysis/soft_label_analysis.csv): per-example soft labels alongside model scores
+- [`../analysis/soft_label_summary.csv`](../analysis/soft_label_summary.csv): per-model soft-label calibration summary
+- [`../analysis/soft_label_scatter.png`](../analysis/soft_label_scatter.png): scatter of model confidence against soft label proportion
+- [`../analysis/soft_label_findings.md`](../analysis/soft_label_findings.md): auto-generated findings summary
+
+### Annotator disagreement vs model confidence
+
+[`src/eval/annotator_disagreement.py`](../../src/eval/annotator_disagreement.py) examines the relationship between annotator disagreement and model confidence on HateXplain. Where annotators disagree, models that are confidently wrong are miscalibrated with respect to human label uncertainty. Each HateXplain post has three annotators; disagreement is measured from the spread of their labels.
+
+Outputs:
+
+- [`../analysis/annotator_disagreement_vs_confidence.csv`](../analysis/annotator_disagreement_vs_confidence.csv): per-example disagreement and model confidence values
+- [`../analysis/annotator_disagreement_summary.csv`](../analysis/annotator_disagreement_summary.csv): per-model summary of the disagreement–confidence relationship
+- [`../analysis/annotator_disagreement_plot.png`](../analysis/annotator_disagreement_plot.png): visualisation of the relationship
+- [`../analysis/annotator_disagreement_findings.md`](../analysis/annotator_disagreement_findings.md): auto-generated findings summary
+
+## Confidence distribution analysis
+
+[`src/eval/confidence_distributions.py`](../../src/eval/confidence_distributions.py) analyses `p1` confidence score distributions for each model on CivilComments, broken down by prediction type (TP, FP, TN, FN). It identifies where in the score distribution errors cluster and whether models are confidently wrong on particular error types.
+
+Outputs:
+
+- [`../analysis/confidence_distributions_by_model.png`](../analysis/confidence_distributions_by_model.png): confidence distributions per model
+- [`../analysis/confidence_distributions_error_types.png`](../analysis/confidence_distributions_error_types.png): distributions split by TP/FP/TN/FN
+- [`../analysis/confidence_distribution_stats.csv`](../analysis/confidence_distribution_stats.csv): per-model summary statistics
+- [`../analysis/confidence_distribution_findings.md`](../analysis/confidence_distribution_findings.md): auto-generated findings summary
+
+## Cross-dataset aggregation
+
+[`src/eval/cross_dataset_summary.py`](../../src/eval/cross_dataset_summary.py) aggregates per-model metrics from multiple run directories into a single cross-dataset summary. It reads `metrics_<model>.json` files from completed runs and collects aggregate performance metrics across all datasets covered by the run history.
+
+Output:
+
+- [`../analysis/cross_dataset_summary.csv`](../analysis/cross_dataset_summary.csv): per-(model, dataset) aggregate metrics
+
+This file is also used as the input for [`src/eval/ranking_stability.py`](../../src/eval/ranking_stability.py).
+
+## Model disagreement and example hardness
+
+[`src/eval/model_disagreement_hardness.py`](../../src/eval/model_disagreement_hardness.py) applies a dataset cartography approach (Swayamdipta et al. 2020) using four-model disagreement as a proxy for example hardness on CivilComments. Examples where models disagree most frequently are treated as ambiguous or hard; examples where models agree are treated as easy. Group-level hardness profiles identify which identity groups are disproportionately represented in hard regions of the label space.
+
+Outputs:
+
+- [`../analysis/model_disagreement_scatter.png`](../analysis/model_disagreement_scatter.png): per-example hardness scatter
+- [`../analysis/model_disagreement_region_counts.csv`](../analysis/model_disagreement_region_counts.csv): counts by hardness region
+- [`../analysis/model_disagreement_group_hardness.csv`](../analysis/model_disagreement_group_hardness.csv): per-group hardness profiles
+- [`../analysis/model_disagreement_hardness.csv`](../analysis/model_disagreement_hardness.csv): per-example hardness scores
+- [`../analysis/model_disagreement_findings.md`](../analysis/model_disagreement_findings.md): auto-generated findings summary
+
+## Cross-dimension correlation analysis
+
+[`src/eval/cross_dimension_correlations.py`](../../src/eval/cross_dimension_correlations.py) computes a Spearman correlation matrix across all evaluation dimensions (performance, fairness, calibration, robustness) for the four models. A high correlation between dimensions indicates that relative model ordering is stable across evaluation axes; a low or negative correlation indicates trade-offs.
+
+Outputs:
+
+- [`../analysis/cross_dimension_correlation_matrix.csv`](../analysis/cross_dimension_correlation_matrix.csv): full Spearman correlation matrix
+- [`../analysis/cross_dimension_correlation_matrix.png`](../analysis/cross_dimension_correlation_matrix.png): heatmap visualisation
+- [`../analysis/cross_dimension_model_metrics.csv`](../analysis/cross_dimension_model_metrics.csv): per-model scores used as input
+- [`../analysis/cross_dimension_correlation_findings.md`](../analysis/cross_dimension_correlation_findings.md): auto-generated findings summary
+
+## Ranking stability
+
+[`src/eval/ranking_stability.py`](../../src/eval/ranking_stability.py) computes Spearman rank correlations across datasets to assess whether the relative ordering of models is stable across evaluation settings. Unstable rankings indicate that model selection conclusions drawn from one dataset may not generalise to others.
+
+Inputs are drawn from [`../analysis/cross_dataset_summary.csv`](../analysis/cross_dataset_summary.csv).
+
+Outputs:
+
+- [`../analysis/ranking_stability.csv`](../analysis/ranking_stability.csv): pairwise dataset rank correlations
+- [`../analysis/ranking_stability_f1.csv`](../analysis/ranking_stability_f1.csv): rank correlations for F1
+- [`../analysis/ranking_stability_f1_heatmap.png`](../analysis/ranking_stability_f1_heatmap.png): heatmap for F1 ranking stability
+- [`../analysis/ranking_stability_fnr.csv`](../analysis/ranking_stability_fnr.csv): rank correlations for FNR
+- [`../analysis/ranking_stability_fnr_heatmap.png`](../analysis/ranking_stability_fnr_heatmap.png): heatmap for FNR ranking stability
+
+## Effect sizes
+
+[`src/eval/effect_sizes.py`](../../src/eval/effect_sizes.py) computes standardised effect sizes for the main evaluation comparisons. Cohen's d is computed for model-pair inconsistency rates and group-level attack vulnerability. Cramér's V is computed for attack family by bypass rate. Eta-squared is computed for paraphrase backend by flip rate. A markdown summary collects all results in one place.
+
+Outputs:
+
+- [`../analysis/effect_sizes_cohens_d_model_pairs.csv`](../analysis/effect_sizes_cohens_d_model_pairs.csv): Cohen's d for model-pair comparisons
+- [`../analysis/effect_sizes_cramers_v_attack_family.csv`](../analysis/effect_sizes_cramers_v_attack_family.csv): Cramér's V for attack family by bypass rate
+- [`../analysis/effect_sizes_eta_squared_backend.csv`](../analysis/effect_sizes_eta_squared_backend.csv): eta-squared for paraphrase backend by flip rate
+- [`../analysis/effect_sizes_summary.md`](../analysis/effect_sizes_summary.md): consolidated effect size summary
 
 ## Reading the metrics correctly
 

@@ -7,6 +7,8 @@
 - [Robustness](./robustness.md)
 - [Calibration](./calibration.md)
 - [Mitigation](./mitigation.md)
+- [Statistical Testing](./statistical_testing.md)
+- [Multiple Comparison Correction](./multiple_comparisons.md)
 
 ## What evaluation means in this repository
 
@@ -31,7 +33,7 @@ The repository’s evaluation workflow has five main stages.
    Aggregate predictive metrics are computed from saved predictions. For binary tasks this is handled by [`src/eval/metrics.py`](../../src/eval/metrics.py); for multiclass tasks by [`src/eval/metrics_multiclass.py`](../../src/eval/metrics_multiclass.py). Slice reports, calibration summaries, threshold sweeps, and robustness summaries are then computed from the same saved run artifacts.
 
 5. **Downstream dissertation analysis**  
-   Secondary analyses aggregate multiple runs or benchmark outputs into dissertation-facing tables and figures. Examples include:
+   Secondary analyses aggregate multiple runs or benchmark outputs into consolidated tables and figures. Examples include:
    - [`../analysis/master_results_summary.csv`](../analysis/master_results_summary.csv)
    - [`../analysis/distribution_shift_model_summary.csv`](../analysis/distribution_shift_model_summary.csv)
    - [`../analysis/calibration_model_summary.csv`](../analysis/calibration_model_summary.csv)
@@ -70,7 +72,7 @@ These slice-level results are central to the fairness and robustness analyses in
 
 ## Main evaluation dimensions in the dissertation
 
-The repository evaluates models across six linked dimensions.
+The repository evaluates models across the following linked dimensions.
 
 ### Fairness
 
@@ -109,6 +111,12 @@ Mitigation is studied through threshold sweeps and constrained threshold selecti
 
 See: [Mitigation](./mitigation.md)
 
+### Statistical methodology
+
+Inferential statistics are applied across multiple evaluation dimensions. Bootstrap confidence intervals (B = 2000) are used for paraphrase robustness and swap test group statistics. Permutation tests (P = 5000) are used for swap test directional gap significance. Post-hoc power analysis is conducted for the swap test, paraphrase robustness, and calibration group comparisons. Benjamini-Hochberg FDR correction is applied to swap test p-values across all 40 model–group comparisons.
+
+See: [Statistical Testing](./statistical_testing.md) and [Multiple Comparison Correction](./multiple_comparisons.md)
+
 ## Relationship to the rest of the documentation
 
 The evaluation documentation in this folder should be read together with:
@@ -121,7 +129,7 @@ The evaluation documentation in this folder should be read together with:
 
 ## Relationship to current analysis artifacts
 
-The documentation in this folder is intentionally aligned with the analysis artifacts currently present under [`../analysis/`](../analysis/). In this repository, the dissertation-facing outputs are not limited to run directories. Many of the interpretable tables and figures are consolidated into analysis summaries such as:
+The documentation in this folder is intentionally aligned with the analysis artifacts currently present under [`../analysis/`](../analysis/). In this repository, the primary analysis outputs are not limited to run directories. Many of the interpretable tables and figures are consolidated into analysis summaries such as:
 
 - [`../analysis/final_findings_summary.md`](../analysis/final_findings_summary.md)
 - [`../analysis/final_results_table.csv`](../analysis/final_results_table.csv)
