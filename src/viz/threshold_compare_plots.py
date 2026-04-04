@@ -1,3 +1,6 @@
+"""
+Plots threshold tradeoffs (F1, FPR, FNR) before and after temperature scaling for a model.
+"""
 from __future__ import annotations
 
 import argparse
@@ -41,7 +44,7 @@ def plot_fairness(run_dir: Path, model: str) -> None:
     """
     Plot fairness gaps vs threshold before vs after.
 
-    We don't assume exact column naming beyond having some gap columns.
+    No exact column naming is assumed beyond having some gap columns.
     The script will try common columns:
       - fpr_gap
       - fnr_gap

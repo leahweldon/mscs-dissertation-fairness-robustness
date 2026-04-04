@@ -1,3 +1,6 @@
+"""
+Plots counterfactual score distributions across identity groups for a run.
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Plots score change distributions from counterfactual identity-group swaps.
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Threshold sweep plots showing F1, FPR, and FNR across decision thresholds for a model run.
+"""
 from __future__ import annotations
 
 import argparse

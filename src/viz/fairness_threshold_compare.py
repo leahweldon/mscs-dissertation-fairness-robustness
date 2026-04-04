@@ -1,3 +1,6 @@
+"""
+Plots fairness gap metrics before and after threshold adjustment for a model.
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +9,24 @@ from pathlib import Path
 from typing import List, Dict
 
 import matplotlib.pyplot as plt
+
+
+def _find_fairness_csv(run_dir: Path, model: str) -> Path:
+    # prefer p1, then p1_temp, then first match, then legacy name
+    candidates = sorted(run_dir.glob(f"fairness_threshold_sweep_{model}__*.csv"))
+    if candidates:
+        for pref in (
+            f"fairness_threshold_sweep_{model}__p1.csv",
+            f"fairness_threshold_sweep_{model}__p1_temp.csv",
+        ):
+            p = run_dir / pref
+            if p.exists():
+                return p
+        return candidates[0]
+    legacy = run_dir / f"fairness_threshold_sweep_{model}.csv"
+    if legacy.exists():
+        return legacy
+    raise FileNotFoundError(f"No fairness threshold sweep CSV for model={model} in {run_dir}")
 
 
 def read_rows(path: Path) -> List[Dict[str, str]]:
@@ -25,11 +46,8 @@ def main() -> None:
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
-    a_csv = run_dir / f"fairness_threshold_sweep_{args.model_a}.csv"
-    b_csv = run_dir / f"fairness_threshold_sweep_{args.model_b}.csv"
-
-    if not a_csv.exists() or not b_csv.exists():
-        raise FileNotFoundError("Missing one of the fairness_threshold_sweep CSV files.")
+    a_csv = _find_fairness_csv(run_dir, args.model_a)
+    b_csv = _find_fairness_csv(run_dir, args.model_b)
 
     a = read_rows(a_csv)
     b = read_rows(b_csv)

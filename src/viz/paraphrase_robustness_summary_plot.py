@@ -1,3 +1,6 @@
+"""
+Bar chart of paraphrase robustness summary metrics across models and datasets.
+"""
 from __future__ import annotations
 
 import argparse

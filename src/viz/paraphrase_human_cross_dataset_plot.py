@@ -1,3 +1,6 @@
+"""
+Plots human paraphrase quality scores across datasets and backends.
+"""
 from __future__ import annotations
 
 import argparse

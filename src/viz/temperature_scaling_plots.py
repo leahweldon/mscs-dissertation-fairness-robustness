@@ -1,3 +1,6 @@
+"""
+Reliability diagrams and ECE plots before and after temperature scaling.
+"""
 from __future__ import annotations
 
 import argparse

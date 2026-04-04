@@ -1,3 +1,6 @@
+"""
+Scatter plot of paraphrase API cost against robustness flip rate across runs.
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Plots per-group FPR and FNR gaps across the decision threshold sweep.
+"""
 from __future__ import annotations
 
 import argparse
@@ -37,8 +40,8 @@ def plot(run_dir: Path, model_name: str) -> Path:
     rows = _read(csv_path)
 
     thr = [float(r["threshold"]) for r in rows]
-    gap_fpr = [float(r.get("gap_fpr", "nan")) for r in rows]
-    gap_fnr = [float(r.get("gap_fnr", "nan")) for r in rows]
+    gap_fpr = [float(r.get("fpr_gap", "nan")) for r in rows]
+    gap_fnr = [float(r.get("fnr_gap", "nan")) for r in rows]
     f1 = [float(r.get("f1_macro", "nan")) for r in rows]
 
     plt.figure(figsize=(8.5, 4.5))

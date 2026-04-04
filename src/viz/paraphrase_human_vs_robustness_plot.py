@@ -1,3 +1,6 @@
+"""
+Scatter plot of human paraphrase quality ratings against automatic robustness flip rates.
+"""
 import argparse
 from pathlib import Path
 import pandas as pd

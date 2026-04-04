@@ -1,3 +1,6 @@
+"""
+Bar charts of the per-slice model leaderboard ranked by F1, FPR, and FNR.
+"""
 from __future__ import annotations
 
 import argparse

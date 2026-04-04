@@ -1,3 +1,6 @@
+"""
+Heatmap of per-slice paraphrase robustness CIs across datasets and backends.
+"""
 from __future__ import annotations
 
 import argparse

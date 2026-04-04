@@ -1,11 +1,5 @@
 """
-Model comparison utilities.
-
-Given per-model metrics, we:
-- write a comparison.json
-- generate a simple bar chart for quick report-ready comparison
-
-We keep plotting minimal and readable by default.
+Model comparison utilities for writing comparison JSON and a bar chart.
 """
 
 from __future__ import annotations

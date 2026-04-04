@@ -1,3 +1,6 @@
+"""
+Confusion matrix heatmap for a single model run.
+"""
 from __future__ import annotations
 
 import argparse

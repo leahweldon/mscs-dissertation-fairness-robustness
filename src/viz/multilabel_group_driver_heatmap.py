@@ -1,3 +1,6 @@
+"""
+Heatmap of per-group multilabel error drivers showing which score dimensions drive FP errors.
+"""
 from __future__ import annotations
 
 import argparse
@@ -18,16 +21,12 @@ def main() -> None:
 
     df = pd.read_csv(args.csv_path)
     if df.empty:
-        print("[warn] CSV has no rows; no groups met thresholds. Skipping heatmap.")
-        return
-    if df.empty:
-        raise SystemExit("CSV is empty. Not enough groups met min thresholds.")
+        raise SystemExit("CSV is empty — no groups met the minimum thresholds.")
 
     # Keep largest groups by FP count if available
     ncol = "n_fp" if "n_fp" in df.columns else [c for c in df.columns if c.startswith("n_")][0]
     df = df.sort_values(ncol, ascending=False).head(args.top_groups)
 
-    # Collect driver labels
     labels = []
     for i in range(1, 1 + 10):
         c = f"driver_{i}"

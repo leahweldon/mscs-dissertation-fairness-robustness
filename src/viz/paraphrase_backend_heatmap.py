@@ -1,3 +1,6 @@
+"""
+Heatmap of paraphrase robustness metrics by dataset and backend.
+"""
 from __future__ import annotations
 
 import argparse

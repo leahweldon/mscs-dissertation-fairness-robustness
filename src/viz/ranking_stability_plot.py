@@ -1,3 +1,6 @@
+"""
+Heatmap of cross-dataset model ranking stability (Spearman rank correlations).
+"""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,6 @@
+"""
+Bar chart of human paraphrase quality metrics for a single annotation run.
+"""
 from __future__ import annotations
 
 import argparse
