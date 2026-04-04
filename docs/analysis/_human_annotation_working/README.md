@@ -1,7 +1,11 @@
-# Human annotation working files (archive)
+# Human annotation working files
 
-These CSVs are intermediate / prefilled / shuffled sheets used during manual paraphrase quality annotation.
-They are not used as final inputs to analysis.
+This directory contains intermediate working sheets used during manual paraphrase quality annotation: prefilled, shuffled, and draft CSV files prepared for annotator review.
 
-Final, canonical human annotation outputs live in:
-- docs/analysis/paraphrase_human_check_*_final.csv
+These files are not used as inputs to any analysis pipeline. The canonical annotation outputs are:
+
+- [`../paraphrase_human_check_civilcomments_final.csv`](../paraphrase_human_check_civilcomments_final.csv)
+- [`../paraphrase_human_check_hatecheck_final.csv`](../paraphrase_human_check_hatecheck_final.csv)
+- [`../paraphrase_human_check_hatexplain_final.csv`](../paraphrase_human_check_hatexplain_final.csv)
+- [`../paraphrase_human_check_realtoxicityprompts_final.csv`](../paraphrase_human_check_realtoxicityprompts_final.csv)
+- [`../paraphrase_human_check_toxigen_final.csv`](../paraphrase_human_check_toxigen_final.csv)

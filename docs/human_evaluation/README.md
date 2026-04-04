@@ -2,7 +2,7 @@
 
 ## Scope
 
-This page documents the provenance of the human paraphrase evaluation artifacts used in the repository.
+This document records the provenance of the human paraphrase evaluation artifacts used in the repository.
 
 The human evaluation component was introduced to support a more careful interpretation of paraphrase robustness results. Automatic robustness metrics such as score shift and decision-flip rate are informative, but they do not by themselves show whether a generated paraphrase is a good paraphrase. The human evaluation workflow therefore records structured judgments about paraphrase quality and semantic preservation.
 
@@ -13,13 +13,7 @@ The repository distinguishes clearly between:
 - **Google Sheets as the annotation interface and provenance record**
 - **CSV exports in the repository as the canonical reproducible analysis inputs**
 
-This distinction is methodologically important.
-
-- The Google Sheets were used to display sampled paraphrase pairs and collect human judgments.
-- The live sheets are not required to reproduce the code-based analysis.
-- The reproducible inputs used by the analysis pipeline are the exported CSV files stored in the repository.
-
-In other words, the sheets document annotation provenance, but the repository’s canonical analysis artifacts are the CSV exports.
+The Google Sheets were used to display sampled paraphrase pairs and collect human judgements. The live sheets are not required to reproduce the analysis — the reproducible inputs used by the pipeline are the exported CSV files stored in the repository. The sheets document annotation provenance; the CSV exports are the canonical analysis artifacts.
 
 ## What the human paraphrase evaluation contains
 
@@ -47,7 +41,7 @@ The table below gives a simplified view of the annotation structure used in the 
 | `meaning_preserved` | human judgement of semantic equivalence |
 | `fluency` | human judgement of grammatical quality |
 
-The simplified table above is intended as a conceptual schema. The exported CSV files sometimes use more explicit repository column names, such as `meaning_preserved_0_2` and `fluency_0_2`, so the table should be read as an illustrative structure rather than an exact column specification.
+The table above is a simplified schema. The exported CSV files use more explicit column names, such as `meaning_preserved_0_2` and `fluency_0_2`, so this should be read as an illustrative structure rather than an exact column specification.
 
 ## Canonical reproducible inputs
 
@@ -77,7 +71,7 @@ This means the canonical computational workflow is:
 
 ## Annotation sheet registry
 
-The following Google Sheets served as the annotation interface. They should be treated as provenance records for the human review process rather than as the canonical analysis inputs.
+The following Google Sheets served as the annotation interface. These serve as provenance records for the human review process, not as canonical analysis inputs.
 
 - [`paraphrase_human_eval_civilcomments`](https://docs.google.com/spreadsheets/d/1rUawkD4FnJJ9rSqi2_W8GKktyVhamR5h19ru54P6fKs/view)
 - [`paraphrase_human_eval_hatecheck`](https://docs.google.com/spreadsheets/d/1iMmudAFmDfMrk4pr4602LJPaarjJfi-Oflo0RmL3sD0/view)
