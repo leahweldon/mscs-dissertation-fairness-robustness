@@ -1,0 +1,12 @@
+group_norm,Detoxify,HAP-38M,RoBERTa
+black,5.0,7.0,6.0
+christian,10.0,4.0,5.0
+citizen,1.0,,2.0
+female,4.0,3.0,3.0
+gay,7.0,10.0,10.0
+immigrant,2.0,6.0,8.0
+jewish,9.0,9.0,7.0
+male,3.0,1.0,1.0
+muslim,8.0,8.0,9.0
+straight,,2.0,
+white,6.0,5.0,4.0
