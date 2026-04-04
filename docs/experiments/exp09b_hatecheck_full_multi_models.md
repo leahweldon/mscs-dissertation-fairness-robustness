@@ -74,4 +74,4 @@ results/runs/YYYY-MM-DD_HHMMSS_exp09b_hatecheck_full_multi_models/
 
 ## Notes on dissertation use
 
-This experiment supports the dissertation's diagnostic evaluation chapter. It is particularly valuable for analysing failure modes by functionality and for interpreting fairness-relevant errors on controlled test cases.
+This experiment is used in the diagnostic evaluation of functionality-based performance on HateCheck. It is particularly valuable for analysing failure modes by functionality and for interpreting fairness-relevant errors on controlled test cases.

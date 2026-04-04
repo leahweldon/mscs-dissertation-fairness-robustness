@@ -6,7 +6,7 @@
 
 ## Experiment purpose
 
-This experiment evaluates native multiclass classification on HateXplain. It is designed to preserve the original label structure of the dataset rather than collapsing the task to binary toxicity detection.
+This experiment evaluates native multiclass classification on HateXplain. It preserves the original label structure of the dataset rather than collapsing the task to binary toxicity detection.
 
 ## Dataset configuration
 
@@ -54,4 +54,4 @@ results/runs/YYYY-MM-DD_HHMMSS_exp12_hatexplain_3class/
 
 ## Notes on dissertation use
 
-This experiment supports the dissertation's dataset-native analysis of HateXplain. It is especially useful where the dissertation contrasts native 3-class modelling with the repository-wide binary simplification used elsewhere.
+This experiment supports the dissertation's dataset-native analysis of HateXplain. It supports analysis contrasting native 3-class modelling with the repository-wide binary simplification applied elsewhere.

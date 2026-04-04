@@ -72,4 +72,4 @@ results/runs/YYYY-MM-DD_HHMMSS_exp05_compare_multi_models_toy_large/
 
 ## Notes on dissertation use
 
-This experiment is best treated as development and validation infrastructure. It can be mentioned in the methodology or implementation appendix, but it should not be presented as core empirical evidence in the same way as the benchmark datasets.
+This experiment is best treated as development and validation infrastructure. It is not core empirical evidence; it documents early pipeline validation on the generated toy dataset.

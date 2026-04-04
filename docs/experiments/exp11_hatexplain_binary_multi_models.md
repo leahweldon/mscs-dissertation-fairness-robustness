@@ -76,4 +76,4 @@ results/runs/YYYY-MM-DD_HHMMSS_exp11_hatexplain_binary_multi_models/
 
 ## Notes on dissertation use
 
-This experiment supports the dissertation's analysis of group-directed hate and offensiveness. It is useful where the dissertation needs a benchmark that is more explicitly identity-targeted than generic toxicity corpora.
+This experiment supports the analysis of group-directed hate and offensiveness. HateXplain provides a benchmark that is more explicitly identity-targeted than generic toxicity corpora, making it particularly relevant for group fairness analysis.

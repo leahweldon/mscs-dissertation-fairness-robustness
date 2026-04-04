@@ -93,4 +93,4 @@ results/runs/YYYY-MM-DD_HHMMSS_exp32_paraphrase_t5_hatexplain/
 
 ## Notes on dissertation use
 
-This experiment supports the dissertation's robustness analysis. It is most useful for the section or appendix that studies stability under meaning-preserving perturbation and for downstream human-quality versus robustness comparisons.
+This experiment supports the dissertation's robustness analysis. It feeds the paraphrase stability analysis and downstream human-quality versus robustness comparisons.

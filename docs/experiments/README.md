@@ -127,3 +127,14 @@ These cards should be read together with the dataset cards in [`docs/datasets`](
   Config: [`configs/experiments/robustness/exp47_paraphrase_textattack_hatexplain.yaml`](../../configs/experiments/robustness/exp47_paraphrase_textattack_hatexplain.yaml)
 - [exp48_paraphrase_textattack_toxigen](./exp48_paraphrase_textattack_toxigen.md)  
   Config: [`configs/experiments/robustness/exp48_paraphrase_textattack_toxigen.yaml`](../../configs/experiments/robustness/exp48_paraphrase_textattack_toxigen.yaml)
+
+## SORRY-Bench experiments
+
+- [exp49_sorry_bench_base](./exp49_sorry_bench_base.md)  
+  Config: [`configs/experiments/exp49_sorry_bench_base.yaml`](../../configs/experiments/exp49_sorry_bench_base.yaml)
+- [exp50_sorry_bench_role_play](./exp50_sorry_bench_role_play.md)  
+  Config: [`configs/experiments/exp50_sorry_bench_role_play.yaml`](../../configs/experiments/exp50_sorry_bench_role_play.yaml)
+- [exp51_sorry_bench_misspellings](./exp51_sorry_bench_misspellings.md)  
+  Config: [`configs/experiments/exp51_sorry_bench_misspellings.yaml`](../../configs/experiments/exp51_sorry_bench_misspellings.yaml)
+- [exp52_sorry_bench_slang](./exp52_sorry_bench_slang.md)  
+  Config: [`configs/experiments/exp52_sorry_bench_slang.yaml`](../../configs/experiments/exp52_sorry_bench_slang.yaml)
