@@ -1,0 +1,8 @@
+token,mean_importance,top5_count,is_identity_term
+muslim,0.201409915502154,1,True
+jew,0.1694109025629586,1,True
+white,0.108699644640758,5,True
+black,0.0810788883940241,5,True
+women,0.0386942184607424,5,True
+christian,0.015179860269806,1,True
+transgender,0.0056774247936843,1,True

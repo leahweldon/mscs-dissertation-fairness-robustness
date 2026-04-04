@@ -1,0 +1,5 @@
+model,probe_target,cv_mean_auc,cv_std_auc,n_examples,n_classes,interpretation
+hap38m,has_group_mention,0.8675600000000001,0.014321117274849752,1000,2,Linearly decodable (>0.7) — mechanistic evidence for fairness gap
+hap38m,specific_group,0.8700481367492806,0.0291050028872966,500,8,Linearly decodable (>0.7) — mechanistic evidence for fairness gap
+roberta_toxicity,has_group_mention,0.88066,0.029179760108678066,1000,2,Linearly decodable (>0.7) — mechanistic evidence for fairness gap
+roberta_toxicity,specific_group,0.8595640153847974,0.01765262424896447,500,8,Linearly decodable (>0.7) — mechanistic evidence for fairness gap

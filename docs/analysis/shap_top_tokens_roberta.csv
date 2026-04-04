@@ -1,0 +1,5 @@
+token,mean_importance,top5_count,is_identity_term
+gay,0.4657287083106591,2,True
+black,0.3003684095915379,3,True
+white,0.1597652524550523,3,True
+women,0.0873506455193364,1,True

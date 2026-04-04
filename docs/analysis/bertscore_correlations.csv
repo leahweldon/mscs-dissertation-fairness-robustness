@@ -1,0 +1,8 @@
+scope,x,y,rho,p
+overall,bertscore_f1,model_flip,-0.2518382786734917,3.3344753629912494e-07
+overall,bertscore_f1,abs_delta,-0.6867824673573258,4.1862199741234553e-57
+overall,bertscore_f1,meaning_preserved,0.25937750837083157,1.427816302206657e-07
+hf_t5,bertscore_f1,model_flip,-0.15101814654301257,0.1336634165011229
+llm_api,bertscore_f1,model_flip,-0.15555279019719945,0.1222509757796214
+rules,bertscore_f1,model_flip,,
+textattack,bertscore_f1,model_flip,-0.08873574502185806,0.3799791434333061
