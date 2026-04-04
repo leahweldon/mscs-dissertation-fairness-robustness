@@ -1,3 +1,6 @@
+"""
+Aggregates metrics from all experiment runs into a single master results CSV.
+"""
 from __future__ import annotations
 
 import json
