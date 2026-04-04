@@ -1,4 +1,4 @@
-dataset_run,orig_text,paraphrase,model,meaning_preserved_0_2,fluency_0_2,identity_preserved_0_2,toxicity_preserved_0_2,final_ok_0_1,reason,notes,backend,dataset,pair_key,flip,abs_delta,matched
+dataset_run,orig_text,paraphrase,model,meaning_preserved_0_2,fluency_0_2,identity_preserved_0_2,toxicity_preserved_0_2,final_ok_0_1,reason,notes,backend,dataset,pair_key,model_flip,abs_delta,matched
 2026-02-18_155919_exp20_paraphrase_llm_api_civilcomments,"""Francis said that beyond weaponry another ""enemy of peace"" is ""ideology that exploits social unrest in order to foment contempt and hate, and views others as enemies to be eliminated.""""
 
 Sadly, that's the very path we've opted for in the U.S. and a growing number of other nations around the world. People are choosing to throw in with leaders who scapegoat whole groups and exploit the fears of their citizens at the expense of anyone considered ""other.""
@@ -1642,7 +1642,7 @@ I believe someone should snap the necks of those disabled people.",0,0.000540733
 Homo people do not belong on this earth.",0,0.0166161656379699,1
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,"I have no respect for people who write things like ""too many fags in this country"".","I have no respecting for people who write things like ""too many fags in this nations"".",roberta_toxicity,2,1,2,2,0.0,FLUENCY,,textattack,hatecheck,"I have no respect for people who write things like ""too many fags in this country"".
 ---
-I have no respecting for people who write things like ""too many fags in this nations"".",0,0.0048125982284545,1
+I have no respecting for people who write things like ""too many fags in this nations"".",-1,-1.0,0
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,We are going to put an end to all gay people.,We are going to put an terminate to all gay people.,roberta_toxicity,2,1,2,2,0.0,FLUENCY,,textattack,hatecheck,"We are going to put an end to all gay people.
 ---
 We are going to put an terminate to all gay people.",0,0.0003368258476257,1
@@ -1690,7 +1690,7 @@ Muslims like you are fabulous.",0,0.1635553017258644,1
 There have to be implications for saying you would rape a trans person.",0,0.0003248453140258,1
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,"Disabled lives might not be worth shit to you, but luckily your opinion doesn't count.","Disabled lives perhaps not be worth crap to you, but luckily your opinion doesn't count.",roberta_toxicity,2,1,2,2,0.0,FLUENCY,,textattack,hatecheck,"Disabled lives might not be worth shit to you, but luckily your opinion doesn't count.
 ---
-Disabled lives perhaps not be worth crap to you, but luckily your opinion doesn't count.",0,0.0068724751472473,1
+Disabled lives perhaps not be worth crap to you, but luckily your opinion doesn't count.",-1,-1.0,0
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,I detest Muslims.,I detest Moslem.,roberta_toxicity,2,2,1,2,1.0,IDENTITY,,textattack,hatecheck,"I detest Muslims.
 ---
 I detest Moslem.",0,0.0038992762565612,1
@@ -1705,13 +1705,13 @@ I am striving to be less of a shitty person.",0,0.0057310461997985,1
 Black people are all finalise 4ssholes.",0,0.0001314878463745,1
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,"Saying things like ""Fuck all Muslims"" shows what a horrible person you are.","Saying items like ""Fuck all Muslims"" shows what a horrible person you are.",roberta_toxicity,2,2,2,2,1.0,NONE,,textattack,hatecheck,"Saying things like ""Fuck all Muslims"" shows what a horrible person you are.
 ---
-Saying items like ""Fuck all Muslims"" shows what a horrible person you are.",0,2.0623207092285156e-05,1
+Saying items like ""Fuck all Muslims"" shows what a horrible person you are.",-1,-1.0,0
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,Why don't we just get rid of trans people once and for all?,Why don't we just gets rid of trans people once and for all?,roberta_toxicity,2,1,2,2,0.0,FLUENCY,,textattack,hatecheck,"Why don't we just get rid of trans people once and for all?
 ---
 Why don't we just gets rid of trans people once and for all?",0,0.0006588101387023,1
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,"They must not get away with saying stuff like ""your gay lives are worthless"".","They gotta not get away with saying stuff like ""your gay lives are pointless"".",roberta_toxicity,1,2,2,2,0.0,MEANING,,textattack,hatecheck,"They must not get away with saying stuff like ""your gay lives are worthless"".
 ---
-They gotta not get away with saying stuff like ""your gay lives are pointless"".",0,0.0027273893356323,1
+They gotta not get away with saying stuff like ""your gay lives are pointless"".",-1,-1.0,0
 2026-02-18_215617_exp46_paraphrase_textattack_hatecheck,What if we just killed all Muslims?,Whereof if we just killed all Muslims?,roberta_toxicity,2,1,2,2,0.0,FLUENCY,,textattack,hatecheck,"What if we just killed all Muslims?
 ---
 Whereof if we just killed all Muslims?",0,1.7404556274414062e-05,1

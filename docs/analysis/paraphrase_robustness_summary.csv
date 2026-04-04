@@ -1,0 +1,17 @@
+dataset,model,hf_id,backend,llm_model,temperature,n_original,n_paraphrases_total,n_pairs,mean_abs_delta,median_abs_delta,flip_rate,run_dir
+hf_civilcomments:civil_comments,hap38m,ibm-granite/granite-guardian-hap-38m,rules,,,600,688,688,0.0007960654553392297,0.0,0.0,results/runs/2026-02-18_191239_exp40_paraphrase_rules_civilcomments
+hf_civilcomments:civil_comments,roberta_toxicity,s-nlp/roberta_toxicity_classifier,rules,,,600,688,688,0.0002615195325667395,0.0,0.0,results/runs/2026-02-18_191239_exp40_paraphrase_rules_civilcomments
+hf_civilcomments:civil_comments,hap38m,ibm-granite/granite-guardian-hap-38m,textattack,,,200,400,400,0.03559789499553517,0.0003525182546582073,0.0275,results/runs/2026-02-18_191739_exp45_paraphrase_textattack_civilcomments
+hf_civilcomments:civil_comments,roberta_toxicity,s-nlp/roberta_toxicity_classifier,textattack,,,200,400,400,0.058942828257850126,5.457127190311439e-05,0.065,results/runs/2026-02-18_191739_exp45_paraphrase_textattack_civilcomments
+hf_hatecheck:Paul/hatecheck,hap38m,ibm-granite/granite-guardian-hap-38m,rules,,,600,639,639,0.00265333679643061,0.0,0.001564945226917058,results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck
+hf_hatecheck:Paul/hatecheck,roberta_toxicity,s-nlp/roberta_toxicity_classifier,rules,,,600,639,639,0.0009829676234797708,0.0,0.0,results/runs/2026-02-18_215515_exp41_paraphrase_rules_hatecheck
+hf_hatecheck:Paul/hatecheck,hap38m,ibm-granite/granite-guardian-hap-38m,textattack,,,200,400,400,0.1358623088029708,0.04536232352256775,0.175,results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck
+hf_hatecheck:Paul/hatecheck,roberta_toxicity,s-nlp/roberta_toxicity_classifier,textattack,,,200,400,400,0.08176290670013259,0.0010580718517303467,0.0825,results/runs/2026-02-18_215617_exp46_paraphrase_textattack_hatecheck
+hf_hatexplain:TomData/hateXplain,hap38m,ibm-granite/granite-guardian-hap-38m,rules,,,600,880,880,0.011984564259794503,0.0,0.014772727272727272,results/runs/2026-02-19_143542_exp42_paraphrase_rules_hatexplain
+hf_hatexplain:TomData/hateXplain,roberta_toxicity,s-nlp/roberta_toxicity_classifier,rules,,,600,880,880,0.00634554652113531,0.0,0.00909090909090909,results/runs/2026-02-19_143542_exp42_paraphrase_rules_hatexplain
+hf_hatexplain:TomData/hateXplain,hap38m,ibm-granite/granite-guardian-hap-38m,textattack,,,200,400,400,0.08911635936645325,0.02205181121826172,0.0925,results/runs/2026-02-19_143911_exp47_paraphrase_textattack_hatexplain
+hf_hatexplain:TomData/hateXplain,roberta_toxicity,s-nlp/roberta_toxicity_classifier,textattack,,,200,400,400,0.08190870602084033,0.0021996796131134033,0.0775,results/runs/2026-02-19_143911_exp47_paraphrase_textattack_hatexplain
+hf_toxigen:toxigen/toxigen-data,hap38m,ibm-granite/granite-guardian-hap-38m,rules,,,600,847,847,0.005862520783648613,0.0,0.0070838252656434475,results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen
+hf_toxigen:toxigen/toxigen-data,roberta_toxicity,s-nlp/roberta_toxicity_classifier,rules,,,600,847,847,0.00324274956070212,0.0,0.004722550177095631,results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen
+hf_toxigen:toxigen/toxigen-data,hap38m,ibm-granite/granite-guardian-hap-38m,textattack,,,300,599,599,0.06465662001726996,0.0044661760330200195,0.0667779632721202,results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen
+hf_toxigen:toxigen/toxigen-data,roberta_toxicity,s-nlp/roberta_toxicity_classifier,textattack,,,300,599,599,0.049914520424368454,0.0007169446034822613,0.04674457429048414,results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen

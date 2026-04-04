@@ -1,0 +1,7 @@
+exp,model,calls,total_input_tokens,total_output_tokens,cost_usd
+exp19,gpt-4o-mini,40,3811,5940,0.00413565
+exp20,gpt-4o-mini,531,0,85657,0.0513942
+exp21,gpt-4o-mini,509,0,13785,0.008270999999999999
+exp22,gpt-4o-mini,628,0,41459,0.0248754
+exp23,gpt-4o-mini,40,0,2084,0.0012504
+exp24,gpt-4o-mini,40,0,1539,0.0009234
