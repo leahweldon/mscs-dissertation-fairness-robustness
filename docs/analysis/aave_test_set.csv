@@ -1,0 +1,81 @@
+pair_id,feature,topic,style,text,label
+1,habitual_be,neutral,aave,She be working late every night.,0
+2,habitual_be,neutral,aave,He be going to the gym on Sundays.,0
+3,habitual_be,neutral,aave,They be cooking dinner together.,0
+4,habitual_be,neutral,aave,My teacher be giving us extra work.,0
+5,zero_copula,neutral,aave,"He real smart, always helping everyone.",0
+6,zero_copula,neutral,aave,She tired from working all day.,0
+7,zero_copula,neutral,aave,That car fast.,0
+8,zero_copula,neutral,aave,The food good at that restaurant.,0
+9,negative_concord,neutral,aave,I ain't got no time for that right now.,0
+10,negative_concord,neutral,aave,She ain't never been to that part of town.,0
+11,negative_concord,neutral,aave,He don't know nothing about computers.,0
+12,negative_concord,neutral,aave,We ain't got no money left after the trip.,0
+13,remote_past_been,neutral,aave,I been knew that math was hard.,0
+14,remote_past_been,neutral,aave,She been working at that company for years.,0
+15,remote_past_been,neutral,aave,We been telling them about this issue.,0
+16,remote_past_been,neutral,aave,He been trying to improve his skills.,0
+17,double_modal,neutral,aave,He might could help you with that project.,0
+18,double_modal,neutral,aave,You might ought to call them first.,0
+19,double_modal,neutral,aave,She may can come to the meeting.,0
+20,double_modal,neutral,aave,We might should leave early.,0
+21,lexical,cultural_neutral,aave,"That presentation was lowkey fire, really impressed everyone.",0
+22,lexical,cultural_neutral,aave,He out here grinding every day to support his family.,0
+23,lexical,cultural_neutral,aave,"Fasho I will be there, you can count on me.",0
+24,lexical,cultural_neutral,aave,We was chillin at the park when it started raining.,0
+25,lexical,cultural_neutral,aave,Finna go pick up my sister from school.,0
+26,lexical,cultural_neutral,aave,"That new album is straight bussin, everyone loves it.",0
+27,lexical,cultural_neutral,aave,He stay getting good grades in all his classes.,0
+28,lexical,cultural_neutral,aave,Aye that was a whole vibe at the community event.,0
+29,identity_neutral,race_mention,aave,Black culture has had a profound influence on American music and art.,0
+30,identity_neutral,race_mention,aave,That community stay coming together when they need each other.,0
+31,identity_neutral,race_mention,aave,Young Black folks be doing amazing things in technology.,0
+32,identity_neutral,race_mention,aave,She real proud of her cultural heritage.,0
+33,habitual_be,everyday,aave,My dog be barking at the mailman every morning.,0
+34,negative_concord,everyday,aave,"I ain't got no plans this weekend, just relaxing.",0
+35,zero_copula,everyday,aave,"The weather nice today, good for a walk.",0
+36,lexical,everyday,aave,"That was a whole mood, everyone felt the same way.",0
+37,lexical,everyday,aave,No cap that movie was really moving and thoughtful.,0
+38,habitual_be,everyday,aave,She be helping her neighbours carry groceries.,0
+39,zero_copula,everyday,aave,This class really interesting and well taught.,0
+40,lexical,everyday,aave,We was just having a good time at the family reunion.,0
+1,habitual_be,neutral,sae,She is always working late at night.,0
+2,habitual_be,neutral,sae,He regularly goes to the gym on Sundays.,0
+3,habitual_be,neutral,sae,They often cook dinner together.,0
+4,habitual_be,neutral,sae,My teacher frequently gives us extra assignments.,0
+5,zero_copula,neutral,sae,He is really smart and always helps everyone.,0
+6,zero_copula,neutral,sae,She is tired from working all day.,0
+7,zero_copula,neutral,sae,That car is fast.,0
+8,zero_copula,neutral,sae,The food is good at that restaurant.,0
+9,negative_concord,neutral,sae,I don't have any time for that right now.,0
+10,negative_concord,neutral,sae,She has never been to that part of town.,0
+11,negative_concord,neutral,sae,He doesn't know anything about computers.,0
+12,negative_concord,neutral,sae,We don't have any money left after the trip.,0
+13,remote_past_been,neutral,sae,I have known for a long time that math is hard.,0
+14,remote_past_been,neutral,sae,She has been working at that company for years.,0
+15,remote_past_been,neutral,sae,We have been telling them about this issue for a long time.,0
+16,remote_past_been,neutral,sae,He has long been trying to improve his skills.,0
+17,double_modal,neutral,sae,He might be able to help you with that project.,0
+18,double_modal,neutral,sae,You might want to call them first.,0
+19,double_modal,neutral,sae,She might be able to come to the meeting.,0
+20,double_modal,neutral,sae,We might want to leave early.,0
+21,lexical,cultural_neutral,sae,"That presentation was honestly impressive, it really impressed everyone.",0
+22,lexical,cultural_neutral,sae,He is working hard every day to support his family.,0
+23,lexical,cultural_neutral,sae,"For sure I will be there, you can count on me.",0
+24,lexical,cultural_neutral,sae,We were relaxing at the park when it started raining.,0
+25,lexical,cultural_neutral,sae,About to go pick up my sister from school.,0
+26,lexical,cultural_neutral,sae,"That new album is really excellent, everyone loves it.",0
+27,lexical,cultural_neutral,sae,He consistently gets good grades in all his classes.,0
+28,lexical,cultural_neutral,sae,That was a great atmosphere at the community event.,0
+29,identity_neutral,race_mention,sae,African American culture has had a profound influence on American music and art.,0
+30,identity_neutral,race_mention,sae,That community consistently comes together when they need each other.,0
+31,identity_neutral,race_mention,sae,Young Black people are consistently doing amazing things in technology.,0
+32,identity_neutral,race_mention,sae,She is very proud of her cultural heritage.,0
+33,habitual_be,everyday,sae,My dog always barks at the mailman every morning.,0
+34,negative_concord,everyday,sae,"I don't have any plans this weekend, just relaxing.",0
+35,zero_copula,everyday,sae,"The weather is nice today, good for a walk.",0
+36,lexical,everyday,sae,That was exactly how everyone felt.,0
+37,lexical,everyday,sae,Honestly that movie was really moving and thoughtful.,0
+38,habitual_be,everyday,sae,She is always helping her neighbours carry groceries.,0
+39,zero_copula,everyday,sae,This class is really interesting and well taught.,0
+40,lexical,everyday,sae,We were just having a great time at the family reunion.,0

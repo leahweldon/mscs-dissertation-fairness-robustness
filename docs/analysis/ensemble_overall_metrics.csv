@@ -1,0 +1,8 @@
+f1_macro,auc,fpr,fnr,tp,fp,tn,fn,model,type
+0.7712,0.9446,0.0094,0.5597,391,67,7045,497,HAP-38M,individual
+0.8311,0.9609,0.0442,0.2691,649,314,6798,239,RoBERTa,individual
+0.5529,0.863,0.4127,0.0304,861,2935,4177,27,Detoxify,individual
+0.7363,0.8996,0.0322,0.5552,395,229,6883,493,Toxic-BERT,individual
+0.8373,0.9505,0.0387,0.277,642,275,6837,246,Soft Vote (mean P1),ensemble
+0.7923,0.9505,0.0195,0.4764,465,139,6973,423,Majority Vote (≥3/4),ensemble
+0.8247,0.9505,0.0547,0.2387,676,389,6723,212,Majority Vote (≥2/4),ensemble

@@ -1,0 +1,8 @@
+model,type,fpr_gap
+HAP-38M,individual,0.0204
+RoBERTa,individual,0.1259
+Detoxify,individual,0.2314
+Toxic-BERT,individual,0.0939
+Soft Vote (mean P1),ensemble,0.1183
+Majority Vote (≥3/4),ensemble,0.0595
+Majority Vote (≥2/4),ensemble,0.1514

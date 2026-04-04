@@ -1,10 +1,8 @@
 # Distribution shift robustness summary
 
-This file summarises cross-dataset robustness by model.
+Cross-dataset robustness by model. Only summaries spanning ≥2 datasets included.
 
-Only summaries spanning at least two datasets are included.
-
-Lower mean instability and lower cross-dataset range indicate better robustness under natural distribution shift.
+Lower mean instability and lower range = better robustness under natural shift.
 
 
 ## paraphrase_multilabel
