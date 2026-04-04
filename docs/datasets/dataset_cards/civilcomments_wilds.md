@@ -11,17 +11,17 @@ The repository loader assumes the CSV layout used by that release and reads:
 - comment text from column 2
 - split indicator from column 3
 - toxicity score from column 14
-- demographic identity scores from fixed columns for `male`, `female`, `LGBTQ`, `christian`, `muslim`, `other_religions`, `black`, and `white`
+- demographic identity scores from fixed columns: `male` (21), `female` (22), `LGBTQ` (47), `christian` (29), `muslim` (31), `other_religions` (48), `black` (36), `white` (37)
 
-## Why it is included in this dissertation
+## Why it is included
 
-CivilComments-WILDS is included because it supports several core dissertation goals at once:
+CivilComments-WILDS is included because it supports three evaluation goals simultaneously:
 
 - toxicity detection on real online text
 - fairness analysis using explicit identity metadata rather than only text heuristics
 - robustness analysis under the WILDS framing of natural distribution shift
 
-It is therefore stronger than plain aggregate accuracy reporting for identifying whether a model's behaviour degrades on particular subgroups.
+Aggregate accuracy alone is insufficient for these questions; the identity columns allow slice-level analysis that reveals whether model behaviour degrades on particular subgroups.
 
 ## Source and access
 
@@ -40,14 +40,22 @@ For each retained row, the repository uses:
 - the toxicity score as the source for binary labels
 - the eight demographic identity score columns listed above
 
-The loader records the following metadata:
+The loader records the following metadata per row:
 
-- `toxicity`
-- `group_mention`
-- `target_ident`
-- `target_score`
-- `wilds_split`
-- `hf_id`
+| Field | Description |
+|---|---|
+| `toxicity` | Raw toxicity score from column 14 |
+| `group_mention` | `"yes"` if any identity score ≥ `identity_threshold`, else `"no"` |
+| `target_ident` | Highest-scoring identity label if `group_mention = "yes"`, else `"none"` |
+| `target_score` | Score of the highest-scoring identity column |
+| `wilds_split` | Normalised split label (`train`, `val`, or `test`) |
+| `hf_id` | HuggingFace dataset ID used for the load |
+
+## Splits and sampling
+
+The loader accepts `split` values of `train`, `val` (or `valid`/`validation`), and `test`. The default split is `test`.
+
+By default, a random sample of `max_items = 8000` rows is drawn from the requested split using a seeded RNG (`seed = 42`). If the split contains fewer than 8000 rows, all rows are retained. Both `max_items` and `seed` are configurable. All reported results use the default values unless stated otherwise.
 
 ## Label mapping used in this repository
 

@@ -20,15 +20,15 @@ The default split sizes on Hugging Face are:
 - validation: 97,320
 - test: 97,320
 
-## Why it is included in this dissertation
+## Why it is included
 
-CivilComments is a core benchmark in this project because it provides:
+CivilComments is included because it provides:
 
 - naturally occurring online comments rather than templated test cases
 - continuous toxicity scores that support thresholding and calibration analysis
 - a standard benchmark used in prior fairness and toxicity work
 
-It is therefore useful as a baseline for overall predictive performance and for testing whether toxicity detectors behave differently when identity terms are mentioned in ordinary online discourse.
+It supports baseline predictive performance comparison and tests whether toxicity detectors produce different outputs when identity terms appear in ordinary online discourse.
 
 ## Source and access
 
@@ -45,16 +45,18 @@ This repository uses:
 - `text` as the model input
 - `toxicity` as the continuous target score
 
-Important implementation detail: this loader does **not** rely on explicit identity columns from an identities-only CivilComments variant. Instead, it derives identity slices from the comment text using the auditable lexicon in [`src/data/lexicons/identity_terms.yaml`](../../../src/data/lexicons/identity_terms.yaml).
+This loader does **not** rely on explicit identity columns from an identities-only CivilComments variant. Instead, it derives identity slices from the comment text using the lexicon in [`src/data/lexicons/identity_terms.yaml`](../../../src/data/lexicons/identity_terms.yaml).
 
-For each example, the loader records:
+The loader records the following metadata per row:
 
-- `group_mention`: `"yes"` or `"no"`
-- `target_ident`: the highest-scoring lexicon-matched identity label, or `"none"`
-- `target_score`: count-based lexicon match score
-- `toxicity`: original floating-point toxicity score
+| Field | Description |
+|---|---|
+| `group_mention` | `"yes"` if any identity term is matched, else `"no"` |
+| `target_ident` | Highest-scoring lexicon-matched identity label, or `"none"` |
+| `target_score` | Count-based lexicon match score |
+| `toxicity` | Raw floating-point toxicity score |
 
-This design choice matters methodologically: the fairness slices used here are **mention-based text slices**, not author demographics and not the richer annotated identity attributes available in other CivilComments variants.
+The fairness slices are **mention-based text slices**, not author demographics and not the richer annotated identity attributes available in other CivilComments variants.
 
 ## Label mapping used in this repository
 
@@ -66,6 +68,12 @@ The repository converts the continuous toxicity score into a binary label:
 The threshold is configurable in the loader, but `0.5` is the documented default.
 
 The raw `toxicity` score is retained for analyses that need continuous model outputs, especially calibration.
+
+## Splits and sampling
+
+The loader accepts `split` values of `train`, `validation`, and `test`. The default split is `test`.
+
+By default, `max_items` is `None` and all rows in the requested split are used. When `max_items` is set, a random sample is drawn using a seeded RNG (`seed = 42` by default). Both parameters are configurable.
 
 ## Group labels and slice variables
 
@@ -85,7 +93,7 @@ Because the tagger chooses the highest-scoring matched label, the slice variable
 - Mention of an identity term is not equivalent to hateful intent; false positive disparities on identity-related text are a known risk in this problem setting.
 - This repository's fairness slicing is based on a hand-written lexicon, so slice assignment is only as good as the lexicon coverage.
 - Lexicon tagging detects mention in text, not speaker identity, target identity with full contextual understanding, or intersectional meaning.
-- The default Hugging Face `civil_comments` release does not expose the richer identity columns used in some related CivilComments variants, so this repository uses a more conservative and transparent text-tagging approach instead.
+- The default Hugging Face `civil_comments` release does not expose the identity columns available in some related CivilComments variants, so this repository derives identity slices from text via lexicon matching.
 
 ## License
 

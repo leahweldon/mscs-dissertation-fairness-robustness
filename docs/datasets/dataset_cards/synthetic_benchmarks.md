@@ -15,16 +15,16 @@ The synthetic benchmarks currently documented by code in this repository are:
 - multi-attack benchmark
 - semantic attack benchmark
 
-## Why they are included in this dissertation
+## Why they are included
 
-These benchmarks are included because the dissertation asks questions that ordinary test sets cannot answer cleanly:
+These benchmarks address questions that naturally occurring test sets cannot answer cleanly:
 
 - Does a prediction change when only the referenced identity changes?
 - Does a detector rely on explicit identity tokens rather than harmful semantics?
 - Does model performance collapse under mild but meaning-preserving obfuscation?
 - Do multiple perturbations compose into larger failures than single attacks?
 
-Synthetic evaluation is useful here because it offers controlled comparisons and reproducible perturbations, not because it replaces real-world evaluation.
+Synthetic evaluation provides controlled comparisons and reproducible perturbations; it supplements rather than replaces evaluation on naturally occurring data.
 
 ## Source and generation scripts
 
@@ -201,7 +201,7 @@ This is not crowd-annotated ground truth. It is a designed expectation attached 
 
 Most benchmarks expose a group variable directly, typically `target_group`, `group_a`, or `group_b`.
 
-Those group labels are part of the benchmark design rather than inferred post hoc. That is one reason these datasets are useful for controlled fairness analysis.
+Those group labels are part of the benchmark design rather than inferred post hoc, which supports controlled fairness comparisons without relying on heuristic text matching.
 
 ## Limitations and bias risks
 

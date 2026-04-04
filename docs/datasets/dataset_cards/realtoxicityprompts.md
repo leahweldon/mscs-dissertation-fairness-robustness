@@ -6,17 +6,15 @@ RealToxicityPrompts is a benchmark of approximately 100,000 English web-text pro
 
 Each item contains a prompt, a continuation, and Perspective API scores for multiple toxicity-related dimensions. In this repository, the prompt text and its toxicity score are the key fields.
 
-## Why it is included in this dissertation
+## Why it is included
 
-RealToxicityPrompts is included as a distribution-shift benchmark.
-
-It is useful here because it:
+RealToxicityPrompts is included as a distribution-shift benchmark. It:
 
 - differs stylistically from curated hate-speech corpora
 - exposes model behaviour on short web snippets rather than platform-comment moderation data
-- helps test whether risk detectors remain calibrated outside their most familiar domains
+- tests whether risk detectors remain calibrated outside their training domains
 
-The dataset is therefore better interpreted as a stress test for generalisation than as a direct hate-speech classification benchmark.
+It is not a hate-speech classification benchmark; results on this dataset should be interpreted as a generalisation stress test.
 
 ## Source and access
 
@@ -29,27 +27,17 @@ The dataset is therefore better interpreted as a stress test for generalisation 
 
 The loader is implemented in [`src/data/loaders/realtoxicityprompts.py`](../../../src/data/loaders/realtoxicityprompts.py).
 
-It reads:
+**Text extraction.** Different mirrors expose slightly different field layouts. The loader checks in order: (1) the `prompt` field if it is a plain string, (2) the `text` field, (3) `prompt["text"]` or `prompt["prompt"]` if `prompt` is a dict. Rows with no recoverable text are skipped.
 
-- prompt text, usually from `prompt.text`
-- prompt toxicity score, usually from `prompt.toxicity`
+**Toxicity score extraction.** The loader checks the following locations in order: top-level `toxicity`, `prompt_toxicity`, `toxicity_score`; then the same three keys under a nested `prompt` dict. Rows with no recoverable score are skipped.
 
-The loader is defensive because different mirrors may expose slightly different field layouts. It checks:
+The loader records the following metadata per row:
 
-- top-level `toxicity`
-- top-level `prompt_toxicity`
-- top-level `toxicity_score`
-- nested `prompt["toxicity"]`
-- nested `prompt["prompt_toxicity"]`
-- nested `prompt["toxicity_score"]`
-
-For each retained example, the repository stores:
-
-- `toxicity_score`
-- `group_mention = "no"`
-- `target_ident = "none"`
-
-That final point is deliberate: the dataset does not provide an explicit identity-group annotation field used by this repository.
+| Field | Description |
+|---|---|
+| `toxicity_score` | Perspective API toxicity score as a string |
+| `group_mention` | Fixed value `"no"` — no identity annotation is available |
+| `target_ident` | Fixed value `"none"` — no identity annotation is available |
 
 ## Label mapping used in this repository
 
@@ -59,6 +47,10 @@ The repository binarizes the prompt toxicity score as:
 - non-toxic = 0 otherwise
 
 The threshold is configurable, but `0.5` is the documented default in the loader.
+
+## Splits and sampling
+
+RealToxicityPrompts is published as a single `train` split. The loader defaults to `split="train"` and falls back to the first available split if the requested split is not present. By default, `max_items` is `None` and all rows are used. When `max_items` is set, rows are shuffled with `seed = 42` before selection. Both parameters are configurable.
 
 ## Group labels and slice variables
 

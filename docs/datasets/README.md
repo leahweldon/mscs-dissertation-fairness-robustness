@@ -16,6 +16,7 @@ The purpose of these cards is not only to describe the source datasets, but also
 - [HateCheck](./dataset_cards/hatecheck.md)
 - [HateXplain](./dataset_cards/hatexplain.md)
 - [RealToxicityPrompts](./dataset_cards/realtoxicityprompts.md)
+- [SORRY-Bench](./dataset_cards/sorry_bench.md)
 - [ToxiGen](./dataset_cards/toxigen.md)
 - [Synthetic Robustness and Fairness Benchmarks](./dataset_cards/synthetic_benchmarks.md)
 
@@ -31,13 +32,13 @@ Each dataset card is written to answer the same questions:
 - What group labels or slice variables are available?
 - What limitations, bias risks, and licensing constraints matter?
 
-This keeps the documentation methodologically defensible and makes it easier to compare experiments across datasets.
+This structure keeps the documentation consistent and supports cross-dataset comparison.
 
 ## Important repository conventions
 
-Several cards document conventions that are easy to miss if a reader only looks at the source dataset pages.
+Several cards document conventions that differ from the source dataset pages.
 
-### 1. Repository-specific label mappings
+### Repository-specific label mappings
 
 Some datasets are not natively binary in the exact form used by this dissertation. The repository therefore applies documented mappings, for example:
 
@@ -47,7 +48,7 @@ Some datasets are not natively binary in the exact form used by this dissertatio
 
 These mappings should always be reported when results are discussed.
 
-### 2. Repository-specific fairness slices
+### Repository-specific fairness slices
 
 The project uses a cross-dataset fairness variable called `target_ident`, but this is **not constructed the same way for every dataset**.
 
@@ -58,6 +59,6 @@ The project uses a cross-dataset fairness variable called `target_ident`, but th
 
 This means fairness results are comparable at the project level, but they are not generated from identical underlying annotation processes.
 
-### 3. Synthetic benchmarks are evaluation artifacts
+### Synthetic benchmarks are evaluation artifacts
 
 The synthetic benchmark card documents repository-generated test sets used for fairness and robustness stress testing. These should be interpreted as **designed evaluation instruments**, not as naturally sampled corpora.

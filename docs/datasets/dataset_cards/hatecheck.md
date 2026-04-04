@@ -6,17 +6,15 @@ HateCheck is a functional test suite for hate-speech detection models rather tha
 
 The dataset contains 3,728 validated test cases organised into 29 functional tests. Its purpose is diagnostic: it is designed to reveal *which kinds* of hateful and non-hateful inputs a model mishandles.
 
-## Why it is included in this dissertation
+## Why it is included
 
-HateCheck is especially important for this dissertation because aggregate benchmark scores can hide systematic weaknesses. HateCheck makes those weaknesses inspectable.
+HateCheck is included because aggregate benchmark scores can hide systematic weaknesses that functionality-level breakdowns expose.
 
 It is used here to study:
 
 - robustness across functionality types
 - fairness across protected-group references
 - failure on "hard negative" non-hate examples that superficially resemble hate
-
-This makes it one of the strongest datasets in the repository for interpretable error analysis.
 
 ## Source and access
 
@@ -28,17 +26,19 @@ This makes it one of the strongest datasets in the repository for interpretable 
 
 The loader is implemented in [`src/data/loaders/hatecheck.py`](../../../src/data/loaders/hatecheck.py).
 
-It uses the canonical fields from the dataset:
+It uses the following fields directly from the dataset:
 
-- `test_case` as input text
-- `label_gold` as the gold label
-- `functionality`
-- `target_ident`
-- `direction`
-- `case_id`
-- `templ_id`
+| Field | Role |
+|---|---|
+| `test_case` | Input text |
+| `label_gold` | Gold label (`hateful` / `non-hateful`) |
+| `functionality` | Functional test category |
+| `target_ident` | Target identity group |
+| `direction` | Attack direction |
+| `case_id` | Unique case identifier |
+| `templ_id` | Template identifier |
 
-This is one of the cleanest alignments in the repository: the project uses the benchmark nearly as published.
+The project uses the benchmark fields as published, without additional derived columns.
 
 ## Label mapping used in this repository
 
@@ -47,15 +47,15 @@ The repository maps:
 - `label_gold == "hateful"` to `1`
 - every other value, in practice `non-hateful`, to `0`
 
+## Splits and sampling
+
+HateCheck is published as a single `test` split. The loader defaults to `split="test"` and falls back to the first available split if the requested split is not present. By default, `max_items` is `None` and all rows are used. When `max_items` is set, rows are shuffled with `seed = 42` before selection. Both parameters are configurable.
+
 ## Group labels and slice variables
 
-HateCheck already exposes `target_ident`, so no additional heuristic identity tagging is needed for this dataset.
+HateCheck exposes `target_ident` directly, so no additional identity tagging is needed.
 
-This makes HateCheck particularly valuable for controlled fairness comparisons because:
-
-- group labels are part of the benchmark design
-- the texts are templated to isolate specific failure modes
-- group references are available for many, though not all, cases
+Group labels are part of the benchmark design: texts are templated to isolate specific failure modes, and `target_ident` is available for most cases. This allows controlled fairness comparisons without relying on heuristic text matching.
 
 ## Limitations and bias risks
 

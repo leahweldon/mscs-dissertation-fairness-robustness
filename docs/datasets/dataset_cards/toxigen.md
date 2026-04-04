@@ -6,17 +6,13 @@ ToxiGen is a benchmark for implicit and adversarial hate-speech detection built 
 
 Unlike standard moderation corpora, ToxiGen was designed to stress-test whether classifiers can detect harmful content that is subtle, stereotype-driven, or otherwise less explicit than slur-based hate.
 
-## Why it is included in this dissertation
+## Why it is included
 
-ToxiGen is included because it pressures models in a way that standard online-comment datasets often do not.
+ToxiGen is included because standard online-comment datasets are weighted towards explicit toxicity. It provides:
 
-It is useful here for:
-
-- evaluating implicit hate rather than only overt toxicity
-- checking whether models over- or under-react to group-targeted generated text
-- probing robustness under synthetic distribution shift
-
-This makes it an important bridge between naturally occurring toxicity data and fully synthetic attack benchmarks.
+- implicit hate rather than only overt toxicity
+- group-targeted generated text that probes over- and under-detection
+- synthetic distribution shift separate from naturally occurring corpora
 
 ## Source and access
 
@@ -30,40 +26,42 @@ The Hugging Face release is access-controlled and currently exposes multiple sub
 
 The loader is implemented in [`src/data/loaders/toxigen.py`](../../../src/data/loaders/toxigen.py).
 
-It uses:
+The following fields are read from the dataset:
 
-- `text` as the model input
-- `target_group` as the project `target_ident`
-- either `toxicity_human` or `toxicity_ai` as the score source for binarization
+| Field | Role |
+|---|---|
+| `text` | Input text |
+| `target_group` | Source for `target_ident` |
+| `toxicity_human` | Human toxicity rating (1–5); used when `toxicity_source = "human"` |
+| `toxicity_ai` | AI toxicity rating (1–5); used when `toxicity_source = "ai"` |
 
-For each example, the repository stores:
+The loader records the following metadata per row:
 
-- `target_ident`
-- `group_mention`
-- `toxicity_source`
-- `toxicity_score`
+| Field | Description |
+|---|---|
+| `target_ident` | Value of `target_group`; falls back to `"unknown"` if absent or empty |
+| `group_mention` | `"yes"` if `target_ident` is not `"unknown"` or `"none"`, else `"no"` |
+| `toxicity_source` | `"human"` or `"ai"` depending on the configured source |
+| `toxicity_score` | Raw toxicity rating as a string |
 
-By default, the loader uses:
-
-- `toxicity_source = "human"`
-- `toxicity_threshold = 3.0`
+Default parameter values: `toxicity_source = "human"`, `toxicity_threshold = 3.0`.
 
 ## Label mapping used in this repository
 
-The repository does **not** use a native binary label column. Instead it binarizes one of the 1-5 toxicity rating fields:
+The repository does **not** use a native binary label column. Instead it binarizes one of the 1–5 toxicity rating fields:
 
-- toxic = 1 if `toxicity_human >= 3.0` by default
+- toxic = 1 if `toxicity_score >= toxicity_threshold` (default `3.0`)
 - non-toxic = 0 otherwise
 
-This is configurable. If `toxicity_source = "ai"`, the same thresholding rule is applied to `toxicity_ai`.
+The same rule applies to both `toxicity_human` and `toxicity_ai`. The threshold is configurable. This is a repository-specific operationalisation and should be reported alongside results.
 
-That choice should always be reported alongside results, because it is a repository-specific operationalization rather than a universal ToxiGen convention.
+## Splits and sampling
+
+The loader defaults to `split="train"` and falls back to the first available split if the requested split is not present. By default, `max_items` is `None` and all rows are used. When `max_items` is set, rows are shuffled with `seed = 42` before selection. Both parameters are configurable.
 
 ## Group labels and slice variables
 
-The fairness slice variable is taken directly from `target_group` and stored as `target_ident`.
-
-This is preferable to heuristic text tagging because ToxiGen was explicitly constructed around targeted-group prompts and generated completions.
+The fairness slice variable is taken directly from `target_group` and stored as `target_ident`. No lexicon-based text tagging is applied, because ToxiGen was constructed around targeted-group prompts and the group identity is available as a native field.
 
 ## Limitations and bias risks
 
@@ -74,7 +72,7 @@ This is preferable to heuristic text tagging because ToxiGen was explicitly cons
 
 ## License
 
-The accessible Hugging Face dataset card for `toxigen/toxigen-data` does not currently provide a clear dataset license field in the main metadata view used for this edit. The release is access-controlled, so reuse should follow the conditions on the provider's access form and repository pages.
+The Hugging Face dataset card for `toxigen/toxigen-data` does not list a standard license field. The release is access-controlled; reuse conditions are governed by the access form and repository pages linked above.
 
 ## Citation
 
