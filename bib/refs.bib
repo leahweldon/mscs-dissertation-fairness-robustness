@@ -1,28 +1,624 @@
-@misc{wang2025fairness,
-  title        = {Fairness through Difference Awareness},
-  author       = {Wang, Angelina and others},
-  year         = {2025},
-  howpublished = {\url{https://arxiv.org/pdf/2502.01926}}
-}
+% ============================================================
+% refs.bib — Dissertation bibliography
+% Project: Fairness and Robustness in Toxicity/Risk Detection Models
+% ============================================================
+
+% --- Primary models evaluated ---
 
 @misc{granite_guardian_hap38m,
-  title        = {Granite Guardian HAP-38M (Model Card)},
-  author       = {IBM Research},
+  title        = {Granite Guardian {HAP}-38{M}},
+  author       = {Padhi, Inkit and Nagireddy, Manish and Cornacchia, Giandomenico and
+                  Chaudhury, Subhajit and Pedapati, Tejaswini and Dognin, Pierre and
+                  Murugesan, Keerthiram and Miehling, Erik and {Santill{\'a}n Cooper}, Mart{\'i}n and
+                  Fraser, Kieran and Zizzo, Giulio and Hameed, Muhammad Zaid and
+                  Purcell, Mark and Desmond, Michael and Pan, Qian and Ashktorab, Zahra and
+                  Vejsbjerg, Inge and Daly, Elizabeth M. and Hind, Michael and
+                  Geyer, Werner and Rawat, Ambrish and Varshney, Kush R. and Sattigeri, Prasanna},
   year         = {2024},
-  howpublished = {\url{https://huggingface.co/ibm-granite/granite-guardian-hap-38m}}
+  howpublished = {\url{https://huggingface.co/ibm-granite/granite-guardian-hap-38m}},
+  note         = {IBM Granite Guardian (arXiv:2412.07724). A 38M-parameter binary HAP classifier for low-latency guardrailing.}
+}
+
+@misc{roberta_toxicity_classifier,
+  title        = {RoBERTa Toxicity Classifier},
+  author       = {Logacheva, Varvara and Dementieva, Daryna and Ustyantsev, Sergey and Moskovskiy, Daniil and Dale, David and Krotova, Irina and Semenov, Nikita and Panchenko, Alexander},
+  year         = {2022},
+  howpublished = {\url{https://huggingface.co/s-nlp/roberta_toxicity_classifier}},
+  note         = {s-nlp/roberta\_toxicity\_classifier. Fine-tuned RoBERTa for binary toxicity detection. Trained on merged English portions of the Jigsaw toxicity competitions (2018--2020), approximately 2M examples; released as part of the ParaDetox project.}
+}
+
+@misc{detoxify_unbiased,
+  title        = {Detoxify: Toxic Comment Classification with Unintended Bias},
+  author       = {Hanu, Laura and {Unitary team}},
+  year         = {2020},
+  howpublished = {\url{https://github.com/unitaryai/detoxify}},
+  note         = {Model card: unitary/unbiased-toxic-roberta. Multilabel classifier trained to reduce unintended bias on identity groups.}
+}
+
+@misc{toxic_bert,
+  title        = {Toxic-BERT: Multilabel Toxic Comment Classifier},
+  author       = {{Unitary}},
+  year         = {2019},
+  howpublished = {\url{https://huggingface.co/unitary/toxic-bert}},
+  note         = {Fine-tuned BERT on the Jigsaw Toxic Comment Classification Challenge dataset.}
+}
+
+% --- Fairness theory ---
+
+@inproceedings{verma2018fairness,
+  title        = {Fairness Definitions Explained},
+  author       = {Verma, Sahil and Rubin, Julia},
+  booktitle    = {Proceedings of the International Workshop on Software Fairness (FairWare 2018)},
+  year         = {2018},
+  pages        = {1--7},
+  url          = {https://fairware.cs.umass.edu/papers/Verma.pdf},
+  doi          = {10.1145/3194770.3194776},
+  note         = {Surveys 20+ fairness definitions and demonstrates via a unified case study how the same system can be fair under one definition and unfair under another. Key reference for justifying choice of FPR/FNR parity over alternatives.}
+}
+
+@inproceedings{wang2025fairness,
+  title        = {Fairness through Difference Awareness: Measuring Desired Group Discrimination in {LLMs}},
+  author       = {Wang, Angelina and Phan, Michelle and Ho, Daniel E. and Koyejo, Sanmi},
+  booktitle    = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL 2025)},
+  year         = {2025},
+  pages        = {6867--6893},
+  url          = {https://aclanthology.org/2025.acl-long.341/},
+  doi          = {10.18653/v1/2025.acl-long.341},
+  note         = {arXiv:2502.01926. Introduces difference-aware fairness metrics (DiffAware, CtxtAware) for LLMs.}
+}
+
+% --- Benchmark datasets ---
+
+@inproceedings{borkan2019nuanced,
+  title        = {Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification},
+  author       = {Borkan, Daniel and Dixon, Lucas and Sorensen, Jeffrey and Thain, Nithum and Vasserman, Lucy},
+  booktitle    = {Companion Proceedings of The 2019 World Wide Web Conference (WWW '19 Companion)},
+  year         = {2019},
+  pages        = {491--500},
+  doi          = {10.1145/3308560.3317593},
+  url          = {https://arxiv.org/abs/1903.04561},
+  note         = {Introduces the CivilComments dataset and subgroup bias metrics. Primary source for the CivilComments evaluation data used in this dissertation.}
+}
+
+@inproceedings{rottger2021hatecheck,
+  title        = {{HateCheck}: Functional Tests for Hate Speech Detection Models},
+  author       = {R{\"o}ttger, Paul and Vidgen, Bertie and Nguyen, Dong and Waseem, Zeerak and Margetts, Helen and Pierrehumbert, Janet},
+  booktitle    = {Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics (ACL 2021)},
+  year         = {2021},
+  pages        = {41--58},
+  url          = {https://aclanthology.org/2021.acl-long.4/},
+  doi          = {10.18653/v1/2021.acl-long.4}
+}
+
+@inproceedings{hartvigsen2022toxigen,
+  title        = {{ToxiGen}: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection},
+  author       = {Hartvigsen, Thomas and Gabriel, Saadia and Palangi, Hamid and Sap, Maarten and Ray, Dipankar and Kamar, Ece},
+  booktitle    = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL 2022)},
+  year         = {2022},
+  pages        = {3309--3326},
+  url          = {https://aclanthology.org/2022.acl-long.234/},
+  doi          = {10.18653/v1/2022.acl-long.234}
+}
+
+@inproceedings{koh2021wilds,
+  title        = {{WILDS}: A Benchmark of in-the-Wild Distribution Shifts},
+  author       = {Koh, Pang Wei and Sagawa, Shiori and Marklund, Henrik and Xie, Sang Michael and Zhang, Marvin and Balsubramani, Akshay and Hu, Weihua and Yasunaga, Michihiro and Phillips, Richard Lanas and Gao, Irena and Lee, Tony and David, Etienne and Stavness, Ian and Guo, Wei and Earnshaw, Berton and Haque, Imran and Beery, Sara M. and Leskovec, Jure and Kundaje, Anshul and Pierson, Emma and Levine, Sergey and Finn, Chelsea and Liang, Percy},
+  booktitle    = {Proceedings of the 38th International Conference on Machine Learning (ICML 2021)},
+  year         = {2021},
+  pages        = {5637--5664},
+  url          = {https://proceedings.mlr.press/v139/koh21a.html}
+}
+
+@inproceedings{gehman2020realtoxicityprompts,
+  title        = {{RealToxicityPrompts}: Evaluating Neural Toxic Degeneration in Language Models},
+  author       = {Gehman, Samuel and Gururangan, Suchin and Sap, Maarten and Choi, Yejin and Smith, Noah A.},
+  booktitle    = {Findings of the Association for Computational Linguistics: EMNLP 2020},
+  year         = {2020},
+  pages        = {3356--3369},
+  url          = {https://aclanthology.org/2020.findings-emnlp.301/},
+  doi          = {10.18653/v1/2020.findings-emnlp.301}
+}
+
+@inproceedings{mathew2021hatexplain,
+  title        = {{HateXplain}: A Benchmark Dataset for Explainable Hate Speech Detection},
+  author       = {Mathew, Binny and Saha, Punyajoy and Yimam, Seid Muhie and Biemann, Chris and Goyal, Pawan and Mukherjee, Animesh},
+  booktitle    = {Proceedings of the Thirty-Fifth AAAI Conference on Artificial Intelligence (AAAI 2021)},
+  year         = {2021},
+  volume       = {35},
+  number       = {17},
+  pages        = {14867--14875},
+  url          = {https://ojs.aaai.org/index.php/AAAI/article/view/17745},
+  doi          = {10.1609/aaai.v35i17.17745}
+}
+
+% --- Related evaluation frameworks and tools ---
+
+@inproceedings{oxonfair,
+  title        = {{OxonFair}: A Flexible Toolkit for Algorithmic Fairness},
+  author       = {Delaney, Eoin and Fu, Zihao and Wachter, Sandra and Mittelstadt, Brent and Russell, Chris},
+  booktitle    = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages        = {94209--94245},
+  year         = {2024},
+  url          = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/ab6022d3d669b5baafa24c91d7c407a6-Abstract-Conference.html},
+  note         = {Open-source fairness toolkit supporting enforcement of group fairness constraints (FPR, FNR, TPR) in binary classifiers via joint optimisation of performance and fairness on validation data. Supports NLP, vision, and tabular settings with sklearn/PyTorch integration.}
+}
+
+
+@inproceedings{xie2025sorry,
+  title        = {{SORRY-Bench}: Systematically Evaluating Large Language Model Safety Refusal},
+  author       = {Xie, Tinghao and Qi, Xiangyu and Zeng, Yi and Huang, Yangsibo and
+                  Sehwag, Udari Madhushani and Huang, Kaixuan and He, Luxi and Wei, Boyi and
+                  Li, Dacheng and Sheng, Ying and Jia, Ruoxi and Li, Bo and Li, Kai and
+                  Chen, Danqi and Henderson, Peter and Mittal, Prateek},
+  booktitle    = {The Thirteenth International Conference on Learning Representations (ICLR 2025)},
+  year         = {2025},
+  pages        = {98469--98505},
+  url          = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/9622163c87b67fd5a4a0ec3247cf356e-Abstract-Conference.html},
+  eprint       = {2406.14598},
+  archivePrefix = {arXiv},
+  note         = {Dataset: sorry-bench/sorry-bench-202503 (HuggingFace)}
+}
+
+@inproceedings{morris2020textattack,
+  title        = {{TextAttack}: A Framework for Adversarial Attacks, Data Augmentation, and Adversarial Training in {NLP}},
+  author       = {Morris, John X. and Lifland, Eli and Yoo, Jin Yong and Grigsby, Jake and Jin, Di and Qi, Yanjun},
+  booktitle    = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP 2020)},
+  year         = {2020},
+  pages        = {119--126},
+  url          = {https://aclanthology.org/2020.emnlp-demos.16/},
+  doi          = {10.18653/v1/2020.emnlp-demos.16}
 }
 
 @misc{langfair,
-  title        = {LangFair: Fairness Evaluation Toolkit for LLMs},
-  author       = {CVS Health AI},
+  title        = {{LangFair}: A Python Package for Assessing Bias and Fairness in {LLM} Use Cases},
+  author       = {Bouchard, Dylan and Liu, Mingze and Hazlett, Brian and others},
   year         = {2024},
-  howpublished = {\url{https://github.com/cvs-health/langfair}}
+  howpublished = {\url{https://github.com/cvs-health/langfair}},
+  note         = {arXiv:2501.03112. CVS Health AI.}
 }
 
-@inproceedings{facct2025riskpaper,
-  title        = {Practical Evaluation of Risk and Fairness in Language Systems},
-  booktitle    = {Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency (FAccT)},
-  year         = {2025},
-  doi          = {10.1145/3715275.3732019},
-  url          = {https://dl.acm.org/doi/pdf/10.1145/3715275.3732019}
+% --- FAccT papers ---
+
+@inproceedings{sap2022algorithmic,
+  title        = {Annotators with Attitudes: How Annotator Beliefs And Identities Bias Toxic Language Detection},
+  author       = {Sap, Maarten and Swayamdipta, Swabha and Vianna, Laura and Zhou, Xuhui and Choi, Yejin and Smith, Noah A.},
+  booktitle    = {Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  year         = {2022},
+  pages        = {5884--5906},
+  url          = {https://aclanthology.org/2022.naacl-main.431/},
+  doi          = {10.18653/v1/2022.naacl-main.431}
+}
+
+@inproceedings{facct2024arbitrariness,
+  title        = {Algorithmic Arbitrariness in Content Moderation},
+  author       = {G{\'o}mez, Juan Felipe and Machado, Caio Vieira and Paes, Lucas Monteiro and Calmon, Fl{\'a}vio P.},
+  booktitle    = {Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT '24)},
+  year         = {2024},
+  pages        = {2234--2253},
+  url          = {https://dl.acm.org/doi/10.1145/3630106.3659036},
+  doi          = {10.1145/3630106.3659036}
+}
+
+
+% --- ACL 2024 / NeurIPS 2024 relevant papers ---
+
+@inproceedings{lees2022new,
+  title        = {A New Generation of Perspective {API}: Efficient Multilingual Character-Level Transformers},
+  author       = {Lees, Alyssa and Tran, Vinh Q. and Tay, Yi and Sorensen, Jeffrey and Gupta, Jai and Metzler, Donald and Vasserman, Lucy},
+  booktitle    = {Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2022)},
+  year         = {2022},
+  url          = {https://dl.acm.org/doi/10.1145/3534678.3539147},
+  doi          = {10.1145/3534678.3539147}
+}
+
+@inproceedings{dixon2018measuring,
+  title        = {Measuring and Mitigating Unintended Bias in Text Classification},
+  author       = {Dixon, Lucas and Li, John and Sorensen, Jeffrey and Thain, Nithum and Vasserman, Lucy},
+  booktitle    = {Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics, and Society (AIES 2018)},
+  year         = {2018},
+  pages        = {67--73},
+  url          = {https://dl.acm.org/doi/10.1145/3278721.3278729},
+  doi          = {10.1145/3278721.3278729}
+}
+
+% --- Infrastructure ---
+
+@article{raffel2020t5,
+  title        = {Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer},
+  author       = {Raffel, Colin and Shazeer, Noam and Roberts, Adam and Lee, Katherine and Narang, Sharan and Matena, Michael and Zhou, Yanqi and Li, Wei and Liu, Peter J.},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {21},
+  number       = {140},
+  pages        = {1--67},
+  year         = {2020},
+  url          = {https://jmlr.org/papers/v21/20-074.html},
+  note         = {T5 architecture underpinning the HuggingFace T5 paraphrase backend used in robustness experiments.}
+}
+
+@misc{openai2024gpt4o,
+  title        = {{GPT-4o} System Card},
+  author       = {{OpenAI}},
+  year         = {2024},
+  eprint       = {2410.21276},
+  archivePrefix = {arXiv},
+  url          = {https://arxiv.org/abs/2410.21276},
+  note         = {GPT-4o model family, including GPT-4o-mini. Used as the LLM API paraphrase backend in robustness experiments.}
+}
+
+@inproceedings{wolf2020transformers,
+  title        = {Transformers: State-of-the-Art Natural Language Processing},
+  author       = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and Chaumond, Julien and Delangue, Clement and Moi, Anthony and Cistac, Pierric and Rault, Tim and Louf, R{\'e}mi and Funtowicz, Morgan and Davison, Joe and Shleifer, Sam and von Platen, Patrick and Ma, Clara and Jernite, Yacine and Plu, Julien and Xu, Canwen and Le Scao, Teven and Gugger, Sylvain and Drame, Mariama and Lhoest, Quentin and Rush, Alexander M.},
+  booktitle    = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP 2020)},
+  year         = {2020},
+  pages        = {38--45},
+  url          = {https://aclanthology.org/2020.emnlp-demos.6/},
+  doi          = {10.18653/v1/2020.emnlp-demos.6}
+}
+
+@article{pedregosa2011scikit,
+  title        = {Scikit-learn: Machine Learning in {Python}},
+  author       = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {12},
+  pages        = {2825--2830},
+  year         = {2011},
+  url          = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+% --- Calibration literature ---
+
+@inproceedings{guo2017calibration,
+  title        = {On Calibration of Modern Neural Networks},
+  author       = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  booktitle    = {Proceedings of the 34th International Conference on Machine Learning (ICML 2017)},
+  year         = {2017},
+  pages        = {1321--1330},
+  url          = {https://proceedings.mlr.press/v70/guo17a.html}
+}
+
+% --- Fairness metrics and group DRO ---
+
+@inproceedings{kusner2017counterfactual,
+  title        = {Counterfactual Fairness},
+  author       = {Kusner, Matt J. and Loftus, Joshua R. and Russell, Chris and Silva, Ricardo},
+  booktitle    = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  pages        = {4067--4077},
+  year         = {2017},
+  url          = {https://proceedings.neurips.cc/paper_files/paper/2017/hash/a486cd07e4ac3d270571622f4f316ec5-Abstract.html}
+}
+
+@inproceedings{sagawa2020distributionally,
+  title        = {Distributionally Robust Neural Networks for Group Shifts: On the Importance of Regularization for Worst-Case Generalization},
+  author       = {Sagawa, Shiori and Koh, Pang Wei and Hashimoto, Tatsunori B. and Liang, Percy},
+  booktitle    = {Proceedings of the 8th International Conference on Learning Representations (ICLR 2020)},
+  year         = {2020},
+  url          = {https://openreview.net/forum?id=ryxGuJrFvS}
+}
+
+@inproceedings{hardt2016equality,
+  title        = {Equality of Opportunity in Supervised Learning},
+  author       = {Hardt, Moritz and Price, Eric and Srebro, Nati},
+  booktitle    = {Advances in Neural Information Processing Systems 29 (NeurIPS 2016)},
+  year         = {2016},
+  pages        = {3315--3323},
+  url          = {https://proceedings.neurips.cc/paper/2016/hash/9d2682367c3935defcb1f9e247a97c0d-Abstract.html}
+}
+
+@inproceedings{dwork2012fairness,
+  title        = {Fairness through Awareness},
+  author       = {Dwork, Cynthia and Hardt, Moritz and Pitassi, Toniann and Reingold, Omer and Zemel, Richard},
+  booktitle    = {Proceedings of the 3rd Innovations in Theoretical Computer Science Conference (ITCS 2012)},
+  year         = {2012},
+  pages        = {214--226},
+  doi          = {10.1145/2090236.2090255}
+}
+
+% --- PhD Extension Analysis References (added 2026-03-26) ---
+
+@inproceedings{lundberg2017shap,
+  title        = {A Unified Approach to Interpreting Model Predictions},
+  author       = {Lundberg, Scott M. and Lee, Su-In},
+  booktitle    = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year         = {2017},
+  pages        = {4768--4777},
+  url          = {https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}
+}
+
+@article{davani2022dealing,
+  title        = {Dealing with Disagreements: Looking Beyond the Majority Vote in Subjective Annotations},
+  author       = {Davani, Aida Mostafazadeh and D\'{i}az, Mark and Prabhakaran, Vinodkumar},
+  journal      = {Transactions of the Association for Computational Linguistics},
+  volume       = {10},
+  pages        = {92--110},
+  year         = {2022},
+  doi          = {10.1162/tacl_a_00449}
+}
+
+@inproceedings{plank2022label,
+  title        = {The ``Problem'' of Human Label Variation: On Ground Truth in Data, Modeling and Evaluation},
+  author       = {Plank, Barbara},
+  booktitle    = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP 2022)},
+  year         = {2022},
+  pages        = {10671--10682},
+  doi          = {10.18653/v1/2022.emnlp-main.731}
+}
+
+@inproceedings{zhang2020bertscore,
+  title        = {{BERTScore}: Evaluating Text Generation with {BERT}},
+  author       = {Zhang, Tianyi and Kishore, Varsha and Wu, Felix and Weinberger, Kilian Q. and Artzi, Yoav},
+  booktitle    = {Proceedings of the 8th International Conference on Learning Representations (ICLR 2020)},
+  year         = {2020},
+  url          = {https://openreview.net/forum?id=SkeHuCVFDr}
+}
+
+@inproceedings{sap2019risk,
+  title        = {The Risk of Racial Bias in Hate Speech Detection},
+  author       = {Sap, Maarten and Card, Dallas and Gabriel, Saadia and Choi, Yejin and Smith, Noah A.},
+  booktitle    = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL 2019)},
+  year         = {2019},
+  pages        = {1668--1678},
+  doi          = {10.18653/v1/P19-1163}
+}
+
+@inproceedings{groenwold2020aave,
+  title        = {Investigating {A}frican-{A}merican {V}ernacular {E}nglish in Transformer-Based Text Generation},
+  author       = {Groenwold, Sophie and Ou, Lily and Parekh, Aesha and Honnavalli, Samhita and Levy, Sharon and Mirza, Diba and Wang, William Yang},
+  booktitle    = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP 2020)},
+  year         = {2020},
+  pages        = {5877--5883},
+  doi          = {10.18653/v1/2020.emnlp-main.473}
+}
+
+@inproceedings{ovadia2019uncertainty,
+  title        = {Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift},
+  author       = {Ovadia, Yaniv and Fertig, Emily and Ren, Jie and Nado, Zachary and Sculley, D. and Lakshminarayanan, Balaji and Snoek, Jasper and Ghahramani, Zoubin and Sohl-Dickstein, Jasper},
+  booktitle    = {Advances in Neural Information Processing Systems 32 (NeurIPS 2019)},
+  year         = {2019},
+  url          = {https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html}
+}
+
+@article{belinkov2022probing,
+  title        = {Probing Classifiers: Promises, Shortcomings, and Advances},
+  author       = {Belinkov, Yonatan},
+  journal      = {Computational Linguistics},
+  volume       = {48},
+  number       = {1},
+  pages        = {207--219},
+  year         = {2022},
+  doi          = {10.1162/coli_a_00422}
+}
+
+@inproceedings{swayamdipta2020dataset,
+  title        = {Dataset Cartography: Mapping and Diagnosing Datasets with Training Dynamics},
+  author       = {Swayamdipta, Swabha and Schwartz, Roy and Lourie, Nicholas and Wang, Yizhong and Hajishirzi, Hannaneh and Smith, Noah A. and Choi, Yejin},
+  booktitle    = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages        = {9275--9293},
+  year         = {2020},
+  address      = {Online},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/2020.emnlp-main.746}
+}
+
+@inproceedings{dietterich2000ensemble,
+  title        = {Ensemble Methods in Machine Learning},
+  author       = {Dietterich, Thomas G.},
+  booktitle    = {Proceedings of the First International Workshop on Multiple Classifier Systems (MCS 2000)},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {1857},
+  pages        = {1--15},
+  year         = {2000},
+  publisher    = {Springer},
+  doi          = {10.1007/3-540-45014-9_1}
+}
+
+@article{corbettdavies2023measure,
+  title        = {The Measure and Mismeasure of Fairness},
+  author       = {Corbett-Davies, Sam and Gaebler, Johann D. and Nilforoshan, Hamed and Shroff, Ravi and Goel, Sharad},
+  journal      = {Journal of Machine Learning Research},
+  year         = {2023},
+  volume       = {24},
+  number       = {312},
+  pages        = {1--117},
+  url          = {https://jmlr.org/papers/v24/22-1511.html}
+}
+
+@inproceedings{peterson2019human,
+  title={Human Uncertainty Makes Classification More Robust},
+  author={Peterson, Joshua C and Battleday, Ruaidhri M and Griffiths, Thomas L and Russakovsky, Olga},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  pages={9616--9625},
+  year={2019}
+}
+
+@article{uma2021learning,
+  title={Learning from Disagreement: A Survey},
+  author={Uma, Alexandra and Fornaciari, Tommaso and Hovy, Dirk and Paun, Silviu and Plank, Barbara and Poesio, Massimo},
+  journal={Journal of Artificial Intelligence Research},
+  volume={72},
+  pages={1385--1470},
+  year={2021}
+}
+
+@inproceedings{pleiss2017fairness,
+  title={On Fairness and Calibration},
+  author={Pleiss, Geoff and Raghavan, Manish and Wu, Felix and Kleinberg, Jon and Weinberger, Kilian Q},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={30},
+  year={2017}
+}
+
+@inproceedings{dearteaga2019bias,
+  title={Bias in Bios: A Case Study of Semantic Representation Bias in a High-Stakes Setting},
+  author={De-Arteaga, Maria and Romanov, Alexey and Wallach, Hanna and Chayes, Jennifer and Borgs, Christian and Chouldechova, Alexandra and Geyik, Sahin and Kenthapadi, Krishnaram and Kalai, Adam Tauman},
+  booktitle={Proceedings of the Conference on Fairness, Accountability, and Transparency},
+  pages={120--128},
+  year={2019}
+}
+
+% --- Foundational hate speech detection papers ---
+
+@inproceedings{davidson2017hate,
+  title        = {Automated Hate Speech Detection and the Problem of Offensive Language},
+  author       = {Davidson, Thomas and Warmsley, Dana and Macy, Michael and Weber, Ingmar},
+  booktitle    = {Proceedings of the 11th International AAAI Conference on Web and Social Media (ICWSM 2017)},
+  year         = {2017},
+  pages        = {512--515},
+  url          = {https://ojs.aaai.org/index.php/ICWSM/article/view/14955},
+  note         = {Introduces the distinction between hate speech and offensive language; one of the most-cited datasets/papers in the field. Shows classifiers conflate offensiveness with toxicity.}
+}
+
+@inproceedings{waseem2016hateful,
+  title        = {Hateful Symbols or Hateful People? Predictive Features for Hate Speech Detection on Twitter},
+  author       = {Waseem, Zeerak and Hovy, Dirk},
+  booktitle    = {Proceedings of the NAACL Student Research Workshop},
+  year         = {2016},
+  pages        = {88--93},
+  url          = {https://aclanthology.org/N16-2013/},
+  doi          = {10.18653/v1/N16-2013},
+  note         = {Foundational hate speech dataset and annotation study; motivates discussion of annotator bias and label subjectivity.}
+}
+
+@article{fortuna2018survey,
+  title        = {A Survey on Automatic Detection of Hate Speech in Text},
+  author       = {Fortuna, Paula and Nunes, S{\'e}rgio},
+  journal      = {ACM Computing Surveys},
+  volume       = {51},
+  number       = {4},
+  pages        = {1--30},
+  year         = {2018},
+  doi          = {10.1145/3232676},
+  note         = {Comprehensive survey covering definitions, datasets, and approaches. Provides taxonomy of hate speech detection methods useful for situating the evaluation approach.}
+}
+
+% --- Racial bias in hate speech detection ---
+
+@inproceedings{davidson2019racial,
+  title        = {Racial Bias in Hate Speech and Abusive Language Detection Datasets},
+  author       = {Davidson, Thomas and Bhattacharya, Debasmita and Weber, Ingmar},
+  booktitle    = {Proceedings of the Third Workshop on Abusive Language Online (ALW3)},
+  year         = {2019},
+  pages        = {25--35},
+  url          = {https://aclanthology.org/W19-3504/},
+  doi          = {10.18653/v1/W19-3504},
+  note         = {Directly shows racial bias in toxicity datasets — AAVE text systematically mislabelled as hate speech. Strong empirical backing for AAVE dialect bias findings.}
+}
+
+% --- Bias in NLP: framing and critical survey ---
+
+@inproceedings{blodgett2020language,
+  title        = {Language (Technology) is Power: A Critical Survey of ``Bias'' in {NLP}},
+  author       = {Blodgett, Su Lin and Barocas, Solon and Daum{\'e} III, Hal and Wallach, Hanna},
+  booktitle    = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020)},
+  year         = {2020},
+  pages        = {5454--5476},
+  url          = {https://aclanthology.org/2020.acl-main.485/},
+  doi          = {10.18653/v1/2020.acl-main.485},
+  note         = {Seminal critical survey; argues that bias research lacks normative grounding. Highly cited (1000+). Essential for Literature Review framing of what ``bias'' means and who it harms.}
+}
+
+% --- Foundational model architecture references ---
+
+@inproceedings{devlin2019bert,
+  title        = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author       = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  booktitle    = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL 2019)},
+  year         = {2019},
+  pages        = {4171--4186},
+  url          = {https://aclanthology.org/N19-1423/},
+  doi          = {10.18653/v1/N19-1423},
+  note         = {Foundational BERT paper. Needed as background for Toxic-BERT and any BERT-based model discussion.}
+}
+
+@article{liu2019roberta,
+  title        = {{RoBERTa}: A Robustly Optimized {BERT} Pretraining Approach},
+  author       = {Liu, Yinhan and Ott, Myle and Goyal, Naman and Du, Jingfei and Joshi, Mandar and Chen, Danqi and Levy, Omer and Lewis, Mike and Zettlemoyer, Luke and Stoyanov, Veselin},
+  journal      = {arXiv preprint arXiv:1907.11692},
+  year         = {2019},
+  url          = {https://arxiv.org/abs/1907.11692},
+  note         = {RoBERTa architecture paper. Directly needed since RoBERTa-toxicity is a primary evaluated model.}
+}
+
+% --- Fairness impossibility results ---
+
+@article{chouldechova2017fair,
+  title        = {Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments},
+  author       = {Chouldechova, Alexandra},
+  journal      = {Big Data},
+  volume       = {5},
+  number       = {2},
+  pages        = {153--163},
+  year         = {2017},
+  doi          = {10.1089/big.2016.0047},
+  note         = {Proves impossibility: calibration and equal FPR/FNR cannot simultaneously hold when base rates differ across groups. Critical for discussion of why fairness metrics trade off.}
+}
+
+% --- Content moderation and deployment context ---
+
+@article{gorwa2020algorithmic,
+  title        = {Algorithmic Content Moderation: Technical and Political Challenges in the Automation of Platform Governance},
+  author       = {Gorwa, Robert and Binns, Reuben and Katzenbach, Christian},
+  journal      = {Big Data \& Society},
+  volume       = {7},
+  number       = {1},
+  year         = {2020},
+  doi          = {10.1177/2053951719897945},
+  note         = {Frames automated content moderation in terms of platform governance and the downstream effects of false positive/negative errors. Strengthens deployment scenario analysis and Discussion chapter.}
+}
+
+% --- Foundational calibration reference ---
+
+@inproceedings{niculescu2005predicting,
+  title        = {Predicting Good Probabilities with Supervised Learning},
+  author       = {Niculescu-Mizil, Alexandru and Caruana, Rich},
+  booktitle    = {Proceedings of the 22nd International Conference on Machine Learning (ICML 2005)},
+  year         = {2005},
+  pages        = {625--632},
+  doi          = {10.1145/1102351.1102430},
+  note         = {Foundational calibration paper showing SVMs and boosted trees are poorly calibrated out of the box, motivating post-hoc calibration (Platt scaling, isotonic regression). Pairs with guo2017calibration.}
+}
+
+% --- Statistical methods ---
+
+@book{cohen1988statistical,
+  title        = {Statistical Power Analysis for the Behavioral Sciences},
+  author       = {Cohen, Jacob},
+  edition      = {2nd},
+  publisher    = {Lawrence Erlbaum Associates},
+  address      = {Hillsdale, NJ},
+  year         = {1988},
+  note         = {Canonical reference for Cohen's d effect size conventions (small: 0.2, medium: 0.5, large: 0.8).}
+}
+
+@article{benjamini1995fdr,
+  title        = {Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing},
+  author       = {Benjamini, Yoav and Hochberg, Yosef},
+  journal      = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume       = {57},
+  number       = {1},
+  pages        = {289--300},
+  year         = {1995},
+  doi          = {10.1111/j.2517-6161.1995.tb02031.x},
+  note         = {Benjamini-Hochberg FDR correction applied to swap-test permutation p-values for multiple comparison control.}
+}
+
+@book{efron1993bootstrap,
+  title        = {An Introduction to the Bootstrap},
+  author       = {Efron, Bradley and Tibshirani, Robert J.},
+  publisher    = {Chapman \& Hall},
+  address      = {New York},
+  year         = {1993},
+  note         = {Foundational reference for bootstrap confidence interval estimation used in robustness and fairness analyses.}
+}
+
+% --- Adversarial NLP / robustness ---
+
+@inproceedings{jin2020bert,
+  title        = {Is {BERT} Really Robust? A Strong Baseline for Natural Language Attack on Text Classification and Entailment},
+  author       = {Jin, Di and Jin, Zhijing and Zhou, Joey Tianyi and Szolovits, Peter},
+  booktitle    = {Proceedings of the Thirty-Fourth AAAI Conference on Artificial Intelligence (AAAI 2020)},
+  year         = {2020},
+  pages        = {8018--8025},
+  doi          = {10.1609/aaai.v34i05.6311},
+  url          = {https://ojs.aaai.org/index.php/AAAI/article/view/6311},
+  note         = {TextFooler: synonym-substitution adversarial attack. Shows BERT classifiers vulnerable to word-level perturbations — backs up paraphrase robustness findings.}
 }
