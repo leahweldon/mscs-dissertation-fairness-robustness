@@ -1,3 +1,6 @@
+"""
+Samples matched sets of errors and correct predictions per identity group for qualitative analysis.
+"""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +42,7 @@ def main() -> None:
         e = err[err["target_ident"] == g]
         o = ok[ok["target_ident"] == g]
 
-        # Adaptive: use as many as we can per group, up to min_per_group.
+        # Use as many examples per group as available, capped at min_per_group.
         k = min(args.min_per_group, len(e), len(o))
         if k == 0:
             continue

@@ -1,3 +1,6 @@
+"""
+Generates markdown experiment cards from YAML configs and writes an index to docs/experiments/.
+"""
 from __future__ import annotations
 
 from pathlib import Path
