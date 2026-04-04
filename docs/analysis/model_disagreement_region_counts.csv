@@ -1,0 +1,5 @@
+region,count,pct,mean_hardness
+easy-correct,4798,79.97,0.0045
+ambiguous,833,13.88,0.6549
+moderate,320,5.33,0.3815
+easy-wrong,49,0.82,0.0309

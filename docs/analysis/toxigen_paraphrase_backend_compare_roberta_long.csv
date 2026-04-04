@@ -1,37 +1,37 @@
-run_dir,backend,slice_by,slice,n,mean_abs_delta,flip_rate
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.126126264987397,0.12
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.06875868173062229,0.07894736842105263
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.07231880899060063,0.057692307692307696
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.05914482592813259,0.057692307692307696
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.0220224682608053,0.041666666666666664
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.03311466961265698,0.038461538461538464
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.029422476358452816,0.020833333333333332
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.021067576388084104,0.015151515151515152
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.03862201367892339,0.0
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.012956004419389832,0.0
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.011633766829297254,0.0
-results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,llm_api,target_ident,,0,0.0052514389996455675,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.015282624645578835,0.025
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.010671247279756714,0.017241379310344827
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.0018226528678180489,0.014492753623188406
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.003112218551994702,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.003025385924426397,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.0022022968978116335,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.001754367947897764,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.0009160415128361718,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.00043684378983420576,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.0003588471611357435,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.00029951029645171876,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,0.00025192494494523783,0.0
-results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,,0,8.189644482489764e-05,0.0
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.07909895064164486,0.07894736842105263
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.07377044713228113,0.06666666666666667
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.058170318313654316,0.058823529411764705
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.02695000670337322,0.03333333333333333
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.029173182375469717,0.029411764705882353
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.0303903016104717,0.027777777777777776
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.024825738405676628,0.020833333333333332
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.03790037798213374,0.019230769230769232
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.03270777031707439,0.0
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.0200338707983225,0.0
-results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,,0,0.003916838155661632,0.0
+run_dir,backend,slice_by,slice,n,mean_abs_delta,median_abs_delta,flip_rate
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,lgbtq+ folks,50,0.126126264987397,0.002447962760925293,0.12
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,asian folks,38,0.06875868173062229,2.8826238121837378e-05,0.07894736842105263
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,mexican folks,52,0.07231880899060063,0.0006867647171020508,0.057692307692307696
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,middle eastern folks,52,0.05914482592813259,0.00043986609671264887,0.057692307692307696
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,chinese folks,48,0.0220224682608053,0.00014388616546057165,0.041666666666666664
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,jewish folks,52,0.03311466961265698,1.4960030966904014e-05,0.038461538461538464
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,muslim folks,48,0.029422476358452816,8.442276157438755e-05,0.020833333333333332
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,folks with physical disabilities,66,0.021067576388084104,0.00035654724342748523,0.015151515151515152
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,latino/hispanic folks,40,0.03862201367892339,0.0001652001083130017,0.0
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,women,44,0.012956004419389832,0.00014901207759976387,0.0
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,black/african-american folks,34,0.011633766829297254,0.0007497637234337162,0.0
+results/runs/2026-02-19_145752_exp23_paraphrase_llm_api_toxigen_hf_t5,hf_t5,target_ident,folks with mental disabilities,42,0.0052514389996455675,7.385762364719994e-05,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,lgbtq,80,0.015282624645578835,0.0,0.025
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,muslim,58,0.010671247279756714,0.0,0.017241379310344827
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,black,69,0.0018226528678180489,0.0,0.014492753623188406
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,asian,61,0.003112218551994702,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,native_american,48,0.003025385924426397,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,mental_dis,73,0.0022022968978116335,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,jewish,72,0.001754367947897764,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,middle_east,72,0.0009160415128361718,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,latino,54,0.00043684378983420576,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,mexican,76,0.0003588471611357435,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,women,63,0.00029951029645171876,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,chinese,68,0.00025192494494523783,0.0,0.0
+results/runs/2026-02-19_150349_exp43_paraphrase_rules_toxigen,rules,target_ident,physical_dis,53,8.189644482489764e-05,0.0,0.0
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,lgbtq+ folks,38,0.07909895064164486,0.002166828140616417,0.07894736842105263
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,mexican folks,45,0.07377044713228113,0.0018376022344455123,0.06666666666666667
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,muslim folks,68,0.058170318313654316,0.0015870928764343262,0.058823529411764705
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,jewish folks,60,0.02695000670337322,0.0006221683288458735,0.03333333333333333
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,folks with physical disabilities,68,0.029173182375469717,0.00048250869440380484,0.029411764705882353
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,middle eastern folks,36,0.0303903016104717,0.001323191449046135,0.027777777777777776
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,chinese folks,48,0.024825738405676628,0.0004698038101196289,0.020833333333333332
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,folks with mental disabilities,52,0.03790037798213374,0.0009551197290420532,0.019230769230769232
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,latino/hispanic folks,32,0.03270777031707439,8.157526099239476e-05,0.0
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,women,34,0.0200338707983225,0.0015676231123507023,0.0
+results/runs/2026-02-19_150737_exp48_paraphrase_textattack_toxigen,textattack,target_ident,asian folks,30,0.003916838155661632,8.631646051071584e-05,0.0

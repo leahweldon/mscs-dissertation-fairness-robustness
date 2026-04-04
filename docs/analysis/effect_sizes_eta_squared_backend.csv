@@ -1,0 +1,2 @@
+comparison,factor,outcome,levels,n_total,eta_squared,f_statistic,p_value,interpretation
+paraphrase_backend_vs_flip_rate,backend,flip_rate,"['hf_t5', 'llm_api']",18,0.3513,8.667,0.0095,large

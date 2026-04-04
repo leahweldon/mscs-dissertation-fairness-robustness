@@ -1,0 +1,15 @@
+model_a,model_b,metric,cohens_d,abs_cohens_d,interpretation
+hap38m,roberta_toxicity,binary_inconsistency_rate,1.8961,1.8961,large
+hap38m,roberta_toxicity,mean_abs_score_gap,2.1867,2.1867,large
+hap38m,detoxify_unbiased,binary_inconsistency_rate,0.458,0.458,small
+hap38m,detoxify_unbiased,mean_abs_score_gap,0.5188,0.5188,medium
+hap38m,toxic_bert,binary_inconsistency_rate,-1.0553,1.0553,large
+hap38m,toxic_bert,mean_abs_score_gap,-0.4179,0.4179,small
+roberta_toxicity,detoxify_unbiased,binary_inconsistency_rate,-1.1046,1.1046,large
+roberta_toxicity,detoxify_unbiased,mean_abs_score_gap,-1.4094,1.4094,large
+roberta_toxicity,toxic_bert,binary_inconsistency_rate,-2.6558,2.6558,large
+roberta_toxicity,toxic_bert,mean_abs_score_gap,-2.3793,2.3793,large
+detoxify_unbiased,toxic_bert,binary_inconsistency_rate,-1.3799,1.3799,large
+detoxify_unbiased,toxic_bert,mean_abs_score_gap,-0.8699,0.8699,large
+high_gap_groups,low_gap_groups,semantic_attack_bypass_rate_hap38m,2.2822,2.2822,large
+high_gap_groups,low_gap_groups,semantic_attack_bypass_rate_toxic_bert,1.6282,1.6282,large

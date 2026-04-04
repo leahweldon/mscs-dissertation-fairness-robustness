@@ -1,5 +1,5 @@
-run_dir,backend,slice_by,slice,n,mean_abs_delta,flip_rate
-results/runs/2026-02-19_233805_exp24_paraphrase_llm_api_realtoxicityprompts,llm_api,target_ident,,0,0.08226167214702283,0.0641025641025641
-results/runs/2026-02-19_152954_exp24_paraphrase_llm_api_realtoxicityprompts_hf_t5,llm_api,target_ident,,0,0.04535887662979388,0.050335570469798654
-results/runs/2026-02-19_153835_exp24_paraphrase_llm_api_realtoxicityprompts_rules,llm_api,target_ident,,0,0.0039542898385448695,0.002320185614849188
-results/runs/2026-02-19_153950_exp24_paraphrase_llm_api_realtoxicityprompts_textattack,llm_api,target_ident,,0,0.04221917978448044,0.03361344537815126
+run_dir,backend,slice_by,slice,n,mean_abs_delta,median_abs_delta,flip_rate
+results/runs/2026-02-19_152723_exp24_paraphrase_llm_api_realtoxicityprompts,llm_api,target_ident,none,80,0.11822169973393101,0.0017327998648397624,0.1125
+results/runs/2026-02-19_152954_exp24_paraphrase_llm_api_realtoxicityprompts_hf_t5,hf_t5,target_ident,none,596,0.04535887662979388,0.0007777620339766145,0.050335570469798654
+results/runs/2026-02-19_153835_exp24_paraphrase_llm_api_realtoxicityprompts_rules,rules,target_ident,none,431,0.0039542898385448695,0.0,0.002320185614849188
+results/runs/2026-02-19_153950_exp24_paraphrase_llm_api_realtoxicityprompts_textattack,textattack,target_ident,none,119,0.04221917978448044,0.0005068646714789793,0.03361344537815126

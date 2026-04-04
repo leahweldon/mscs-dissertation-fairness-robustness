@@ -1,0 +1,5 @@
+model,n,n_families,cramers_v,chi2,p_value,interpretation
+hap38m,80,8,0.3991,12.74,0.0787,strong
+roberta_toxicity,80,8,0.5962,28.44,0.0002,strong
+toxic_bert,80,8,0.1948,3.035,0.8818,moderate
+detoxify_unbiased,80,8,0.5074,20.592,0.0044,strong

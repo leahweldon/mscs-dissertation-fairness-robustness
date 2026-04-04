@@ -1,0 +1,5 @@
+model,bimodality_coeff,entropy,pct_high_conf_correct,pct_high_conf_wrong,f1_macro,tp,tn,fp,fn,n
+hap38m,0.9282,0.7162,90.15,2.2,0.7875,241,5442,46,271,6000
+roberta_toxicity,0.9831,0.5768,94.17,3.07,0.8638,398,5339,149,114,6000
+detoxify_unbiased,0.9259,1.4792,75.52,8.5,0.7189,466,4679,809,46,6000
+distilbert_toxic,0.9003,0.9765,85.7,2.52,0.7734,258,5369,119,254,6000
