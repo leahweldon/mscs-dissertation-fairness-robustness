@@ -5,7 +5,6 @@
 - Type: Individual supervision meeting
 - Format: Microsoft Teams
 - Participants: Leah Weldon, Eoin Delaney
-- Recording: Granola transcript available (private)
 
 ## Progress update shared
 - New laptop setup completed; development environment configured.

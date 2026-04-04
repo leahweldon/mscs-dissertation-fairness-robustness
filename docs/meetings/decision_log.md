@@ -1,7 +1,6 @@
 # Decision Log – Dissertation (Eoin Delaney)
 
-This file records key project decisions made during supervision meetings so that the rationale behind major choices is clearly documented and traceable.
-This structure is intended to provide a clear audit trail of project decisions, progress, and supervision guidance throughout the dissertation lifecycle.
+This file records key project decisions made during supervision meetings, with rationale and follow-up actions, to provide a traceable audit trail across the dissertation lifecycle.
 
 
 ## 2025-09-19
@@ -90,3 +89,32 @@ This structure is intended to provide a clear audit trail of project decisions, 
 - **Rationale:** Robustness metrics alone cannot distinguish between model instability and poor paraphrase quality; human evaluation provides necessary validation.
 - **Impact / Follow-up:** Implement annotation workflow, export reproducible CSVs, and integrate human-quality summaries into robustness analysis.
 
+## 2026-03-27
+
+- **Decision:** Target approximately 30 pages for the main report, with additional detail in appendices.
+- **Rationale:** Clarity and focus matter more than volume; a shorter, well-argued report is better than an exhaustive one.
+- **Impact / Follow-up:** Keep the main story in the main report; move supplementary results, extended tables, and additional analyses to appendices.
+
+- **Decision:** Write the dissertation in third person with no contractions.
+- **Rationale:** Standard academic writing convention for an MSc dissertation.
+- **Impact / Follow-up:** Apply consistently throughout all chapters.
+
+- **Decision:** Use the marking rubric directly to guide the report structure and emphasis.
+- **Rationale:** Ensures the dissertation addresses the criteria it will be graded on.
+- **Impact / Follow-up:** Review rubric before drafting each section.
+
+- **Decision:** Adopt the following chapter structure: Introduction → Related Work → Methodology → Results → Limitations → Conclusion and Future Work.
+- **Rationale:** Standard structure recommended by supervisor; appropriate for an evaluation-focused dissertation.
+- **Impact / Follow-up:** Lock down structure before drafting to avoid reorganisation later.
+
+- **Decision:** Include a dedicated limitations section; treat it as important for a high grade.
+- **Rationale:** Demonstrates critical awareness of the work and is explicitly valued in the marking criteria.
+- **Impact / Follow-up:** Address scope limitations, benchmark limitations, and statistical caveats clearly.
+
+- **Decision:** Aim for 20–50 references; prioritise quality and relevance over volume.
+- **Rationale:** Supervisor confirmed this is an appropriate range for a dissertation of this scope.
+- **Impact / Follow-up:** Audit references for completeness and relevance during final write-up.
+
+- **Decision:** Do not add new experiments; focus on communicating existing results clearly.
+- **Rationale:** All implementation is complete; the remaining work is writing. Adding experiments risks scope creep and time loss.
+- **Impact / Follow-up:** Prioritise figure quality, captions, and clear explanation of what was done and found.

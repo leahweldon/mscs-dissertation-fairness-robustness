@@ -81,11 +81,25 @@ This tracker is intended to function as a lightweight project log rather than as
 | 2026-03-14 | Produce cross-dataset comparison summaries | Leah | 2026-03-15 | Done | Evidence in [`docs/analysis/distribution_shift_model_summary.csv`](../analysis/distribution_shift_model_summary.csv) |
 | 2026-03-15 | Produce final comparison and ranking outputs for reporting | Leah | 2026-03-16 | Done | Evidence in [`docs/analysis/final_model_ranking.csv`](../analysis/final_model_ranking.csv), [`docs/analysis/model_overall_comparison.csv`](../analysis/model_overall_comparison.csv), and [`docs/analysis/final_findings_summary.md`](../analysis/final_findings_summary.md) |
 
+## Extension analyses (March 2026)
+
+| Date added | Action | Owner | Target date | Status | Evidence / Notes |
+|---|---|---|---|---|---|
+| 2026-03-16 | SHAP interpretability analysis — token-level attribution for identity-group FPR disparities | Leah | 2026-03-20 | Done | Outputs in [`docs/analysis/shap_findings.md`](../analysis/shap_findings.md), `shap_top_tokens_false_positives_hap38m.png`, `shap_group_token_ranks.csv` |
+| 2026-03-16 | Annotator disagreement analysis — model confidence vs HateXplain annotator agreement | Leah | 2026-03-20 | Done | Outputs in [`docs/analysis/annotator_disagreement_findings.md`](../analysis/annotator_disagreement_findings.md) |
+| 2026-03-17 | Equalized odds post-processing — per-group threshold adjustment for FPR/FNR parity | Leah | 2026-03-21 | Done | Outputs in [`docs/analysis/equalized_odds_findings.md`](../analysis/equalized_odds_findings.md), `equalized_odds_comparison.csv` |
+| 2026-03-17 | BERTScore semantic similarity — correlation with paraphrase robustness failure rate | Leah | 2026-03-21 | Done | Outputs in [`docs/analysis/bertscore_findings.md`](../analysis/bertscore_findings.md), `bertscore_similarity.csv`, `bertscore_high_similarity_flips.csv` |
+| 2026-03-18 | AAVE dialect bias — quantification across four classifiers using paired AAVE/SAE sentences | Leah | 2026-03-22 | Done | Outputs in [`docs/analysis/aave_dialect_findings.md`](../analysis/aave_dialect_findings.md), `aave_dialect_results.csv` |
+| 2026-03-18 | Calibration under distribution shift — Spearman correlation between shift level and ECE | Leah | 2026-03-22 | Done | Outputs in [`docs/analysis/calibration_under_shift_findings.md`](../analysis/calibration_under_shift_findings.md), `calibration_under_shift.csv` |
+| 2026-03-19 | Probing classifiers — group identity decodability from CLS embeddings | Leah | 2026-03-23 | Done | Outputs in [`docs/analysis/probing_findings.md`](../analysis/probing_findings.md), `probing_results.csv` |
+| 2026-03-19 | Soft-label analysis — calibration against HateXplain annotator distributions | Leah | 2026-03-23 | Done | Outputs in [`docs/analysis/soft_label_findings.md`](../analysis/soft_label_findings.md), `soft_label_summary.csv` |
+| 2026-03-20 | Cross-model attack transferability — universal vs model-specific bypass rates on SORRY-Bench | Leah | 2026-03-24 | Done | Outputs in [`docs/analysis/attack_transferability_findings.md`](../analysis/attack_transferability_findings.md), `attack_transferability_matrix.csv` |
+
 ## Remaining tasks
 
 | Date added | Action | Owner | Target date | Status | Evidence / Notes |
 |---|---|---|---|---|---|
-| 2026-03-16 | Write dissertation results and analysis chapters using the repository outputs | Leah | 2026-03-28 | In progress | Main evidence base now consolidated under [`docs/analysis`](../analysis) |
-| 2026-03-16 | Integrate final figures, tables, and appendix references into the dissertation manuscript | Leah | 2026-03-31 | In progress | Depends on the analysis outputs and documentation now in place |
-| 2026-03-20 | Share a dissertation draft with supervisor for feedback | Leah | 2026-03-20 | Planned | External milestone; not primarily repo-evidenced |
-| 2026-04-10 | Submit final MSc dissertation | Leah | 2026-04-10 | Planned | Trinity submission deadline |
+| 2026-03-16 | Write dissertation results and analysis chapters using the repository outputs | Leah | 2026-04-10 | In progress | Main evidence base consolidated under [`docs/analysis`](../analysis) |
+| 2026-03-16 | Integrate final figures, tables, and appendix references into the dissertation manuscript | Leah | 2026-04-10 | In progress | Depends on analysis outputs and documentation now in place |
+| 2026-03-20 | Share a dissertation draft with supervisor for feedback | Leah | 2026-03-27 | Done | Discussed at 2026-03-27 group meeting |
+| 2026-04-10 | Submit final MSc dissertation | Leah | 2026-04-10 | In progress | Trinity submission deadline |

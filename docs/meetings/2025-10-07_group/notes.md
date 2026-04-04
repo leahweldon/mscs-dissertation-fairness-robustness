@@ -6,11 +6,8 @@
 - Location: Lloyd 0.11 (per invite)
 - Participants:
   - Eoin Delaney (supervisor)
-  - Dylan Thompson
   - Leah Weldon
-  - Martha Ryan
-  - Tudor Manea
-  - Anilia Anil
+  - Other MSc students (group meeting)
 
 ## What happened
 This was a round-table style meeting. Eoin went around the group asking each student what they were thinking about for their projects and suggesting early next steps, resources, and good research habits.

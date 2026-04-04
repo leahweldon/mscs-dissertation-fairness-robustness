@@ -8,7 +8,6 @@
 
 ## Key admin points
 - Deadline discussed as **10 April** (to confirm via programme admin if needed).
-- Supervisor believes there are **no downtown presentations** required (to confirm).
 - Agreed to move to **weekly or bi-weekly meetings** approaching the deadline.
 
 ## Progress update (what I reported)
