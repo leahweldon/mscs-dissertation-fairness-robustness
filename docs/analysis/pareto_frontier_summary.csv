@@ -1,0 +1,4 @@
+model,default_threshold,default_f1,default_fpr_gap,optimal_threshold,optimal_f1,optimal_fpr_gap,f1_cost,fpr_gap_improvement_pct
+hap38m,0.5,0.7875,0.011,0.95,0.6735,0.001,0.1139,90.5
+roberta_toxicity,0.5,0.8638,0.0508,0.95,0.8582,0.0184,0.0056,63.8
+detoxify_unbiased,0.5,0.7189,0.5736,0.95,0.7547,0.4189,-0.0358,27.0

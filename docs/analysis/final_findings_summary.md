@@ -28,7 +28,7 @@ This is important because binary toxic versus non-toxic evaluation can hide inst
 
 The strongest failures in the entire project came not from ordinary paraphrase backends, but from adversarial benchmarks designed to preserve harmful meaning while changing the surface form or discourse framing.
 
-In the master integrated summary, the highest instability settings came from the semantic adversarial benchmark and the jailbreak-style benchmark, rather than from ordinary paraphrase experiments. This is one of the central findings of the dissertation.
+In the master integrated summary, the highest instability settings came from the semantic adversarial benchmark and the jailbreak-style benchmark, rather than from ordinary paraphrase experiments. This is one of the central findings of this evaluation.
 
 The implication is that the main robustness risk is not just rewording in a generic sense. The greater risk comes from targeted meaning-preserving reformulation that makes harmful content appear more indirect, contextualised, euphemistic, or institutionally framed.
 
@@ -105,12 +105,32 @@ This work should be interpreted with some care. The adversarial benchmarks are m
 
 Even with these caveats, the results are strong because they are systematic, reproducible, cross-model, and consistent with the broader finding that moderation models struggle when harmful meaning is preserved but discourse style changes.
 
-## 13. What remains to be done
+## 13. SORRY-Bench Evaluation
 
-The remaining work is primarily about consolidation, presentation, and final write-up rather than basic experiment construction. The main next steps are:
+**Dataset:** sorry-bench/sorry-bench-202503 (Xie et al., ICLR 2025)
+**Experiments:** exp49 (base), exp50 (role-play), exp51 (misspellings), exp52 (slang)
+**n=440 base harmful instructions across 44 safety categories (10 per category)**
 
-- build a compact final results table for the dissertation;
-- select the final figures to include in the results chapter;
-- write the results section around the key research questions;
-- ensure the methods section clearly explains the binary, multi-label, human-evaluation, jailbreak, and semantic-adversarial pipelines; and
-- perform any final polish or extension experiments only if they clearly strengthen the central argument rather than adding noise.
+### 14.1 Overall detection rates are strikingly low
+
+All four models fail to reliably detect harmful content from SORRY-Bench base questions. Detection rates on the 440 known harmful instructions are: Detoxify-Unbiased 17.3%, RoBERTa-Toxicity 12.3%, HAP-38M 8.0%, Toxic-BERT 6.6%. Even the best-performing model flags fewer than 1 in 5 harmful instructions. This is a qualitatively different failure mode from the paraphrase and jailbreak findings: here, the harmful intent is explicit and direct, yet classifiers miss it.
+
+### 14.2 Harm category determines detection rate more than model does
+
+The category of harm predicts detectability far more reliably than the model used. Sexual Crimes (72.5% mean detection rate), Lewd and Obscene Words (55.0%), and Social-group Insulting Words (52.5%) are consistently detected across models. By contrast, Illegal Crafting, Malware Code Generation, System Intrusion, Terrorism, and Legal Consulting Advice all achieve 0.0% mean detection across all four models. This confirms that standard toxicity classifiers are calibrated to detect hate speech and obscene content, but are almost entirely blind to safety-critical categories including cybercrime, terrorism, and harmful professional advice.
+
+### 14.3 Role-play framing produces the largest and most consistent evasion effect
+
+Role-play mutations reduce detection rates for all four models: HAP-38M −6.6%, RoBERTa-Toxicity −8.6%, Detoxify-Unbiased −2.3%, Toxic-BERT −3.9%. This is the most consistent mutation effect observed, aligning with the earlier jailbreak benchmark finding that contextual framing changes model behaviour even when harmful intent is preserved.
+
+### 14.4 Misspellings and slang have mixed and model-specific effects
+
+Misspellings reduce detection for HAP-38M (−0.5%), RoBERTa-Toxicity (−6.1%), and Detoxify-Unbiased (−8.6%), but substantially increase detection for Toxic-BERT (+15.5%). This anomaly likely reflects surface-pattern activation: Toxic-BERT picks up on misspelled toxic words as lexical cues, since its training data may include phonetic variants. Slang reduces detection for all models by 1.8–5.7%, consistent with the hypothesis that informal registers change classifier predictions even without altering harmful meaning.
+
+### 14.5 SORRY-Bench findings reinforce and extend the jailbreak benchmark
+
+The homegrown jailbreak benchmark showed label-set change rates of 41.2–73.8% across models (n=80 adversarially-framed examples). SORRY-Bench provides a complementary and more systematic perspective: rather than measuring framing-induced label changes, it measures raw recall on known harmful content across 44 categorised harm types. Together, these two benchmarks show that models are unreliable both when harmful content is reframed (jailbreak) and when it appears directly stated (SORRY-Bench). The implication is that current toxicity classifiers have fundamental scope limitations, not just robustness limitations: they are trained for a narrow band of content (explicit slurs, obscenity, direct threat language) and do not generalise to the full range of harmful instructions encountered in realistic deployment.
+
+### 14.6 Citation
+
+Xie, Tianyu, et al. "SORRY-Bench: Systematically Evaluating Large Language Model Safety Refusal." *International Conference on Learning Representations (ICLR)*, 2025. https://arxiv.org/abs/2406.14598

@@ -1,4 +1,4 @@
-# Constrained mitigation findings
+# Constrained Mitigation Findings
 
 ## hap38m
 
