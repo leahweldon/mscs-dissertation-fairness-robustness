@@ -9,7 +9,7 @@ This repository contains the code, experiment configurations, and evaluation art
 
 **“Fairness and Robustness in Risk Detection Models.”**
 
-The project evaluates fairness and robustness in automated toxicity and risk-detection systems across multiple datasets and adversarial evaluation settings. The analysis covers counterfactual fairness testing, adversarial robustness under meaning-preserving reformulation, calibration, distribution shift, and mitigation-oriented threshold and decision-policy analyses. The central aim is to characterise the conditions under which current classifiers fail systematically — by demographic group, attack type, or deployment context — and to assess the scope for targeted mitigation.
+The project evaluates fairness and robustness in automated toxicity and risk-detection systems across multiple datasets and adversarial evaluation settings. The analysis covers counterfactual fairness testing, adversarial robustness under meaning-preserving reformulation, calibration, distribution shift, and mitigation-oriented threshold and decision-policy analyses. The central aim is to characterise the conditions under which current classifiers fail systematically, by demographic group, attack type, or deployment context, and to assess the scope for targeted mitigation.
 
 ## Research questions
 

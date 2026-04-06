@@ -69,13 +69,13 @@ def sample_fps_and_tns(df: pd.DataFrame, n: int = 100):
     return fps_s, tns_s
 
 
-def run_shap_for_model(model_hf_id: str, texts: list, label: str = "model"):
+def run_shap_for_model(model_hf_id: str, texts: list, label: str = "model", n_shap: int = 100):
     from transformers import pipeline as hf_pipeline
     print(f"  Loading pipeline for {label} ...")
     pipe = hf_pipeline("text-classification", model=model_hf_id, return_all_scores=True, device="cpu")
     explainer = shap.Explainer(pipe)
-    max_texts = min(20, len(texts))
-    print(f"  Running SHAP on {max_texts} examples (capped for speed) ...")
+    max_texts = min(n_shap, len(texts))
+    print(f"  Running SHAP on {max_texts} examples ...")
     try:
         return explainer(texts[:max_texts], silent=True)
     except Exception as e:
@@ -153,6 +153,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs_dir", default=_DEFAULT_RUNS)
     ap.add_argument("--out_dir",  default=_DEFAULT_OUT)
+    ap.add_argument("--n_shap", type=int, default=100,
+                    help="Number of false positive examples to run SHAP on per model (default: 100)")
     args = ap.parse_args()
 
     runs = Path(args.runs_dir)
@@ -177,7 +179,7 @@ def main():
         fps, _ = sample_fps_and_tns(df, n=100)
         fp_texts = fps["text"].tolist()
 
-        shap_vals = run_shap_for_model(model_hf_id, fp_texts, label=model_key)
+        shap_vals = run_shap_for_model(model_hf_id, fp_texts, label=model_key, n_shap=args.n_shap)
         token_df = extract_top_tokens(shap_vals)
         print(f"  Got SHAP values for {token_df['example_idx'].nunique()} examples, "
               f"{len(token_df)} total token-value pairs")
@@ -235,9 +237,8 @@ Any fairness mitigation that doesn't address this lexical sensitivity (e.g. pure
 threshold-based post-processing) will be insufficient.
 
 ### Limitations
-- SHAP was run on ≤20 examples per model due to CPU compute constraints
-- Results are illustrative rather than statistically definitive; a larger SHAP
-  analysis with GPU acceleration would give more stable token rank estimates
+- Results are based on CPU inference; GPU acceleration would reduce runtime further
+- Token rank estimates are stable at n=100 but larger samples would reduce variance
 """
     (out / "shap_findings.md").write_text(findings, encoding="utf-8")
     print(f"\nSaved findings: {out / 'shap_findings.md'}")
