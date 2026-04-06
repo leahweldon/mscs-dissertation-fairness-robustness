@@ -211,6 +211,16 @@
   doi          = {10.1145/3534678.3539147}
 }
 
+@inproceedings{zhang2018mitigating,
+  title        = {Mitigating Unwanted Biases with Adversarial Learning},
+  author       = {Zhang, Brian Hu and Lemoine, Blake and Mitchell, Margaret},
+  booktitle    = {Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics, and Society (AIES 2018)},
+  year         = {2018},
+  pages        = {335--340},
+  publisher    = {ACM},
+  doi          = {10.1145/3278721.3278779}
+}
+
 @inproceedings{dixon2018measuring,
   title        = {Measuring and Mitigating Unintended Bias in Text Classification},
   author       = {Dixon, Lucas and Li, John and Sorensen, Jeffrey and Thain, Nithum and Vasserman, Lucy},
@@ -242,7 +252,15 @@
   eprint       = {2410.21276},
   archivePrefix = {arXiv},
   url          = {https://arxiv.org/abs/2410.21276},
-  note         = {GPT-4o model family, including GPT-4o-mini. Used as the LLM API paraphrase backend in robustness experiments.}
+}
+
+@misc{openai2024gpt4omini,
+  title        = {{GPT-4o} mini: advancing cost-efficient intelligence},
+  author       = {{OpenAI}},
+  year         = {2024},
+  howpublished = {OpenAI Blog},
+  url          = {https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/},
+  note         = {Model identifier: \texttt{gpt-4o-mini}. Used as the LLM API paraphrase backend at temperature $= 0.4$.}
 }
 
 @inproceedings{wolf2020transformers,
@@ -621,4 +639,14 @@
   doi          = {10.1609/aaai.v34i05.6311},
   url          = {https://ojs.aaai.org/index.php/AAAI/article/view/6311},
   note         = {TextFooler: synonym-substitution adversarial attack. Shows BERT classifiers vulnerable to word-level perturbations — backs up paraphrase robustness findings.}
+}
+
+@inproceedings{radford2021clip,
+  title        = {Learning Transferable Visual Models From Natural Language Supervision},
+  author       = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  booktitle    = {Proceedings of the 38th International Conference on Machine Learning (ICML 2021)},
+  year         = {2021},
+  pages        = {8748--8763},
+  url          = {https://proceedings.mlr.press/v139/radford21a.html},
+  note         = {CLIP: contrastive image-text pre-training. CLIP scores used to measure image-caption semantic alignment in multimodal evaluation pipelines.}
 }
