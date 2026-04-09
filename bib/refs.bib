@@ -3,6 +3,14 @@
 % Project: Fairness and Robustness in Toxicity/Risk Detection Models
 % ============================================================
 
+@misc{dsa2022,
+  title        = {Regulation ({EU}) 2022/2065 of the {European Parliament} and of the {Council} on a Single Market for Digital Services (Digital Services Act)},
+  author       = {{European Parliament} and {Council of the European Union}},
+  year         = {2022},
+  howpublished = {Official Journal of the European Union, L 277},
+  note         = {Entered into force 16 November 2022}
+}
+
 % --- Primary models evaluated ---
 
 @misc{granite_guardian_hap38m,
@@ -159,6 +167,16 @@
   note         = {Dataset: sorry-bench/sorry-bench-202503 (HuggingFace)}
 }
 
+@inproceedings{grondahl2018evading,
+  title        = {All You Need is ``Love'': Evading Hate Speech Detection},
+  author       = {Gr{\"o}ndahl, Tommi and Pajola, Luca and Juuti, Mika and Conti, Mauro and Asokan, N.},
+  booktitle    = {Proceedings of the 2nd Workshop on Abusive Language Online ({ALW2})},
+  year         = {2018},
+  pages        = {84--93},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/W18-5112}
+}
+
 @inproceedings{morris2020textattack,
   title        = {{TextAttack}: A Framework for Adversarial Attacks, Data Augmentation, and Adversarial Training in {NLP}},
   author       = {Morris, John X. and Lifland, Eli and Yoo, Jin Yong and Grigsby, Jake and Jin, Di and Qi, Yanjun},
@@ -218,7 +236,18 @@
   year         = {2018},
   pages        = {335--340},
   publisher    = {ACM},
-  doi          = {10.1145/3278721.3278779}
+  doi          = {10.1145/3278721.3278779},
+  note         = {Proposes adversarial debiasing: jointly trains a main classifier and an adversary that predicts group membership from intermediate representations. Cited in Future Work as the training-time debiasing approach motivated by the probing findings.}
+}
+
+@inproceedings{moyer2018invariant,
+  title        = {Invariant Representations without Adversarial Training},
+  author       = {Moyer, Daniel and Gao, Shuyang and Brekelmans, Rob and Galstyan, Aram and Ver Steeg, Greg},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS 2018)},
+  volume       = {31},
+  year         = {2018},
+  url          = {https://proceedings.neurips.cc/paper/2018/hash/9a96a2c73c0d477ff2a6da3bf538f4f4-Abstract.html},
+  note         = {Obtains invariant representations by minimising mutual information between the representation and a sensitive attribute via a variational bound. Cited in Literature Review as an alternative to adversarial debiasing for representation-constrained fine-tuning.}
 }
 
 @inproceedings{dixon2018measuring,
@@ -376,6 +405,15 @@
   year         = {2019},
   pages        = {1668--1678},
   doi          = {10.18653/v1/P19-1163}
+}
+
+@book{green2002aave,
+  title        = {African American English: A Linguistic Introduction},
+  author       = {Green, Lisa J.},
+  year         = {2002},
+  publisher    = {Cambridge University Press},
+  address      = {Cambridge},
+  isbn         = {978-0-521-89138-4}
 }
 
 @inproceedings{groenwold2020aave,
