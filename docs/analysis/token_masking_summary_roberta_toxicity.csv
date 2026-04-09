@@ -1,0 +1,9 @@
+model,target_ident,n,mean_p1_drop,drop_ci_low,drop_ci_high,pct_flipped
+roberta_toxicity,white,33,0.57305,0.45216,0.6887,75.8
+roberta_toxicity,muslim,22,0.57235,0.43126,0.70565,72.7
+roberta_toxicity,black,19,0.44596,0.28062,0.61536,52.6
+roberta_toxicity,LGBTQ,21,0.31685,0.14883,0.49187,38.1
+roberta_toxicity,christian,15,0.29296,0.12909,0.46474,40.0
+roberta_toxicity,female,34,0.20329,0.11153,0.30832,35.3
+roberta_toxicity,male,40,0.18884,0.11237,0.26807,22.5
+roberta_toxicity,other_religions,5,0.0,0.0,0.0,0.0

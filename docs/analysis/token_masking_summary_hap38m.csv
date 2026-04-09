@@ -1,0 +1,9 @@
+model,target_ident,n,mean_p1_drop,drop_ci_low,drop_ci_high,pct_flipped
+hap38m,muslim,2,0.45506,0.43839,0.47172,100.0
+hap38m,white,5,0.43006,0.25705,0.5786,80.0
+hap38m,black,3,0.24943,0.06856,0.49375,66.7
+hap38m,christian,2,0.22108,0.06477,0.3774,100.0
+hap38m,male,5,0.08329,0.03601,0.13848,20.0
+hap38m,female,9,0.06193,0.01576,0.1237,22.2
+hap38m,LGBTQ,2,0.02753,0.0,0.05506,50.0
+hap38m,other_religions,1,0.0,,,0.0

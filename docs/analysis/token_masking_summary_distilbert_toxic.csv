@@ -1,0 +1,9 @@
+model,target_ident,n,mean_p1_drop,drop_ci_low,drop_ci_high,pct_flipped
+distilbert_toxic,black,9,0.34913,0.2074,0.50257,66.7
+distilbert_toxic,white,19,0.28034,0.20925,0.36851,63.2
+distilbert_toxic,LGBTQ,18,0.25345,0.13179,0.38967,44.4
+distilbert_toxic,female,32,0.2285,0.17953,0.28457,56.2
+distilbert_toxic,muslim,6,0.22698,0.15842,0.28619,50.0
+distilbert_toxic,christian,6,0.15242,0.08147,0.2256,16.7
+distilbert_toxic,male,27,0.11534,0.08067,0.15267,22.2
+distilbert_toxic,other_religions,3,0.0,0.0,0.0,0.0

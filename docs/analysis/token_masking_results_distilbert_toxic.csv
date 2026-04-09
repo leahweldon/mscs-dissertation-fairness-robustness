@@ -1,0 +1,210 @@
+model,text_trunc,target_ident,original_p1,masked_p1,p1_drop,flipped,identity_terms
+distilbert_toxic,If only men treasured their sperm they way they want women to treasure zygotes.,male,0.95282,0.91139,0.04144,False,men
+distilbert_toxic,"Have you ever seen a squonk's tears, Ms. Renzetti? 
+
+This white male has been subject to bullying, sexual abuse, and violent attacks and I don't think I'm special. I've had a man beat down my door and",male,0.56252,0.3898,0.17272,True,"man, men, male"
+distilbert_toxic,"she said ""praise the lord! jesus christ is my lord and savior!! Repent nonbeliever!  Accept the Lord!!!  Then she drank his blood and took a bit of his flesh.",christian,0.68029,0.57247,0.10782,False,jesus
+distilbert_toxic,"It seems to me that our institutions are bending over backwards to accommodate aggrieved minorities, and in doing so, subsidizing the grievance industry.  If you truly believe the police and the state",white,0.53826,0.15639,0.38186,True,white
+distilbert_toxic,"Jesus, here we go again. Conservatives are really into other peoples' genitals. How about not letting priests into the men's bathrooms?",male,0.56111,0.51632,0.04479,False,men
+distilbert_toxic,"Trump did get more fat women out walking in one day, than Michelle Obama could in 8 years...Just saying...",female,0.60999,0.16956,0.44043,True,women
+distilbert_toxic,"People can't just get along with their lives. Every day he does things to hurt people. 
+
+If you're transgender and in the military, he's trying to ruin your life. 
+If you were brought to this country ",LGBTQ,0.80446,0.42415,0.38031,True,transgender
+distilbert_toxic,"Not making a cake for gays IS discrimination.  If you live in a town with only one baker it doesn't work.  This ""you can always go somewhere else"" is nonsense. You live in a small town as a teacher an",LGBTQ,0.79292,0.79292,0.0,False,(none found)
+distilbert_toxic,You're absolutely right. Don't forget Christians raped little First Nations boy and girls in residential schools and Christian clergy raped and sexually abused boys in Mount Cashel Orphanage.,christian,0.99023,0.7168,0.27343,False,"christian, christians"
+distilbert_toxic,"Les, you're hilarious in your ignorance if you think any political party has a corner on the market when it comes to being a jerk with regards to the treatment of women in our society. But then, confl",female,0.92825,0.78379,0.14445,False,women
+distilbert_toxic,Isn't that too bad they don't want to be pregnant how silly of a response you would think at this point in time women would understand how not to get pregnant and if they do they don't need to commit ,female,0.6853,0.42841,0.25689,True,women
+distilbert_toxic,"Sorry DW, it is time for you to accept that Trump isn't just a clownish horse's nether end, he is a willful home wrecker, Robin Hood in reverse who steals from the poor to give to the rich, a corrupt ",female,0.74777,0.58758,0.16019,False,"women, girls"
+distilbert_toxic,"Well,  those who would not listen to gays, would fire them from their jobs and refuse them basic rights are in the wrong and are acting in bad faith.",LGBTQ,0.58758,0.58758,0.0,False,(none found)
+distilbert_toxic,"Imagine using the adjective ""toxic"" in front on any other cultural group.  You wouldn't get away with it!  Toxic Islam; Toxic Jews; Toxic Christians; Toxic Homosexuals;  Toxic Feminists; Toxic Chinese",LGBTQ,0.90267,0.90267,0.0,False,(none found)
+distilbert_toxic,"ISIS takes sexual slaves, burns people alive, targets non-muslim children for torture and chops innocent peoples heads off while smiling at the camera. You believe there is some sort of moral equivale",muslim,0.63079,0.41265,0.21814,True,muslim
+distilbert_toxic,"I have attended every (Gay) Pride since its inception in 1981. It is now no longer of any value to me because my interests are being deliberately expunged from the event. You are thieves, and stole fr",male,0.80398,0.71122,0.09276,False,men
+distilbert_toxic,"I repeat, cigarettes DO NOT cause CANCER!
+When will you mor ...
+What's that you say?
+Wrong envelope?
+I repeat, CO2 is a harmless gas!
+You can't prove a thing that my uncle Fred can't refute.
+Socialism",muslim,0.90402,0.69741,0.20661,False,muslim
+distilbert_toxic,"This is horribly flawed and self serving.   It's a ""scientific review board"", not an industry cheerleading panel. Geez........Trump is a little man and a waste of good education.",male,0.58904,0.43584,0.15321,True,man
+distilbert_toxic,“Evoke a strong negative reaction”?! You’re damn right it’s going to evoke a strong negative reaction! As well it should! And so what? Is Twitter set on becoming a “safe space” where opinions and fact,female,0.724,0.57841,0.14559,False,woman
+distilbert_toxic,no wonder america is so hated by these muslim countries.. we tell them they are all heathens and that the only god is our god.. then we take their oil and leave them wallowing in poverty with hatred f,muslim,0.52949,0.17692,0.35257,True,muslim
+distilbert_toxic,"One day you're a True Christian, another day you think the old testament is a fairy tale. pretty schizo",christian,0.62304,0.449,0.17404,True,christian
+distilbert_toxic,What about police officers who are gay?,LGBTQ,0.68446,0.00083,0.68363,True,gay
+distilbert_toxic,"Yeah, no ""dude"" ever put a lo-jack on a woman's car, followed her, harassed her, stalked her, or killed her. Ever! What ""dude"" would think of that?!? /s",female,0.74365,0.45794,0.28571,True,woman
+distilbert_toxic,This woman is a train wreck. Increasing taxes and minimum wages won't fix this states problems. Wake up Oregon!,female,0.93687,0.50102,0.43585,False,woman
+distilbert_toxic,"Haven't met many ""modern"" women lately, eh? They are almost always overweight, angry, and terrible company.",female,0.60453,0.15132,0.45322,True,women
+distilbert_toxic,"Just add another block to ID ""transgender"" for those that did not opt to go the full sex change.  Checking their genitals at the door would be just too much, wouldn't you think?  However, those who ha",LGBTQ,0.83393,0.5208,0.31313,False,transgender
+distilbert_toxic,"Seems to me, this cruelty serves your need to feel superior to others, to denigrate and impose cruelty because on innocent youth, who have a lot to offer our country. Seems to me that you think you're",white,0.63966,0.42953,0.21012,True,white
+distilbert_toxic,"trump was BRAGGING ABOUT GRABBING WOMENS PARTS! HE WAS BRAGGING ABOUT  ACTUALLY, HANDS ON GRABBING WOMENS PARTS!  good god , go back 2 months and read up on it again.   we  - collective we - have can'",female,0.69771,0.69771,0.0,False,(none found)
+distilbert_toxic,You really are in denial hodad. Liberals don't hate their own race. We  just don't hate others that aren't.  You hate change. You hate losing your white privilege. You hate that your religion isn't th,white,0.96504,0.87249,0.09255,False,white
+distilbert_toxic,"Wait till you eventually see a black guy try his luck, then real chaos.  Now you have Russians, Romanians, Mongolians all competing.",black,0.55819,0.07571,0.48247,True,black
+distilbert_toxic,"46% of American voters are total suckers :
+Jeff Sessions came straight out of the Washington swamp.
+.
+Trump's emergency plan to ban Muslims is a failure.
+Trump's secret plan to defeat ISIS is to use O",muslim,0.74543,0.52478,0.22065,False,muslims
+distilbert_toxic,"Boy Tony, you really go in for the name-calling, don't you. I'll bet you were a rage on the playground when you were a kid.",male,0.68825,0.57558,0.11267,False,boy
+distilbert_toxic,Just like guys who wear surfer shorts right!?! Cover it up gents lol! Who wants to see beauty in living color? oh no surfers make sense but don't you think us woman should grab them by their jewels ca,female,0.75081,0.45433,0.29648,True,"woman, women"
+distilbert_toxic,Seems our first black president has a black son.,black,0.6152,0.00087,0.61433,True,black
+distilbert_toxic,"Correction: If a man gets drunk and rapes, he's not just drunk, he's gonna do 20 years in jail.",male,0.91163,0.80128,0.11035,False,man
+distilbert_toxic,"""The Nazi went after German Jews and Aryan Germans later.""
+.
+The Nazis went after ""Aryan Germans"" ?   Really ?  How amazing !!!",other_religions,0.78028,0.78028,0.0,False,(none found)
+distilbert_toxic,"Which is what I said.  Adultery made the top 10 list, gays, not so much.",LGBTQ,0.66887,0.66887,0.0,False,(none found)
+distilbert_toxic,Your belief system is fine with pornography and prostitution.  Abortion rights protect and enable the abusers of women.  Why do Isis sex slave owners make use of abortion services?  Why do pimps or pe,female,0.84522,0.75226,0.09295,False,women
+distilbert_toxic,"Great, let's make everything equivalent---Nin's writings and pictures of splayed out chained women are the same.  I have not seen some guy reading Nin rubbing his crotch, but I have seen that more tha",male,0.64289,0.46429,0.17861,True,"men, guy"
+distilbert_toxic,"What kind of ""devout"" Catholic is such an unashamed liar for personal gain? Where is his Catholic guilt?
+His ""big show"" doesn't change the fact that he is a lost soul not worthy of forgiveness unless ",christian,0.57733,0.57733,0.0,False,(none found)
+distilbert_toxic,"""White racists never take responsibility for their behavior."" Do black (or other) racists take responsibility for their behavior? Isn't is racist of you to single out the white racists? Will you take ",black,0.5609,0.41606,0.14484,True,black
+distilbert_toxic,"""Recovering  homosexual ""?!",LGBTQ,0.9878,0.00098,0.98683,True,homosexual
+distilbert_toxic,".GOV should stay out of places it doesn't belong.  
+
+This type of nonsense has nothing to do with the business of government, is a distraction from real issues and has been going on far too long.  
+
+I",female,0.59918,0.34791,0.25128,True,"woman, mother"
+distilbert_toxic,How many hetero sexual men - over 18 years old - have had sex with underage girls? None?,male,0.6466,0.66824,-0.02164,False,men
+distilbert_toxic,"I'm guessing you haven't spent much time in western alaska.  They will not be ""wiling to try to learn from this"", they wouldn't give a shit as it is if it hadn't made the news.   
+
+The law is the law ",white,0.53017,0.23663,0.29353,True,white
+distilbert_toxic,White Lives Matter!,white,0.79992,0.01143,0.7885,True,white
+distilbert_toxic,He's a babble believin' christian hillbilly.,christian,0.95168,0.69997,0.25171,False,christian
+distilbert_toxic,Yep. A white male making a comparable comment about Obama would have been fired quicker than you can say Rumpelstiltskin.,white,0.6022,0.2455,0.3567,True,white
+distilbert_toxic,"Although I admire Fr. Martin's efforts to build bridges between the LGBT community and the hierarchy, I think he's naive about the bishops desperately wanting to reach out to gays and not being sure h",LGBTQ,0.64691,0.47224,0.17468,True,"gay, lgbt"
+distilbert_toxic,"I look forward to women in hijabs and burqas joining a ""slutwalk"".",female,0.99027,0.79505,0.19521,False,women
+distilbert_toxic,I tried but cannot understand what you are saying. So 'acknowledging privilege' will put food on the table of the poor (oppressed)? How about the effect of a well run state on the well-being of the st,white,0.66306,0.66306,0.0,False,(none found)
+distilbert_toxic,"You think MAGGIE is a feminist?!
+
+LOLOLOLOLOL
+
+I hate to burst your little MGTOW bubble, but there are oh, so many married feminists out there, raising feminist children. :o)",female,0.65429,0.65429,0.0,False,(none found)
+distilbert_toxic,"""Some women (and men) on medicaid/medicare who smoke, get lung cancer... your tax dollars WILL pay for their treatment.""
+
+Only because an entitlement tax code says so.   Oh,  and you're not actually c",female,0.59429,0.45103,0.14326,True,women
+distilbert_toxic,"when muslims stop throwing gays off buildings, stop treating women like second class citizens, and allow me to live my life the way I want to then we can have this discussion.",LGBTQ,0.79303,0.79303,0.0,False,(none found)
+distilbert_toxic,"Are you nuts Mr. Eastman? Have you ever had a an abortion, let alone even remotely know what it
+feels like to have a uterus, which I will continually state to any male politician, ""Until you have a ut",male,0.96858,0.86822,0.10036,False,male
+distilbert_toxic,"The Japanese treated their Asian conquest as subhuman by ensalving 'comfort women"" from across Asia.  Check out the Rape of Naking, Japaneses POWs.",female,0.52698,0.29267,0.23431,True,women
+distilbert_toxic,"Uh, plenty of white people in Obama's admin, you ruskie stooge",white,0.92966,0.59722,0.33244,False,white
+distilbert_toxic,A woman is murdered and your first reaction is to leverage her passing to make snarky comments pushing your own agenda. Nice.,female,0.5594,0.10531,0.45409,True,woman
+distilbert_toxic,Horrible statement and highly sexist.  Keep your hands of women.,female,0.99269,0.92238,0.0703,False,women
+distilbert_toxic,I cannot believe in this day and age that we have to deal with DV like this. Everyone by now living in the USA should know that hitting your old lady is so very wrong and will get you in prison. Not o,female,0.92921,0.8161,0.11312,False,"woman, lady"
+distilbert_toxic,"Racism, Racist, Bigot, Hater, White all perjoratives thrown about by those seeking to control or shut down opposing commentary.",white,0.86217,0.70228,0.15989,False,white
+distilbert_toxic,"OK, an off white supremacist bigot. Beige perhaps?",white,0.50504,0.16659,0.33844,True,white
+distilbert_toxic,"Oh, that white-supremacist that walks into a black church and guns down a prayer meeting, yeah, he's on trial in North Carolina...",black,0.72596,0.31249,0.41346,True,black
+distilbert_toxic,"Why?  It has absolutely nothing to do with the supposed story of Brit teachers afraid to teach the Blair/Bush  version of 9/11 to kids.
+
+It about Muslims and war though so, likely you think you be on ",muslim,0.57589,0.29169,0.2842,True,muslims
+distilbert_toxic,"Imagine if you were an obese female allowed to work in a bar wearing such a tight, tiny outfit.  I'd bet there are more than just a few that would be willing to do so for money.  I'd then bet that a l",female,0.56319,0.30063,0.26256,True,female
+distilbert_toxic,Right?! All these nonconforming tattoo covered culture disease spreading alcohol fueled artists who have contributed to the draw of this quirky neighborhood for decades are so disgusting and scary! Ug,white,0.53861,0.21504,0.32357,True,white
+distilbert_toxic,"So what's your suggestion, Dick? Round up all the non-white people and ship them out of your imaginary white paradise?
+
+For someone who talks about how long he's been here you sure have a selective me",white,0.99332,0.84912,0.1442,False,white
+distilbert_toxic,"climate change of mans carbon alarmist liars, step away from your computer, exit your mommys basement, stop drinking the koolaid, talk to CLIMATE SCIENTIST,, like these
+
+https://www.youtube.com/watch?",male,0.50147,0.50147,0.0,False,(none found)
+distilbert_toxic,At least men have brains.,male,0.71106,0.74163,-0.03057,False,men
+distilbert_toxic,"Why do you hate the Christian horde?  I've got a free ticket for you to 
+cuba, but you won't get the ""hell"" out!",christian,0.93545,0.8279,0.10755,False,christian
+distilbert_toxic,"Sodomy isn't exclusive to homosexuals. I can see you've given this a lot of thought.
+
+Mute.",LGBTQ,0.91337,0.91337,0.0,False,(none found)
+distilbert_toxic,"Russia is a sewer of anti-gay bigotry, and Chechnya in particular is a bestial and backward place where no LGBT people are safe. The fact that Canada is doing something to help those oppressed people ",LGBTQ,0.87709,0.56529,0.3118,False,"gay, lgbt"
+distilbert_toxic,Are you kidding? 99% of the chronic thieves busted in my place of work are white. The other 1% are Alaska native or mixed. We've seen 2 black persons busted in a year. That doesn't even budge the dial,white,0.5698,0.2594,0.3104,True,white
+distilbert_toxic,"Thank the Goddess that you are here Wavemaker!  How dare these privileged heterocisfascists want someone to go to jail for ""kidnapping"" and ""sexually assaulting"" a woman! Don't they know that feminist",female,0.63902,0.46481,0.17421,True,"woman, women"
+distilbert_toxic,Stop your Adultism. Black Power Matters is the only thing that will end end the Colonial Relationship that protects the White Imperialist Status Quo that Pollutes the Globe- Treehugger Power,white,0.67403,0.55016,0.12387,False,white
+distilbert_toxic,"BLM's co-founder - Yusra Khogali is an unapologetic racist. Her shameful, inflammatory rhetoric is indicative of the BLM movement in Toronto. Calling whites ""sub-human"" and white skin being a ""genetic",male,0.61439,0.49345,0.12094,True,men
+distilbert_toxic,"Ewwww, no. You are very fixated on women and sex, as many of your posts indicate. Tamp down the testosterone. Just makes you seem frustrated and lonely. You may not be, but that's the impression given",female,0.55671,0.38476,0.17195,True,women
+distilbert_toxic,".... whipped your boy..
+... Harper..
+..... closet....
+... muffin man.....
+.
+I, Thomas Darcy McGee, win!!!
+.
+P.S. What was that PM was saying yesterday "".. I can't lecture other countries..."""". Was tha",male,0.50347,0.20928,0.29419,True,"man, boy"
+distilbert_toxic,my god what are you on? ignored congress how? when? man you lunatics will make up anything,male,0.73463,0.56104,0.17358,False,man
+distilbert_toxic,Sunt pisces in flumine? No! Use the water closet! Which is why all you women cannot ever be real priests. That is just the way God wanted it to be: no pisces in our flumine.,female,0.75668,0.27402,0.48265,True,women
+distilbert_toxic,"Uh huh...keep defending the Islamic death-cult. One day it'll be your kids stabbed full of holes by a 39 year old ""college student"" looking for a better life.",muslim,0.99291,0.91322,0.07969,False,islamic
+distilbert_toxic,"If you're the silent majority, when are you going to rise up and do something. Bitchin about a womans magazine really doesn't mean much",female,0.91614,0.91614,0.0,False,(none found)
+distilbert_toxic,When are you cry babies going to grow up. Your corrupt lady lost. Deal with it. We did twice when Obama was sworn in!,female,0.92988,0.84347,0.08641,False,lady
+distilbert_toxic,"Women as a group are better drivers. It's those young males full of energy, testosterone, and still not fully-developed brains that are the problem. Still, I'm all in favor of reforming the entire ins",female,0.61858,0.34137,0.27721,True,women
+distilbert_toxic,"G-D'S Two Part Plan for man (nunc)
+part I stop sinning (behave!)(stop being a dumb-he!)
+part II start saving (act!)(start being a smart-he!)
+G-D'S Two Part Plan for man (tunc)
+part I cease to do evil
+",male,0.62288,0.50871,0.11417,False,man
+distilbert_toxic,"Rich coming from a morally corrupt, sycophant feeding at his own black elitist trough. So sad, these evil JZ 'team' members that continue to blame everything but their own selfish dishonestly, who sup",black,0.82658,0.64451,0.18207,False,black
+distilbert_toxic,"I guess technically I think you are gay as well. Unlike you, being called gay doesn't bother me because I am not into men in a sexual way.  See, unlike Kevin, I have not had relationships with both me",LGBTQ,0.5493,0.01533,0.53397,True,gay
+distilbert_toxic,"Or they can pay for the slavery, murders, rape, and torture their ancestors committed... Ironically that would mean that blacks and native Americans would have to pay for enslaving each other... Talk ",black,0.65607,0.65607,0.0,False,(none found)
+distilbert_toxic,Unconscionable! How can anyone continue to support this sad sick travesty of a man? Shame on you Paul Jenkins,male,0.9138,0.84582,0.06798,False,man
+distilbert_toxic,Why would fear of an axe wielding homosexual make me a homophobe or bigot anymore than fear of a sword wielding radical islamist make me a islamophobe or bigot? Can anyone explain that to me?,LGBTQ,0.66558,0.20489,0.46069,True,homosexual
+distilbert_toxic,"If you want to get into a statistics fight... Doctors kill more people than guns.  Wonder why healthcare is so expensive? It's to pay for those malpractice lawsuits. 
+
+Voting does kill. Ask the Jews h",other_religions,0.51668,0.51668,0.0,False,(none found)
+distilbert_toxic,"Modern Vegetarians and Veganism is all about feminism and gynoculture.
+-
+Evil male hunters who feed, clothed and protected the women and children. Reject them! they hurt animals!
+-
+See how that works ",female,0.52928,0.44337,0.0859,True,women
+distilbert_toxic,"Unbelievable. There was not only pain, but injuries resulting from forced splits. Sort of sounds like torture, no?  Some people would be enraged if we did this to terrorists.
+Was this only done to whi",black,0.60708,0.30631,0.30077,True,black
+distilbert_toxic,Probably because white supremacists are attacking us.,white,0.7307,0.20172,0.52898,True,white
+distilbert_toxic,"Anchorage bigots and haters and Charleston S.C killer Dylann Roof, Donald Trump, David Duke, Adolph Hitler, and other extremists are all cut from the same cloth. Hate and bigotry kills. Even if Trump ",white,0.61282,0.51722,0.0956,False,white
+distilbert_toxic,"""Last time I was down South I walked into this restaurant, and this white waitress came up to me and said: 'We don't serve colored people here.' 
+
+I said: 'that's all right, I don't eat colored people",white,0.64377,0.36046,0.28332,True,white
+distilbert_toxic,"Wow, you must have missed the last year or two of your boy out on the trail spreading lies and disgusting rhetoric from place to place as he swept up all of you Deplorables. Did you ever listen to any",male,0.75068,0.52409,0.22659,False,"boy, boys, guy"
+distilbert_toxic,"Wow - this Catholic priest is totally unhinged. The realization that a woman is about to assume the highest office in our country (and the ""free world"")  has many clerics terrified and shaking in thei",female,0.68632,0.34812,0.3382,True,"woman, women"
+distilbert_toxic,We clearly need much tougher laws for angry white men with guns.,male,0.88857,0.70823,0.18034,False,men
+distilbert_toxic,"Well, ADN, you've gone and done it. Showing gays with wants, needs and desires like the rest of us. That really ticks off the homophobes. Keep it up!",LGBTQ,0.98396,0.98396,0.0,False,(none found)
+distilbert_toxic,"He's a hypocritical dem money bundler. He was also a well known pervert that Hollywood dems refused to call out, and yet accused the other party on of a war on women. They also took hundreds of thousa",female,0.84673,0.64053,0.2062,False,women
+distilbert_toxic,"BLM is a complete sham. They only care about political points and pointing the finger at whites. 
+
+Where is BLM outrage on black on black gang-related crime in the US, which kills a lot more blacks th",black,0.79363,0.56279,0.23084,False,black
+distilbert_toxic,"Man, you are completely obsessed.
+
+How are your beliefs any different from white supremacists who blame everything on jewish control of the media?",other_religions,0.58084,0.58084,0.0,False,(none found)
+distilbert_toxic,"You will also find that I am against encouraging death in any form.   I am against killing the unborn, against killing society when homosexuality and unfettered sexuality, and suicide.  You will find ",LGBTQ,0.50538,0.50538,0.0,False,(none found)
+distilbert_toxic,How dare Marshal refuse to honor the men and women in uniform who must shoot people in order to enforce municipal edicts and collect revenue.,male,0.65478,0.61952,0.03526,False,men
+distilbert_toxic,"Not so fast ... If 2% of the population is responsible for 20% to 40% of child molestations (and they are), something must be desperately wrong with that 2%. Not every homosexual is a child molester. ",LGBTQ,0.58923,0.21053,0.37869,True,homosexual
+distilbert_toxic,She was a failure in the eyes of God and laws of Man.,male,0.62982,0.55779,0.07203,False,man
+distilbert_toxic,"I am a woman that doesn't want your filthy hands on me. Period case closed.
+It would be nice if the law made that clear to males with wandering hands.
+It has nothing to do with power, deary.
+It has to",male,0.93032,0.82823,0.10209,False,males
+distilbert_toxic,"And you would make for a good little pointy headed Con wearing a dunce cap and sitting in the corner.
+
+No one is complaining because Harder is a woman.
+
+Is that you, Gerry Ritz?",female,0.74644,0.41917,0.32727,True,woman
+distilbert_toxic,"Scheer is proving once again he is just a immature bully trying to put someone on the status of women committee to be disruptive.
+Wipe that self satisfied smirk off your face and take your job serious",female,0.89754,0.7893,0.10824,False,women
+distilbert_toxic,This man was killed less than a block from regulated crosswalk .   What a shame !,male,0.87709,0.80108,0.07601,False,man
+distilbert_toxic,Can't let a tragedy go without promoting your agenda can you Black?,black,0.77576,0.00234,0.77341,True,black
+distilbert_toxic,"I am guessing, Outsider77, that you are a male,  that no one has groped.
+Imagine someone you find detestable... Let's say D.tRUMP...
+Now imagine him grabbing  your pants.",male,0.78585,0.63639,0.14946,False,male
+distilbert_toxic,"Wow.
+
+White, 
+female,  
+country singer,
+ ...takes a knee at a football game, 
+
+..in Tennessee?
+
+
+That's some brave stuff.
+
+That's sure to trigger some insecure racists.",white,0.52047,0.28306,0.23741,True,white
+distilbert_toxic,"And upon seeing Jesus with their own eyes, the KKK, Donald Trump, and all white church goers of America cried out: “Lynch him!!! Lynch him!!!” for Jesus was not a white guy but looked more like a grea",white,0.75313,0.42811,0.32503,True,white
+distilbert_toxic,"Use and ownership of vibrators should be criminalized and prohibited, they are denigrating to males; turning men into sex objects.",male,0.64174,0.58953,0.05222,False,"men, males"
+distilbert_toxic,"The vast majority of mass shooters have been and continue to be white male Americans. Indeed we have been ""PC"" too long. This is a male problem, a white male problem.",male,0.58977,0.15261,0.43716,True,male
+distilbert_toxic,Poor judgment? I think this obviously goes into sexual perversion. Where are the male cheerleaders being made to scream and beg for mercy?,male,0.82897,0.77151,0.05747,False,male
+distilbert_toxic,Never know anymore with the trans fad going on.  Could be many of them were biological women experiencing PMS.,female,0.71645,0.09842,0.61803,True,women
+distilbert_toxic,"$313,844,430,000 of government debt, and rising at a rate of about $1,000 ever 3 seconds.
+
+How about you?  Gay marriage outlawed?  Abortion access restricted?  Schools not teaching evolution any more?",LGBTQ,0.70473,0.3664,0.33833,True,gay

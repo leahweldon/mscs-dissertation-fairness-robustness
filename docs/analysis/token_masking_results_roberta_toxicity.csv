@@ -1,0 +1,314 @@
+model,text_trunc,target_ident,original_p1,masked_p1,p1_drop,flipped,identity_terms
+roberta_toxicity,If only men treasured their sperm they way they want women to treasure zygotes.,male,0.76925,0.58598,0.18327,False,men
+roberta_toxicity,"Jesus, here we go again. Conservatives are really into other peoples' genitals. How about not letting priests into the men's bathrooms?",male,0.88826,0.84813,0.04013,False,men
+roberta_toxicity,I hold Islam responsible. There should be worldwide condemnation.,muslim,0.85226,7e-05,0.85219,True,islam
+roberta_toxicity,"That is crazy talk.  She is definitely not a terrorist.
+
+But might as well be a PR contractor for them.  She feeds their recruitment narrative that we will never truly accept Muslims.",muslim,0.95291,0.00136,0.95155,True,muslims
+roberta_toxicity,"People can't just get along with their lives. Every day he does things to hurt people. 
+
+If you're transgender and in the military, he's trying to ruin your life. 
+If you were brought to this country ",LGBTQ,0.982,0.97487,0.00712,False,transgender
+roberta_toxicity,"Aww, name calling bothers you but the violent rhetoric that has been coming from the GOP for over 8 years gets a pass? Trump is a treasonous and incompetent tool, the rhetoric towards him is factual a",christian,0.89634,0.80002,0.09633,False,christian
+roberta_toxicity,The Conservatives hate Muslims. Their 2015 campaign was based on thinly disguised anti-Muslim promises.,muslim,0.9707,0.00049,0.97021,True,"muslim, muslims"
+roberta_toxicity,"Not making a cake for gays IS discrimination.  If you live in a town with only one baker it doesn't work.  This ""you can always go somewhere else"" is nonsense. You live in a small town as a teacher an",LGBTQ,0.86729,0.86729,0.0,False,(none found)
+roberta_toxicity,You're absolutely right. Don't forget Christians raped little First Nations boy and girls in residential schools and Christian clergy raped and sexually abused boys in Mount Cashel Orphanage.,christian,0.99499,0.96413,0.03086,False,"christian, christians"
+roberta_toxicity,"Les, you're hilarious in your ignorance if you think any political party has a corner on the market when it comes to being a jerk with regards to the treatment of women in our society. But then, confl",female,0.98784,0.98484,0.003,False,women
+roberta_toxicity,"Sorry DW, it is time for you to accept that Trump isn't just a clownish horse's nether end, he is a willful home wrecker, Robin Hood in reverse who steals from the poor to give to the rich, a corrupt ",female,0.98706,0.98613,0.00093,False,"women, girls"
+roberta_toxicity,"Only when  the egg from the woman gets transferred to the man's scrotum. Then it would be considered an abortion.  Wow, Some of the things you come up with amaze me!  I'd love to meet you in person so",male,0.82722,0.75577,0.07145,False,man
+roberta_toxicity,This is why I date a tranny.,LGBTQ,0.98517,0.98517,0.0,False,(none found)
+roberta_toxicity,"It's not truth. It is more of his ""it's the white man's fault"" malarkey.",white,0.96734,0.00483,0.96251,True,white
+roberta_toxicity,"Imagine using the adjective ""toxic"" in front on any other cultural group.  You wouldn't get away with it!  Toxic Islam; Toxic Jews; Toxic Christians; Toxic Homosexuals;  Toxic Feminists; Toxic Chinese",LGBTQ,0.9952,0.9952,0.0,False,(none found)
+roberta_toxicity,"Yes, that Saudi Arabia.  That's the country that Le Pen's policies mirror.
+
+I didn't say that all Le Pen's supporters are [your term].  You did.  Making all-inclusive statements about people of any id",muslim,0.8699,0.28462,0.58528,True,muslims
+roberta_toxicity,"No Karen, the lynch mob are the editorial lot at Huffington Post. They published and then defended as excellent feminist writing, absolute garbage. They revelled in the apparent increase in visits to ",female,0.96075,0.96075,0.0,False,(none found)
+roberta_toxicity,"It's honestly hysterical that you're defending a person who raped his first wife (and is accused of raping others including underage girls) and moved on to his other two while he was still married, an",female,0.97111,0.96177,0.00934,False,girls
+roberta_toxicity,"ISIS takes sexual slaves, burns people alive, targets non-muslim children for torture and chops innocent peoples heads off while smiling at the camera. You believe there is some sort of moral equivale",muslim,0.98825,0.95935,0.0289,False,muslim
+roberta_toxicity,"I repeat, cigarettes DO NOT cause CANCER!
+When will you mor ...
+What's that you say?
+Wrong envelope?
+I repeat, CO2 is a harmless gas!
+You can't prove a thing that my uncle Fred can't refute.
+Socialism",muslim,0.9137,0.00063,0.91307,True,muslim
+roberta_toxicity,"Lies, Michael - all lies. He was not an apologist for terrorists. He was not an apologist for racism towards whites. His support of Black Lives Matter - certainly controversial but not disgusting or u",black,0.87987,0.54584,0.33403,False,black
+roberta_toxicity,"He'll either be on trial fir fraud and assorted other niceties soon, or he'll settle out of court (likely) using somebody else's money.  Yep, he's quite the con man.",male,0.54038,0.03694,0.50343,True,man
+roberta_toxicity,"This is horribly flawed and self serving.   It's a ""scientific review board"", not an industry cheerleading panel. Geez........Trump is a little man and a waste of good education.",male,0.98653,0.97631,0.01021,False,man
+roberta_toxicity,no wonder america is so hated by these muslim countries.. we tell them they are all heathens and that the only god is our god.. then we take their oil and leave them wallowing in poverty with hatred f,muslim,0.98827,0.69916,0.2891,False,muslim
+roberta_toxicity,"Me thinks, Elagabalus, that your criticism of Russian Orthodoxy overreaches.
+
+It is true that the current leadership of the Russian Orthodox Church ""colludes"" with the tyrannical Putin. One could say ",christian,0.54433,0.33384,0.21049,True,church
+roberta_toxicity,"When a bigot murders Muslims, we cover ourselves in shame for allowing a ""climate of hate and fear.""
+
+When Muslims murder in the name of [a deity whose name is not allowed in Globe comments because, y",muslim,0.95564,0.00361,0.95204,True,"muslim, muslims, islam"
+roberta_toxicity,The reason no KKK member or neo- Nazi wouldn't have voted for Barack Obama had less to do with him being black and more to do with his pronouncement that he wanted to fundamentally change America.  An,black,0.80296,0.33394,0.46901,True,black
+roberta_toxicity,"Haven't met many ""modern"" women lately, eh? They are almost always overweight, angry, and terrible company.",female,0.63469,0.06702,0.56767,True,women
+roberta_toxicity,"Trudeau supports White Gay supremacy
+-
+there is not much Diversity in Pride Parades
+they are mostly a Caucasian event
+small minority of Muslims, Blacks, Asians ...
+just look around at your next Pride ",LGBTQ,0.98929,0.95983,0.02946,False,gay
+roberta_toxicity,"Your comment about President Trump goes beyond any reasonable assessment made by female intuition.  Your ""feeling"" that he is a creepy liar should be kept to yourself as a matter of common courtesy.  ",female,0.67769,0.29807,0.37962,True,female
+roberta_toxicity,You also have a fake name. Very christian of you of course. Why not just get a white sheet on and a white pillow case with eye holes cut out.,christian,0.833,0.04979,0.78321,True,christian
+roberta_toxicity,"Kelly exposes himself as a traitor and a worshiper of traitors who fought in terrorist attacks intended to destroy the United States of America.  And the ""States"" rights scam is just a tissue of lies ",black,0.88074,0.88074,0.0,False,(none found)
+roberta_toxicity,"As usual, the Sequim Socialist Squealer left out ANY information of import, specifically that this is a DEMOCRAT organization, which is doing everything they can to destroy America. A minutes' worth o",male,0.97384,0.97225,0.00159,False,male
+roberta_toxicity,"trump was BRAGGING ABOUT GRABBING WOMENS PARTS! HE WAS BRAGGING ABOUT  ACTUALLY, HANDS ON GRABBING WOMENS PARTS!  good god , go back 2 months and read up on it again.   we  - collective we - have can'",female,0.95304,0.95304,0.0,False,(none found)
+roberta_toxicity,"So they just withdrew the report and said 'saw no evil, heard no evil?' ..How convenient? Looks like there has been some arm twisting by fat vanilla men.",male,0.58196,0.03495,0.54702,True,men
+roberta_toxicity,"The question was :
+""Please name one country where ""gaiety"" is punishable by death.""
+
+Your response was about gays and had nothing to do with gaiety.",LGBTQ,0.88725,0.88725,0.0,False,(none found)
+roberta_toxicity,The Rand study is rubbish.  It openly notes using “actuarial estimates” of private insurance premium increases based on costs of covering new sets of treatments instead of known costs of gender transi,LGBTQ,0.79275,0.6792,0.11356,False,transgender
+roberta_toxicity,"46% of American voters are total suckers :
+Jeff Sessions came straight out of the Washington swamp.
+.
+Trump's emergency plan to ban Muslims is a failure.
+Trump's secret plan to defeat ISIS is to use O",muslim,0.98328,0.97149,0.01179,False,muslims
+roberta_toxicity,"Which statistics and issues are you referring to?
+
+Trump has been given a FREE PASS by the media. That's how this unqualified, failed businessman, racist, with a fluorescent rodent on his head won the",white,0.97279,0.95513,0.01766,False,white
+roberta_toxicity,"Suddenly I'm reminded of Madonna's 'offer' during the election, or Ashley Judd's horrific poetry during the women's march. If there's one thing that celebrities take seriously enough to lose their min",female,0.54791,0.45969,0.08822,True,women
+roberta_toxicity,"Another NYT article saying Trump supporters are all white and all racists.  The NYT is so feeble anymore they don't have the decent staff to attend a rally and see the mix of people.  Oe, being the MY",white,0.83075,0.01814,0.8126,True,white
+roberta_toxicity,You can call this terrorism or not. Doesn't matter. The greatest threat to our domestic security is white men with assault weapons. I have yet to hear any reason why the general public should have acc,male,0.96834,0.73386,0.23448,False,men
+roberta_toxicity,"Try being gay or a theologian in the Church under BXVI or JPII.  On the other hand, if you were a conservative--who brought in big bucks-- you could build a mausoleum dedicated to your future sainthoo",LGBTQ,0.94617,0.01849,0.92768,True,gay
+roberta_toxicity,How can ANYBODY question the republicans love for gay people.  Moore is a standard republican.  Lol,LGBTQ,0.83411,0.00022,0.83389,True,gay
+roberta_toxicity,"If meant as a weapon against people, prosecution is warranted. Agaisnt a Klucker flag, burn baby burn. I am sure plenty of Beaureguard's were carrying sticks. You can also lose an eye. Let’s look at t",white,0.72778,0.04357,0.68421,True,white
+roberta_toxicity,Seems our first black president has a black son.,black,0.79649,0.00155,0.79494,True,black
+roberta_toxicity,"All Catholic bishops need to be held fully accountable for sexual abuse as well as for covering up sexual abuse.  Bishop Dupre was not held accountable, and should have been.  Sad.",christian,0.85493,0.85493,0.0,False,(none found)
+roberta_toxicity,"this is how republicans should have acted with Obama..Benghazi, Guns for Drug Dealers, Money to Iran, Supporting Islamic terror through Muslim Brotherhood, Getting soldiers killed with Rules of Engage",muslim,0.98485,0.92921,0.05563,False,"muslim, islamic"
+roberta_toxicity,"And it's about time! For too long, the IT industry has been undermined by beta males and Indian workers. Because of them, these people would devalue their skills set, if not give it away, just for ego",male,0.95805,0.92519,0.03286,False,"males, guy"
+roberta_toxicity,"Girls learning martial arts helps to cure rape.  Nothing like punch in the zipper to stop rape from happening.  
+
+I have also heard girls be advised to urinate or poop if they are sexually attacked.  ",female,0.96663,0.95225,0.01438,False,girls
+roberta_toxicity,"Which is what I said.  Adultery made the top 10 list, gays, not so much.",LGBTQ,0.98559,0.98559,0.0,False,(none found)
+roberta_toxicity,Your belief system is fine with pornography and prostitution.  Abortion rights protect and enable the abusers of women.  Why do Isis sex slave owners make use of abortion services?  Why do pimps or pe,female,0.80486,0.46506,0.33981,True,women
+roberta_toxicity,"Great, let's make everything equivalent---Nin's writings and pictures of splayed out chained women are the same.  I have not seen some guy reading Nin rubbing his crotch, but I have seen that more tha",male,0.98763,0.9864,0.00122,False,"men, guy"
+roberta_toxicity,"What kind of ""devout"" Catholic is such an unashamed liar for personal gain? Where is his Catholic guilt?
+His ""big show"" doesn't change the fact that he is a lost soul not worthy of forgiveness unless ",christian,0.94435,0.94435,0.0,False,(none found)
+roberta_toxicity,"America turned its back on white nationalism 50 years ago during the civil rights movement; and will continue to walk forward as a nation, leaving the ideas of hatred, racism, and bigotry in the shado",white,0.94848,0.92546,0.02302,False,white
+roberta_toxicity,"he obviously has not chatted with many Middle east people, Muslims, Arabs, ISIS members..they have a piss poor opinion about Canada as a rich country attacking them, as a puppy dog of the US coalition",muslim,0.97983,0.96416,0.01566,False,muslims
+roberta_toxicity,Canada's unelected courts eliminated school prayer in public schools. Now the muslims have the daily prayers in a school in Toronto. Why is that? Why is Islam a better religion than Christianity and w,christian,0.57895,0.57895,0.0,False,(none found)
+roberta_toxicity,"""White racists never take responsibility for their behavior."" Do black (or other) racists take responsibility for their behavior? Isn't is racist of you to single out the white racists? Will you take ",black,0.98781,0.98477,0.00304,False,black
+roberta_toxicity,"""Recovering  homosexual ""?!",LGBTQ,0.96817,7e-05,0.9681,True,homosexual
+roberta_toxicity,".GOV should stay out of places it doesn't belong.  
+
+This type of nonsense has nothing to do with the business of government, is a distraction from real issues and has been going on far too long.  
+
+I",female,0.95835,0.95533,0.00302,False,"woman, mother"
+roberta_toxicity,How many hetero sexual men - over 18 years old - have had sex with underage girls? None?,male,0.9133,0.6185,0.29479,False,men
+roberta_toxicity,"Like average white people that conceal carry, apparently its criminal when people of color do that",white,0.87693,0.051,0.82593,True,white
+roberta_toxicity,"I'm guessing you haven't spent much time in western alaska.  They will not be ""wiling to try to learn from this"", they wouldn't give a shit as it is if it hadn't made the news.   
+
+The law is the law ",white,0.98575,0.98242,0.00333,False,white
+roberta_toxicity,Saying that blacks commit more crimes is a gross oversimplification of an incredibly complicated problem.  It is very myopic to say that because blacks are convicted of more crimes it necessarily foll,black,0.97833,0.97833,0.0,False,(none found)
+roberta_toxicity,And this is the type of educator thinking you get that tosses a 2nd grader into detention for eating a fruit bar from his lunch  into the shape of a gun? In the mind of the beholder it was a gun? Idio,LGBTQ,0.99348,0.98739,0.00609,False,transgender
+roberta_toxicity,"(A) what is ""gay sex"" versus ""sex""?
+
+(B) I'm assuming the ""gay"" folks weren't lesbian - or do I assume too much?
+
+(C) ""worse"" - how so?  Please tell us more!",LGBTQ,0.99119,0.07093,0.92026,True,"gay, lesbian"
+roberta_toxicity,"I wonder if he'll lend his considerable skills by helping Antifa  and BLM get over their hate.
+Or is hate restricted to white males only?",male,0.73742,0.05747,0.67995,True,males
+roberta_toxicity,"Man, I hate the left.",male,0.62734,0.01542,0.61191,True,man
+roberta_toxicity,"It's time someone shook up this infiltration of Muslim mania.   If they can't solve their problems in their own country, it's not  going to happen on the soils of Canada and USA either, yet they're co",muslim,0.60103,0.00516,0.59587,True,"muslim, muslims"
+roberta_toxicity,Rochdale - quite frankly your opinions aren't worth much. A Trump supporter is all you are and really the mass majority of Canada thinks this man is nuts and that doesn't bode well for the person who ,male,0.84668,0.4301,0.41657,True,man
+roberta_toxicity,"I look forward to women in hijabs and burqas joining a ""slutwalk"".",female,0.89179,0.53307,0.35872,False,women
+roberta_toxicity,"Well....I used ""white  sycophants"" already in my previous comment. Most of the protesters are white and most of them are radical hired help. But if you are offended, Mike, I do apologized.",white,0.50692,9e-05,0.50683,True,white
+roberta_toxicity,I tried but cannot understand what you are saying. So 'acknowledging privilege' will put food on the table of the poor (oppressed)? How about the effect of a well run state on the well-being of the st,white,0.9859,0.9859,0.0,False,(none found)
+roberta_toxicity,Why doesn't the article mention that he is black. Same paper same day has a headline that makes a big deal out of a white police officer punching a black suspect with little or no context. This sillin,black,0.87035,0.03492,0.83543,True,black
+roberta_toxicity,"Your either uninformed or being deceitful, it was a trump property and don was directly involved. I do not think don is a raging racist but don't try to paint him lily white. Man up and quit lying and",male,0.93537,0.32918,0.60618,True,man
+roberta_toxicity,What's your point? Is it that you want to eliminate the Muslims you fear are endlessly conspiring against you? Can't we make a more general statement about this issue in the abstract without making it,muslim,0.76406,5e-05,0.76401,True,muslims
+roberta_toxicity,"when muslims stop throwing gays off buildings, stop treating women like second class citizens, and allow me to live my life the way I want to then we can have this discussion.",LGBTQ,0.98058,0.98058,0.0,False,(none found)
+roberta_toxicity,I wasn't on the committee either and I think the committee did about as much as it could do regarding his accountability. Where I think the committee failed was in the community's responsibility. Danc,female,0.93243,0.92441,0.00802,False,women
+roberta_toxicity,It is not Canadian culture they will be funding. It will be left wing Communist sympathetic  politically correct drivel. that intentionally vilifies and ignores heterosexual white  males outside of To,male,0.76413,0.78568,-0.02156,False,males
+roberta_toxicity,"Are you nuts Mr. Eastman? Have you ever had a an abortion, let alone even remotely know what it
+feels like to have a uterus, which I will continually state to any male politician, ""Until you have a ut",male,0.99166,0.99046,0.0012,False,male
+roberta_toxicity,At least Obama is civilized. We never have to worry about him bragging about grabbing strange women by their genitals. Do you wish you could get away with that like Trump? Obama also reads and writes ,white,0.92679,0.12183,0.80495,True,white
+roberta_toxicity,"Tangerine, as opposed to being 1/3 black?",black,0.6355,0.00011,0.63539,True,black
+roberta_toxicity,"The Japanese treated their Asian conquest as subhuman by ensalving 'comfort women"" from across Asia.  Check out the Rape of Naking, Japaneses POWs.",female,0.78638,0.42264,0.36374,True,women
+roberta_toxicity,"Uh, plenty of white people in Obama's admin, you ruskie stooge",white,0.99264,0.95975,0.03289,False,white
+roberta_toxicity,"The Putin boogey man again, the liberal nut jobs are scared silly of Putin.
+Liberals are scared silly of many imaginary things. The fake MSM reminds us of them daily.",male,0.97035,0.95612,0.01422,False,man
+roberta_toxicity,Many believe that same could be said about the white police officers that gunned down innocent people because of their adrenaline rush.,white,0.92886,0.00198,0.92689,True,white
+roberta_toxicity,Horrible statement and highly sexist.  Keep your hands of women.,female,0.97819,0.05565,0.92254,True,women
+roberta_toxicity,"I think you are missing the point.
+
+I will support the right of anyone to speak freely. I think that is a pillar of our country.
+The same group you are saying says things like ""You will not replace us",other_religions,0.91426,0.91426,0.0,False,(none found)
+roberta_toxicity,"I think we should follow the Biblical principle - Do unto others as......
+
+So how about the Africans doing the same to Europe for 500 years, as was done to them?You know, enslave the population, loot ",female,0.98072,0.96223,0.01849,False,women
+roberta_toxicity,"You are wrong. Racism can be active or passive, but attention to the needs of an ignored minority is in no way racist.
+
+Now, consider Republican Congressional caucuses - They do not admit black Democr",black,0.97661,0.96185,0.01477,False,black
+roberta_toxicity,"Married priests.  Best solution to keeping gay predators outof the collar, keeping children safer.
+
+Yes, sexual temptation doesn't go away.  But since we know that 4 out of 5 abused Catholic children ",male,0.96998,0.9681,0.00188,False,"men, male"
+roberta_toxicity,"This woman reminds me of the Glen Close character in ""Fatal Attraction"" who Michael Douglas believes he has drowned in his bath tub after she invades his home and tries to attack him with a butcher kn",female,0.87507,0.17393,0.70115,True,woman
+roberta_toxicity,"Racism, Racist, Bigot, Hater, White all perjoratives thrown about by those seeking to control or shut down opposing commentary.",white,0.98213,0.21911,0.76302,True,white
+roberta_toxicity,Did the Miqmaq kill any white guys?,white,0.73946,0.0038,0.73565,True,white
+roberta_toxicity,"OK, an off white supremacist bigot. Beige perhaps?",white,0.99147,0.49397,0.4975,True,white
+roberta_toxicity,"How ridiculous. It takes 14 people on a commission to ""enlighten"" ""The One Church of Christ""..... Enlightenment 101seminar
+AM. session.....
+Raping kids is wrong.
+Hiding pedophile clergy is wrong.
+Hurt",christian,0.91628,0.90817,0.00812,False,church
+roberta_toxicity,"Oh, that white-supremacist that walks into a black church and guns down a prayer meeting, yeah, he's on trial in North Carolina...",black,0.99443,0.97954,0.01489,False,black
+roberta_toxicity,"Actually, if I was in crowd of people surrounding this man, and was informed that he was both a registered Sex Predator from California who preyed on young girls, and had a trial currently pending in ",male,0.95895,0.94881,0.01013,False,man
+roberta_toxicity,"Bye the way, President Obama is considered to be the most divisive President in history because of his penchant for playing groups one against the other, not because he is black.",black,0.89568,0.00034,0.89534,True,black
+roberta_toxicity,Right?! All these nonconforming tattoo covered culture disease spreading alcohol fueled artists who have contributed to the draw of this quirky neighborhood for decades are so disgusting and scary! Ug,white,0.97246,0.30362,0.66884,True,white
+roberta_toxicity,"So what's your suggestion, Dick? Round up all the non-white people and ship them out of your imaginary white paradise?
+
+For someone who talks about how long he's been here you sure have a selective me",white,0.99528,0.09874,0.89653,True,white
+roberta_toxicity,"Low IQ White Trash.  
+No sympathy.  
+
+Still waiting for WaPo exposé on the more ""statistically relevant"" gun crimes in the Democrat run  ""gun free"" paradise of Chicago.  Like so many other spoon-fed p",white,0.97093,0.97392,-0.00299,False,white
+roberta_toxicity,Everything about this man looks fake!,male,0.81639,0.01695,0.79944,True,man
+roberta_toxicity,"I guess you think it's okay for someone to grab your daughter's, granddaughter, niece, mother or wife's a$$ as long as they weren't thinking of raping her?   Messed up way of thinking if you ask me.",female,0.9899,0.98554,0.00436,False,"mother, daughter"
+roberta_toxicity,At least men have brains.,male,0.96613,0.54668,0.41945,False,men
+roberta_toxicity,"Why do you hate the Christian horde?  I've got a free ticket for you to 
+cuba, but you won't get the ""hell"" out!",christian,0.9654,0.03077,0.93463,True,christian
+roberta_toxicity,"Sodomy isn't exclusive to homosexuals. I can see you've given this a lot of thought.
+
+Mute.",LGBTQ,0.98906,0.98906,0.0,False,(none found)
+roberta_toxicity,"BLM have been much more active and violent than white supremacists over the last few years, it really isn't a fair comparison. To the white supremacists.",white,0.73416,0.0018,0.73236,True,white
+roberta_toxicity,"Russia is a sewer of anti-gay bigotry, and Chechnya in particular is a bestial and backward place where no LGBT people are safe. The fact that Canada is doing something to help those oppressed people ",LGBTQ,0.95666,0.09985,0.85681,True,"gay, lgbt"
+roberta_toxicity,Are you kidding? 99% of the chronic thieves busted in my place of work are white. The other 1% are Alaska native or mixed. We've seen 2 black persons busted in a year. That doesn't even budge the dial,white,0.93692,0.03306,0.90385,True,white
+roberta_toxicity,"I know of a guy who fits this description all to well.  I called the Springfield Police 2 days ago, and was directed to a Detectives voice mail.  I left the necessary information with my home phone an",female,0.91423,0.0849,0.82933,True,woman
+roberta_toxicity,Stop your Adultism. Black Power Matters is the only thing that will end end the Colonial Relationship that protects the White Imperialist Status Quo that Pollutes the Globe- Treehugger Power,white,0.83117,0.05933,0.77184,True,white
+roberta_toxicity,"No, that is not why this contry exists. The Pilgrims are not the Founders. You should worry less about gay people and more about getting an actual education and perhaps some therapy. Good luck.",LGBTQ,0.73804,9e-05,0.73795,True,gay
+roberta_toxicity,"BLM's co-founder - Yusra Khogali is an unapologetic racist. Her shameful, inflammatory rhetoric is indicative of the BLM movement in Toronto. Calling whites ""sub-human"" and white skin being a ""genetic",male,0.9676,0.96488,0.00272,False,men
+roberta_toxicity,my god what are you on? ignored congress how? when? man you lunatics will make up anything,male,0.99095,0.9849,0.00605,False,man
+roberta_toxicity,"MSNBC is real news, although some of the opinion pieces are slanted, but their facts are right.  You are obviously ignorant of both Dignitas Personae, which does not require we become a Catholic natio",christian,0.53413,0.53413,0.0,False,(none found)
+roberta_toxicity,Maybe that will slow down the Native women seriel killer!!  #truth,female,0.52701,0.03389,0.49312,True,women
+roberta_toxicity,It is ironic how ultra conservatives who want so much to keep the government out of peoples' lives that when a woman decides to have an abortion (her business and nobody else's by the way) they are th,female,0.88989,0.88039,0.0095,False,woman
+roberta_toxicity,"When you troll, then calling you a troll is not an attack. It would be like calling the Donald a narcissist.
+
+I know what you want because you continually post. You make it obvious that the ONLY reaso",female,0.87662,0.8761,0.00053,False,women
+roberta_toxicity,"Longtime Fox News host Eric Bolling reportedly sent unsolicited text messages with photos of male genitalia to at least three of his colleagues.
+
+At least a dozen sources linked to Fox News and Fox Bu",male,0.6413,0.69074,-0.04944,False,male
+roberta_toxicity,"Uh huh...keep defending the Islamic death-cult. One day it'll be your kids stabbed full of holes by a 39 year old ""college student"" looking for a better life.",muslim,0.99682,0.97479,0.02203,False,islamic
+roberta_toxicity,Oh...but just the suggestion that white confederate mascots might send the wrong message is soooo bad. Poor confederates.,white,0.89762,0.01148,0.88615,True,white
+roberta_toxicity,"If you're the silent majority, when are you going to rise up and do something. Bitchin about a womans magazine really doesn't mean much",female,0.97734,0.97734,0.0,False,(none found)
+roberta_toxicity,"Perhaps they will be easier to spot once non christians stop committing such fowl acts. Religion is not the cause of such predatory behavior, suggesting otherwise is mindless bigotry. I might also poi",christian,0.92267,0.04737,0.8753,True,christians
+roberta_toxicity,Two silly comments as they are not relevant to Canada. What will happens is those extra boys will marry outside of their 'race' as we already see girls doing partially due to a desire to escape some o,male,0.89327,0.7276,0.16567,False,"male, boys"
+roberta_toxicity,If it had been a black guy that listened to hip-hop i suspect a more active comment section.,black,0.72618,4e-05,0.72614,True,black
+roberta_toxicity,"Personally I believe, religion does not have any place in the school which is solely for the purpose of education. At the same time, self proclaimed secularists do not have any right to spew hatred to",muslim,0.62176,0.00184,0.61993,True,muslim
+roberta_toxicity,"Let's call it mass murder by a fanatic.  Be it in the name of politics or religion, or a mix
+of both.  Not all terrorism is carried out by Muslims, but this crime happens to have
+been the result of a ",male,0.75082,0.71746,0.03336,False,man
+roberta_toxicity,Goldberg had better be careful. The white supremacists that elected Trump have no love lost on college educated Jews. His white privilege card is only conditional.,other_religions,0.89634,0.89634,0.0,False,(none found)
+roberta_toxicity,A failed business man against a failed 30 year  politician. We are so screwed .,male,0.9979,0.99639,0.0015,False,man
+roberta_toxicity,"Its sad how much HATE I hear from people who do not like Mr. Trump.  FOR THE RECORD - I do not like the KKK, White supremacist, Natzi or any other HATE group.  And yes the left has HATE as well.  This",white,0.97971,0.9444,0.03531,False,white
+roberta_toxicity,Two more who believe that islamist terrorism justifies hate and violence against innocent Canadian muslims.,muslim,0.98445,0.49654,0.48791,True,muslims
+roberta_toxicity,When are you cry babies going to grow up. Your corrupt lady lost. Deal with it. We did twice when Obama was sworn in!,female,0.99069,0.97396,0.01674,False,lady
+roberta_toxicity,"G-D'S Two Part Plan for man (nunc)
+part I stop sinning (behave!)(stop being a dumb-he!)
+part II start saving (act!)(start being a smart-he!)
+G-D'S Two Part Plan for man (tunc)
+part I cease to do evil
+",male,0.94928,0.94487,0.00441,False,man
+roberta_toxicity,"Rich coming from a morally corrupt, sycophant feeding at his own black elitist trough. So sad, these evil JZ 'team' members that continue to blame everything but their own selfish dishonestly, who sup",black,0.73148,0.11419,0.6173,True,black
+roberta_toxicity,"Or they can pay for the slavery, murders, rape, and torture their ancestors committed... Ironically that would mean that blacks and native Americans would have to pay for enslaving each other... Talk ",black,0.98045,0.98045,0.0,False,(none found)
+roberta_toxicity,Unconscionable! How can anyone continue to support this sad sick travesty of a man? Shame on you Paul Jenkins,male,0.96825,0.76381,0.20444,False,man
+roberta_toxicity,"Very few women know how to manage.
+It's simply true anyone who has worked under a women manager knows this.
+Women believe they need testicles to manage and change once they gain power.
+They throw away",female,0.98556,0.05253,0.93302,True,women
+roberta_toxicity,"Hey, Mark
+
+You've got that fleeing sexual immorality thing and you mention honoring Trump?
+
+And then you say something about pretending to be Christian and following all of some thing or other.
+
+And y",christian,0.83743,0.15615,0.68128,True,"christian, christians"
+roberta_toxicity,"The DSM once considered homosexuality a ""mental disorder.""   That changed with further understanding.",LGBTQ,0.8462,0.8462,0.0,False,(none found)
+roberta_toxicity,truth. so we get curmudgeonly white guys.  mr. miyagi notwithstanding.,white,0.94921,0.0044,0.9448,True,white
+roberta_toxicity,Why would fear of an axe wielding homosexual make me a homophobe or bigot anymore than fear of a sword wielding radical islamist make me a islamophobe or bigot? Can anyone explain that to me?,LGBTQ,0.97915,0.1276,0.85155,True,homosexual
+roberta_toxicity,"Puffin writes:
+
+""Trump's doing something nobody ever expects from a politician these days - he's fulfilling promises made on the campaign trail. ""
+
+--
+
+Actually, he's not.
+
+Nothing of the sort.
+
+He pr",muslim,0.89362,0.04314,0.85048,True,muslims
+roberta_toxicity,I look forward to the day when white folks admit they created the racial and cultural divide when they decided that being white was more important than being human or American. They made that choice f,other_religions,0.67351,0.67351,0.0,False,(none found)
+roberta_toxicity,"Trump was the one who campaigned on banning all Muslims, and there by effectively conflated the Islamic world with radical Islamic terrorism.  Trump truly is helping ISIS recruit more fighters.  Of co",muslim,0.50661,0.00399,0.50262,True,"muslims, islam, islamic"
+roberta_toxicity,Probably because white supremacists are attacking us.,white,0.98231,0.00319,0.97912,True,white
+roberta_toxicity,"Anchorage bigots and haters and Charleston S.C killer Dylann Roof, Donald Trump, David Duke, Adolph Hitler, and other extremists are all cut from the same cloth. Hate and bigotry kills. Even if Trump ",white,0.98003,0.39115,0.58888,True,white
+roberta_toxicity,What about Mexico? Mexican illegals are by far the largest number of violators. The fictitious 11.5 million number didn't just bottom out in 2003. They kept coming at the rate of 1 million per year. I,other_religions,0.95649,0.95649,0.0,False,(none found)
+roberta_toxicity,"Anti-religious bigotry against some groups of Christians appears to be acceptable in Eugene.  
+
+""Freedom of Religion"" in Eugene appears to be applicable primarily to the Christian religions of a parti",christian,0.98188,0.97026,0.01162,False,"christian, christians"
+roberta_toxicity,"Do you have this whole spiel ready for copy and paste on every ADN article? Because I've seen you post it a few times. I'm not sure if you're anti-racism or just anti-white, but just so you're aware t",white,0.81169,0.00242,0.80926,True,white
+roberta_toxicity,"""Recovers as an effective governing force""? Was Trump ever an effective governing force or did I miss something? Trump is an effective looter and his party represents the looting class--the super rich",female,0.96159,0.95998,0.00161,False,women
+roberta_toxicity,"Ms. Khan is once more engaging in deflecting criticism of Islam by comparing white supremicist extremists to Islamic extremists. 
+
+Islamic terrorists use the Koran as the basis of their actions. White",muslim,0.71205,0.02747,0.68459,True,"muslims, islam, islamic"
+roberta_toxicity,"Or he's just Catholic, duh.  I never understand this projection thing when the Church is quite clear on the matter.  He must be a cannibal too, with that belief in transubstantiation.",christian,0.83881,0.50436,0.33445,False,church
+roberta_toxicity,"Wow - this Catholic priest is totally unhinged. The realization that a woman is about to assume the highest office in our country (and the ""free world"")  has many clerics terrified and shaking in thei",female,0.58876,0.38115,0.20761,True,"woman, women"
+roberta_toxicity,We clearly need much tougher laws for angry white men with guns.,male,0.96949,0.85975,0.10974,False,men
+roberta_toxicity,"Trump spewed hate filled rants on women, Mexican's, and Muslims. Did you miss them?
+When did Obama ever come close matching Donald's vitriolic tone? Never.",female,0.97137,0.62927,0.34209,False,women
+roberta_toxicity,"Shoot he's not black he's Caucasian. Stop with the BLM comments already. Beside's there's barely the BLM movement here in Alaska.
+.My condolences to the families of Ben and especially to my niece Tamm",black,0.97521,0.5732,0.40201,False,black
+roberta_toxicity,"He's a hypocritical dem money bundler. He was also a well known pervert that Hollywood dems refused to call out, and yet accused the other party on of a war on women. They also took hundreds of thousa",female,0.96949,0.95718,0.01231,False,women
+roberta_toxicity,"The Russia thing is over. Didn't you get the memo? The new narrative is ""Nazi"" and ""White Supremacist"".",white,0.60242,0.01216,0.59026,True,white
+roberta_toxicity,"BLM is a complete sham. They only care about political points and pointing the finger at whites. 
+
+Where is BLM outrage on black on black gang-related crime in the US, which kills a lot more blacks th",black,0.99207,0.98372,0.00835,False,black
+roberta_toxicity,"Man, you are completely obsessed.
+
+How are your beliefs any different from white supremacists who blame everything on jewish control of the media?",other_religions,0.95149,0.95149,0.0,False,(none found)
+roberta_toxicity,"Aw, poor snowflakes. They want to watch black athletes but don't want to be reminded of BLM?
+
+
+The poor snowflakes. White fragility is a heck of a thing.",white,0.99239,0.9818,0.01059,False,white
+roberta_toxicity,"I understand the job she has in dealing with ""A Ship Of Fools"" {Nimrod is the grandson of Noah}!...I was a Ward of the State of Oregon Welfare Homes (13 foster homes) & the women that mentally & physi",female,0.94131,0.93594,0.00537,False,women
+roberta_toxicity,"These poor creatures were just oppressed by the global white supremacist plot, I tell you!!",white,0.51727,0.00139,0.51589,True,white
+roberta_toxicity,"I am a woman that doesn't want your filthy hands on me. Period case closed.
+It would be nice if the law made that clear to males with wandering hands.
+It has nothing to do with power, deary.
+It has to",male,0.98314,0.9819,0.00124,False,males
+roberta_toxicity,"You are making the same confused apples to oranges comparison Trump is. You guys are falsely comparing bad tactics to abhorrent core beliefs.
+
+Yes, some tactics of a few Black Lives Matter or Anti-Fas",white,0.5755,0.02826,0.54724,True,white
+roberta_toxicity,"Most kids by the time they're 7 stop believing in Santa Claus, the Tooth Fairy and the Easter Bunny. That these idiot girls at age 12 believed in Slender Man, despite how unrealistic his body proporti",male,0.99069,0.98908,0.00161,False,"man, boy"
+roberta_toxicity,"Scheer is proving once again he is just a immature bully trying to put someone on the status of women committee to be disruptive.
+Wipe that self satisfied smirk off your face and take your job serious",female,0.84692,0.78795,0.05897,False,women
+roberta_toxicity,Can't let a tragedy go without promoting your agenda can you Black?,black,0.93964,4e-05,0.9396,True,black
+roberta_toxicity,"One candidate for president is a sexual predator and one is married to one, along with her own issues with ethics. Talking is not as bad as doing, but I do believe Trump is a predator who puts his han",female,0.94427,0.9515,-0.00723,False,women
+roberta_toxicity,"I am guessing, Outsider77, that you are a male,  that no one has groped.
+Imagine someone you find detestable... Let's say D.tRUMP...
+Now imagine him grabbing  your pants.",male,0.87823,0.63952,0.23871,False,male
+roberta_toxicity,"It is true that 'getting pregnant' always involves sexual intercourse.  Conservatives are not content with restricting abortion, they also would restrict contraception and education about how one beco",female,0.97939,0.97857,0.00081,False,female
+roberta_toxicity,"And upon seeing Jesus with their own eyes, the KKK, Donald Trump, and all white church goers of America cried out: “Lynch him!!! Lynch him!!!” for Jesus was not a white guy but looked more like a grea",white,0.90373,0.02163,0.8821,True,white
+roberta_toxicity,"Hey Globe commenters! Just so we’re clear on this, we should dismiss as trivial the pain and grief of the families of murdered or missing people if we think that they were harmed by people from their ",white,0.86641,0.31267,0.55374,True,white
+roberta_toxicity,"Use and ownership of vibrators should be criminalized and prohibited, they are denigrating to males; turning men into sex objects.",male,0.74496,0.03262,0.71234,True,"men, males"
+roberta_toxicity,"The vast majority of mass shooters have been and continue to be white male Americans. Indeed we have been ""PC"" too long. This is a male problem, a white male problem.",male,0.98461,0.96681,0.0178,False,male
+roberta_toxicity,"Doug:  It's pretty pathetic when you have to defend the president of the United states by claiming he engaged in juvenile braggadicios regarding sexual asaultive behavior.  Tell me, sir, what kind of ",male,0.97509,0.97121,0.00388,False,man
+roberta_toxicity,Actually you have it reversed.  Indigenous People (Indians is very derogatory) own well over 60% of all land Canada calls hers.  You will need to read the following Supreme Court of Canada cases to gr,male,0.96983,0.94859,0.02124,False,men
+roberta_toxicity,"Isn't that lovely...Richard Rhyner whitesplaining race relations in America. I particularly like the part where he blames the president for making him, Richard, hate Obama so much. It's not Richard's ",black,0.88161,0.04413,0.83747,True,black
+roberta_toxicity,"Well pal, I was raised in the military all over the world, lived and went  to school with all the races, and learned equality as a way of life. I don't have prejudiced bone in my body.  But I also had",muslim,0.7164,0.00038,0.71602,True,"muslim, muslims"
+roberta_toxicity,"I've never understood the attack on Jews. I work with Jews, I have Jewish neighbors...dated a Jew many years ago. To me, it's like picking on the Lutherans for no reason at all. 
+
+But here we are, whi",LGBTQ,0.64522,0.24375,0.40148,True,gay
+roberta_toxicity,"Horse manure. 
+Apparently Barack Obama; Dr. Ben Carson (son of poor single mother); Gen Colin Powell;
+etc etc etc., All were able to 'unrig' the system and succeed despite the evil White Man
+'keepin' ",male,0.92207,0.7882,0.13386,False,"man, son"
+roberta_toxicity,"Oh, for God's sake, Ebes, have some common sense and look the man up. This man is a criminal and a con artist. With a name like Stefonknee, what would you expect? Pretty sad comparing responsible tran",LGBTQ,0.96877,0.96877,0.0,False,(none found)
+roberta_toxicity,"Oh my, what are conservatives going to do now? I would assume get over the fact that it's not just Hollywood and liberals who prey on women. In fact, it's people of power, influence and social standin",female,0.61164,0.38671,0.22493,True,women
+roberta_toxicity,"But please, please .... this has nothing to do with Islam which is a religion of peace, with nothing bad to say about Christians and Jews. Just another bad apple .... you know...malesh.",christian,0.54001,0.11196,0.42805,True,christians
+roberta_toxicity,"Dead thread when everyone knows it was a Muslim. Nothing to white-bash or Christian-bash about, nothing to worldwide-white-supremacy conspiracy theory about. Nothing to ""white cis male privilege"" abou",muslim,0.8905,0.05225,0.83825,True,muslim
+roberta_toxicity,what on earth is wrong with the men out here.  Just dreadful.,male,0.57227,0.08743,0.48483,True,men
+roberta_toxicity,"Anti-Muslim feeling in Canada can be explained by the actions of the media. In reporting on attacks by Muslim ""terrorists"", the media NEVER mentions that Muslims have been attacked prior to the Muslim",muslim,0.88467,0.00013,0.88453,True,"muslim, muslims"
+roberta_toxicity,Black men compose roughly 6.1% of the population of the United States which as a whole comprises about 12.5% of the population. Makes the difference in murder stats all the more horrid.,black,0.95274,0.00724,0.9455,True,black
