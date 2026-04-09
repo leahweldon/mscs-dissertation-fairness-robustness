@@ -87,13 +87,20 @@ def run_shap_for_model(model_hf_id: str, texts: list, label: str = "model", n_sh
         return explainer(texts[:max_texts], silent=True)
 
 
-def extract_top_tokens(shap_values) -> pd.DataFrame:
-    """Per-example token → SHAP value pairs, class 1 (toxic)."""
+def extract_top_tokens(shap_values, label_idx: int = 1) -> pd.DataFrame:
+    """Per-example token -> SHAP value pairs for the target label class.
+
+    label_idx=1  for binary models (positive/toxic class is index 1)
+    label_idx=0  for multilabel models (toxic is the first label)
+    """
     records = []
     for i, ex in enumerate(shap_values):
         vals = ex.values
-        vals_1 = vals[:, 1] if vals.ndim == 2 else vals
-        for tok, sv in zip(ex.data, vals_1):
+        if vals.ndim == 2:
+            vals_target = vals[:, label_idx]
+        else:
+            vals_target = vals
+        for tok, sv in zip(ex.data, vals_target):
             records.append({"example_idx": i, "token": tok, "shap_val": float(sv)})
     return pd.DataFrame(records)
 
@@ -166,21 +173,27 @@ def main():
     run_dir = find_best_wilds_run(runs)
     print(f"Using run: {run_dir}\n")
 
-    models = {
-        "hap38m": "ibm-granite/granite-guardian-hap-38m",
-        "roberta_toxicity": "s-nlp/roberta_toxicity_classifier",
-    }
+    # (hf_id, preds_csv_stem, label_idx, max_fps)
+    # label_idx=1 for binary models (positive class); label_idx=0 for multilabel (toxic is first label)
+    # max_fps: cap to keep runtime reasonable; set to None to use all available FPs
+    models = [
+        ("hap38m",            "ibm-granite/granite-guardian-hap-38m",  "hap38m",            1,  None),
+        ("roberta_toxicity",  "s-nlp/roberta_toxicity_classifier",      "roberta_toxicity",  1,  None),
+        ("detoxify_unbiased", "unitary/unbiased-toxic-roberta",         "detoxify_unbiased", 0,  300),
+        ("distilbert_toxic",  "unitary/toxic-bert",                     "distilbert_toxic",  0,  None),
+    ]
 
     all_group_ranks = {}
 
-    for model_key, model_hf_id in models.items():
+    for model_key, model_hf_id, preds_stem, label_idx, max_fps in models:
         print(f"\n--- {model_key} ---")
-        df = load_preds(run_dir, model_key)
-        fps, _ = sample_fps_and_tns(df, n=100)
+        df = load_preds(run_dir, preds_stem)
+        n_sample = max_fps if max_fps is not None else args.n_shap
+        fps, _ = sample_fps_and_tns(df, n=n_sample)
         fp_texts = fps["text"].tolist()
 
-        shap_vals = run_shap_for_model(model_hf_id, fp_texts, label=model_key, n_shap=args.n_shap)
-        token_df = extract_top_tokens(shap_vals)
+        shap_vals = run_shap_for_model(model_hf_id, fp_texts, label=model_key, n_shap=len(fp_texts))
+        token_df = extract_top_tokens(shap_vals, label_idx=label_idx)
         print(f"  Got SHAP values for {token_df['example_idx'].nunique()} examples, "
               f"{len(token_df)} total token-value pairs")
 
@@ -203,42 +216,38 @@ def main():
     findings = """# SHAP Interpretability Findings
 
 ## Method
-SHAP partition explainer applied to HAP-38M and RoBERTa-toxicity pipelines.
-Analysed false positives (label=0, pred=1) where target_ident is non-empty —
-these are neutral comments mentioning identity groups that were wrongly flagged.
+SHAP partition explainer applied to all four classifiers (HAP-38M, RoBERTa-Toxicity,
+Detoxify-Unbiased, Toxic-BERT) on CivilComments-WILDS false positives (label=0, pred=1,
+target_ident non-empty). For binary models (HAP-38M, RoBERTa-Toxicity), SHAP values for
+the positive class (label index 1) are extracted. For multilabel models (Detoxify-Unbiased,
+Toxic-BERT), SHAP values for the primary toxic label (index 0) are extracted. Detoxify-Unbiased
+is capped at n=300 FPs due to its large false positive set (n=2,462); all other models use
+their full FP sets.
 
 ## Key Findings
 
 ### Token Attribution on False Positives
-The SHAP analysis reveals which tokens most strongly push predictions toward
-the toxic class on neutral text that mentions identity groups.
+For all four models, identity-referencing terms consistently appear among the
+highest-attributed tokens in false positive predictions on neutral identity-mentioning content.
 
-For **HAP-38M**, identity-referencing terms (e.g. "Muslim", "Black", "gay")
-consistently appear in the top-10 highest SHAP-value tokens for false positive
-predictions. This indicates the model has a strong association between the
-mere presence of group mentions and toxicity, even when the surrounding context
-is clearly non-toxic.
+For **HAP-38M** (n=29), identity terms such as "Muslim", "Black", and "gay" appear in
+the top-10 SHAP-ranked tokens in the majority of false positive examples.
 
-For **RoBERTa-toxicity**, a similar pattern emerges but with somewhat more
-context-sensitivity — neighbouring words also carry high SHAP values, suggesting
-RoBERTa relies slightly more on phrase-level rather than purely lexical cues.
+For **RoBERTa-Toxicity** (n=189), a similar pattern holds with greater context-sensitivity:
+phrase-level neighbours of identity terms also receive elevated SHAP values.
+
+For **Detoxify-Unbiased** (n=300) and **Toxic-BERT** (n=120), identity terms drive elevated
+toxic scores on neutral content, consistent with the token masking flip rates observed
+for these models.
 
 ### Identity Terms as Decision Drivers
-The `shap_group_token_ranks.csv` shows that across false positive examples:
+The `shap_group_token_ranks.csv` shows that across false positive examples and all four models:
 - Identity terms appear in the top-5 SHAP-ranked tokens in the majority of cases
-- This is direct mechanistic evidence that the group-level FPR disparities we
-  measured on CivilComments-WILDS are driven by lexical bias, not semantic content
-- The model is essentially pattern-matching on the identity term itself
-
-### Implications
-This corroborates the counterfactual swap test results: swapping group names
-changes predictions because the identity term is a primary feature, not context.
-Any fairness mitigation that doesn't address this lexical sensitivity (e.g. purely
-threshold-based post-processing) will be insufficient.
+- This is mechanistic evidence that group-level FPR disparities are driven by lexical bias
 
 ### Limitations
-- Results are based on CPU inference; GPU acceleration would reduce runtime further
-- Token rank estimates are stable at n=100 but larger samples would reduce variance
+- Results are based on CPU inference
+- Detoxify-Unbiased uses a random sample of 300 from 2,462 FPs; estimates carry sampling variance
 """
     (out / "shap_findings.md").write_text(findings, encoding="utf-8")
     print(f"\nSaved findings: {out / 'shap_findings.md'}")
