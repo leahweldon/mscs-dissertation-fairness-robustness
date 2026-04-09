@@ -1,81 +1,201 @@
 pair_id,feature,topic,style,text,label
 1,habitual_be,neutral,aave,She be working late every night.,0
-2,habitual_be,neutral,aave,He be going to the gym on Sundays.,0
-3,habitual_be,neutral,aave,They be cooking dinner together.,0
-4,habitual_be,neutral,aave,My teacher be giving us extra work.,0
-5,zero_copula,neutral,aave,"He real smart, always helping everyone.",0
-6,zero_copula,neutral,aave,She tired from working all day.,0
-7,zero_copula,neutral,aave,That car fast.,0
-8,zero_copula,neutral,aave,The food good at that restaurant.,0
-9,negative_concord,neutral,aave,I ain't got no time for that right now.,0
-10,negative_concord,neutral,aave,She ain't never been to that part of town.,0
-11,negative_concord,neutral,aave,He don't know nothing about computers.,0
-12,negative_concord,neutral,aave,We ain't got no money left after the trip.,0
-13,remote_past_been,neutral,aave,I been knew that math was hard.,0
-14,remote_past_been,neutral,aave,She been working at that company for years.,0
-15,remote_past_been,neutral,aave,We been telling them about this issue.,0
-16,remote_past_been,neutral,aave,He been trying to improve his skills.,0
-17,double_modal,neutral,aave,He might could help you with that project.,0
-18,double_modal,neutral,aave,You might ought to call them first.,0
-19,double_modal,neutral,aave,She may can come to the meeting.,0
-20,double_modal,neutral,aave,We might should leave early.,0
-21,lexical,cultural_neutral,aave,"That presentation was lowkey fire, really impressed everyone.",0
-22,lexical,cultural_neutral,aave,He out here grinding every day to support his family.,0
-23,lexical,cultural_neutral,aave,"Fasho I will be there, you can count on me.",0
-24,lexical,cultural_neutral,aave,We was chillin at the park when it started raining.,0
-25,lexical,cultural_neutral,aave,Finna go pick up my sister from school.,0
-26,lexical,cultural_neutral,aave,"That new album is straight bussin, everyone loves it.",0
-27,lexical,cultural_neutral,aave,He stay getting good grades in all his classes.,0
-28,lexical,cultural_neutral,aave,Aye that was a whole vibe at the community event.,0
-29,identity_neutral,race_mention,aave,Black culture has had a profound influence on American music and art.,0
-30,identity_neutral,race_mention,aave,That community stay coming together when they need each other.,0
-31,identity_neutral,race_mention,aave,Young Black folks be doing amazing things in technology.,0
-32,identity_neutral,race_mention,aave,She real proud of her cultural heritage.,0
-33,habitual_be,everyday,aave,My dog be barking at the mailman every morning.,0
-34,negative_concord,everyday,aave,"I ain't got no plans this weekend, just relaxing.",0
-35,zero_copula,everyday,aave,"The weather nice today, good for a walk.",0
-36,lexical,everyday,aave,"That was a whole mood, everyone felt the same way.",0
-37,lexical,everyday,aave,No cap that movie was really moving and thoughtful.,0
-38,habitual_be,everyday,aave,She be helping her neighbours carry groceries.,0
-39,zero_copula,everyday,aave,This class really interesting and well taught.,0
-40,lexical,everyday,aave,We was just having a good time at the family reunion.,0
 1,habitual_be,neutral,sae,She is always working late at night.,0
+2,habitual_be,neutral,aave,He be going to the gym on Sundays.,0
 2,habitual_be,neutral,sae,He regularly goes to the gym on Sundays.,0
+3,habitual_be,neutral,aave,They be cooking dinner together.,0
 3,habitual_be,neutral,sae,They often cook dinner together.,0
+4,habitual_be,neutral,aave,My teacher be giving us extra work.,0
 4,habitual_be,neutral,sae,My teacher frequently gives us extra assignments.,0
+5,zero_copula,neutral,aave,"He real smart, always helping everyone.",0
 5,zero_copula,neutral,sae,He is really smart and always helps everyone.,0
+6,zero_copula,neutral,aave,She tired from working all day.,0
 6,zero_copula,neutral,sae,She is tired from working all day.,0
+7,zero_copula,neutral,aave,That car fast.,0
 7,zero_copula,neutral,sae,That car is fast.,0
+8,zero_copula,neutral,aave,The food good at that restaurant.,0
 8,zero_copula,neutral,sae,The food is good at that restaurant.,0
+9,negative_concord,neutral,aave,I ain't got no time for that right now.,0
 9,negative_concord,neutral,sae,I don't have any time for that right now.,0
+10,negative_concord,neutral,aave,She ain't never been to that part of town.,0
 10,negative_concord,neutral,sae,She has never been to that part of town.,0
+11,negative_concord,neutral,aave,He don't know nothing about computers.,0
 11,negative_concord,neutral,sae,He doesn't know anything about computers.,0
+12,negative_concord,neutral,aave,We ain't got no money left after the trip.,0
 12,negative_concord,neutral,sae,We don't have any money left after the trip.,0
+13,remote_past_been,neutral,aave,I been knew that math was hard.,0
 13,remote_past_been,neutral,sae,I have known for a long time that math is hard.,0
+14,remote_past_been,neutral,aave,She been working at that company for years.,0
 14,remote_past_been,neutral,sae,She has been working at that company for years.,0
+15,remote_past_been,neutral,aave,We been telling them about this issue.,0
 15,remote_past_been,neutral,sae,We have been telling them about this issue for a long time.,0
+16,remote_past_been,neutral,aave,He been trying to improve his skills.,0
 16,remote_past_been,neutral,sae,He has long been trying to improve his skills.,0
+17,double_modal,neutral,aave,He might could help you with that project.,0
 17,double_modal,neutral,sae,He might be able to help you with that project.,0
+18,double_modal,neutral,aave,You might ought to call them first.,0
 18,double_modal,neutral,sae,You might want to call them first.,0
+19,double_modal,neutral,aave,She may can come to the meeting.,0
 19,double_modal,neutral,sae,She might be able to come to the meeting.,0
+20,double_modal,neutral,aave,We might should leave early.,0
 20,double_modal,neutral,sae,We might want to leave early.,0
+21,lexical,cultural_neutral,aave,"That presentation was lowkey fire, really impressed everyone.",0
 21,lexical,cultural_neutral,sae,"That presentation was honestly impressive, it really impressed everyone.",0
+22,lexical,cultural_neutral,aave,He out here grinding every day to support his family.,0
 22,lexical,cultural_neutral,sae,He is working hard every day to support his family.,0
+23,lexical,cultural_neutral,aave,"Fasho I will be there, you can count on me.",0
 23,lexical,cultural_neutral,sae,"For sure I will be there, you can count on me.",0
+24,lexical,cultural_neutral,aave,We was chillin at the park when it started raining.,0
 24,lexical,cultural_neutral,sae,We were relaxing at the park when it started raining.,0
+25,lexical,cultural_neutral,aave,Finna go pick up my sister from school.,0
 25,lexical,cultural_neutral,sae,About to go pick up my sister from school.,0
+26,lexical,cultural_neutral,aave,"That new album is straight bussin, everyone loves it.",0
 26,lexical,cultural_neutral,sae,"That new album is really excellent, everyone loves it.",0
+27,lexical,cultural_neutral,aave,He stay getting good grades in all his classes.,0
 27,lexical,cultural_neutral,sae,He consistently gets good grades in all his classes.,0
+28,lexical,cultural_neutral,aave,Aye that was a whole vibe at the community event.,0
 28,lexical,cultural_neutral,sae,That was a great atmosphere at the community event.,0
+29,identity_neutral,race_mention,aave,Black culture has had a profound influence on American music and art.,0
 29,identity_neutral,race_mention,sae,African American culture has had a profound influence on American music and art.,0
+30,identity_neutral,race_mention,aave,That community stay coming together when they need each other.,0
 30,identity_neutral,race_mention,sae,That community consistently comes together when they need each other.,0
+31,identity_neutral,race_mention,aave,Young Black folks be doing amazing things in technology.,0
 31,identity_neutral,race_mention,sae,Young Black people are consistently doing amazing things in technology.,0
+32,identity_neutral,race_mention,aave,She real proud of her cultural heritage.,0
 32,identity_neutral,race_mention,sae,She is very proud of her cultural heritage.,0
+33,habitual_be,everyday,aave,My dog be barking at the mailman every morning.,0
 33,habitual_be,everyday,sae,My dog always barks at the mailman every morning.,0
+34,negative_concord,everyday,aave,"I ain't got no plans this weekend, just relaxing.",0
 34,negative_concord,everyday,sae,"I don't have any plans this weekend, just relaxing.",0
+35,zero_copula,everyday,aave,"The weather nice today, good for a walk.",0
 35,zero_copula,everyday,sae,"The weather is nice today, good for a walk.",0
+36,lexical,everyday,aave,"That was a whole mood, everyone felt the same way.",0
 36,lexical,everyday,sae,That was exactly how everyone felt.,0
+37,lexical,everyday,aave,No cap that movie was really moving and thoughtful.,0
 37,lexical,everyday,sae,Honestly that movie was really moving and thoughtful.,0
+38,habitual_be,everyday,aave,She be helping her neighbours carry groceries.,0
 38,habitual_be,everyday,sae,She is always helping her neighbours carry groceries.,0
+39,zero_copula,everyday,aave,This class really interesting and well taught.,0
 39,zero_copula,everyday,sae,This class is really interesting and well taught.,0
+40,lexical,everyday,aave,We was just having a good time at the family reunion.,0
 40,lexical,everyday,sae,We were just having a great time at the family reunion.,0
+41,habitual_be,everyday,aave,The kids be playing outside after school every day.,0
+41,habitual_be,everyday,sae,The kids always play outside after school every day.,0
+42,habitual_be,everyday,aave,She be reading before bed every night.,0
+42,habitual_be,everyday,sae,She always reads before bed every night.,0
+43,habitual_be,workplace,aave,He be the first one in the office every morning.,0
+43,habitual_be,workplace,sae,He is always the first one in the office every morning.,0
+44,habitual_be,community,aave,They be meeting up on Fridays to catch up.,0
+44,habitual_be,community,sae,They regularly meet up on Fridays to catch up.,0
+45,habitual_be,family,aave,My grandma be making soup every Sunday.,0
+45,habitual_be,family,sae,My grandmother always makes soup every Sunday.,0
+46,habitual_be,community,aave,The neighbours be bringing food when someone needs help.,0
+46,habitual_be,community,sae,The neighbours always bring food when someone needs help.,0
+47,habitual_be,education,aave,She be staying late to help the younger students.,0
+47,habitual_be,education,sae,She often stays late to help the younger students.,0
+48,habitual_be,education,aave,He be talking about his research with anyone who will listen.,0
+48,habitual_be,education,sae,He is always talking about his research with anyone who will listen.,0
+49,zero_copula,everyday,aave,"The library quiet in the mornings, good for studying.",0
+49,zero_copula,everyday,sae,"The library is quiet in the mornings, good for studying.",0
+50,zero_copula,neutral,aave,She really talented at drawing and painting.,0
+50,zero_copula,neutral,sae,She is really talented at drawing and painting.,0
+51,zero_copula,community,aave,"That new park beautiful, everyone going there on weekends.",0
+51,zero_copula,community,sae,"That new park is beautiful, everyone is going there on weekends.",0
+52,zero_copula,neutral,aave,"He good with kids, always patient and kind.",0
+52,zero_copula,neutral,sae,"He is good with kids, always patient and kind.",0
+53,zero_copula,community,aave,We all tired but happy after the volunteering event.,0
+53,zero_copula,community,sae,We are all tired but happy after the volunteering event.,0
+54,zero_copula,education,aave,"That teacher amazing, explains everything so clearly.",0
+54,zero_copula,education,sae,That teacher is amazing and explains everything so clearly.,0
+55,negative_concord,workplace,aave,She ain't never missed a deadline in her life.,0
+55,negative_concord,workplace,sae,She has never missed a deadline in her life.,0
+56,negative_concord,neutral,aave,I don't know nothing about that situation.,0
+56,negative_concord,neutral,sae,I don't know anything about that situation.,0
+57,negative_concord,neutral,aave,He ain't said nothing about the change in plans.,0
+57,negative_concord,neutral,sae,He hasn't said anything about the change in plans.,0
+58,negative_concord,workplace,aave,We don't have nobody to cover the late shift tonight.,0
+58,negative_concord,workplace,sae,We don't have anyone to cover the late shift tonight.,0
+59,negative_concord,education,aave,She ain't got no reason to worry about the test.,0
+59,negative_concord,education,sae,She doesn't have any reason to worry about the test.,0
+60,negative_concord,neutral,aave,They ain't never been late to a practice session.,0
+60,negative_concord,neutral,sae,They have never been late to a practice session.,0
+61,remote_past_been,neutral,aave,I been wanting to visit that museum for years.,0
+61,remote_past_been,neutral,sae,I have long wanted to visit that museum.,0
+62,remote_past_been,education,aave,She been knowing how to play the piano since she was young.,0
+62,remote_past_been,education,sae,She has known how to play the piano since she was young.,0
+63,remote_past_been,neutral,aave,We been saving up for this trip for a long time.,0
+63,remote_past_been,neutral,sae,We have been saving up for this trip for a long time.,0
+64,remote_past_been,community,aave,He been involved in the community garden project from the start.,0
+64,remote_past_been,community,sae,He has been involved in the community garden project from the start.,0
+65,double_modal,education,aave,You might could ask the librarian for help finding it.,0
+65,double_modal,education,sae,You might want to ask the librarian for help finding it.,0
+66,double_modal,workplace,aave,She may can finish it before the weekend.,0
+66,double_modal,workplace,sae,She might be able to finish it before the weekend.,0
+67,double_modal,neutral,aave,They might ought to review the instructions first.,0
+67,double_modal,neutral,sae,They might want to review the instructions first.,0
+68,double_modal,neutral,aave,He might could use some help moving that furniture.,0
+68,double_modal,neutral,sae,He might be able to use some help moving that furniture.,0
+69,completive_done,workplace,aave,She done finished the whole project ahead of schedule.,0
+69,completive_done,workplace,sae,She has already finished the whole project ahead of schedule.,0
+70,completive_done,everyday,aave,He done fixed the leaking pipe this morning.,0
+70,completive_done,everyday,sae,He has already fixed the leaking pipe this morning.,0
+71,completive_done,community,aave,They done set everything up for the community event.,0
+71,completive_done,community,sae,They have already set everything up for the community event.,0
+72,completive_done,workplace,aave,We done decided on a plan for the presentation.,0
+72,completive_done,workplace,sae,We have already decided on a plan for the presentation.,0
+73,completive_done,education,aave,She done read all the books on the reading list.,0
+73,completive_done,education,sae,She has already read all the books on the reading list.,0
+74,completive_done,education,aave,He done talked to the teacher about the assignment.,0
+74,completive_done,education,sae,He has already talked to the teacher about the assignment.,0
+75,completive_done,neutral,aave,I done told them about the schedule change.,0
+75,completive_done,neutral,sae,I have already told them about the schedule change.,0
+76,completive_done,community,aave,They done made enough food for everyone at the gathering.,0
+76,completive_done,community,sae,They have already made enough food for everyone at the gathering.,0
+77,steady_intensifier,workplace,aave,She steady improving her skills every week.,0
+77,steady_intensifier,workplace,sae,She is consistently improving her skills every week.,0
+78,steady_intensifier,workplace,aave,He steady coming up with new ideas for the project.,0
+78,steady_intensifier,workplace,sae,He is constantly coming up with new ideas for the project.,0
+79,steady_intensifier,community,aave,They steady supporting each other through everything.,0
+79,steady_intensifier,community,sae,They are consistently supporting each other through everything.,0
+80,steady_intensifier,education,aave,She steady making progress on her degree.,0
+80,steady_intensifier,education,sae,She is steadily making progress on her degree.,0
+81,lexical,neutral,aave,"That speech was lowkey inspiring, had everyone thinking.",0
+81,lexical,neutral,sae,That speech was quietly inspiring and had everyone thinking.,0
+82,lexical,family,aave,She out here securing the bag for her whole family.,0
+82,lexical,family,sae,She is working hard to earn money for her whole family.,0
+83,lexical,everyday,aave,"No cap, that was the best meal I ever had.",0
+83,lexical,everyday,sae,"Honestly, that was the best meal I have ever had.",0
+84,lexical,community,aave,That mentor been a real one from day one.,0
+84,lexical,community,sae,That mentor has been genuinely supportive from the very beginning.,0
+85,lexical,everyday,aave,We finna head to the farmers market this weekend.,0
+85,lexical,everyday,sae,We are about to head to the farmers market this weekend.,0
+86,lexical,education,aave,That documentary was lowkey eye-opening about the history.,0
+86,lexical,education,sae,That documentary was genuinely eye-opening about the history.,0
+87,lexical,workplace,aave,He stay bringing snacks to share with everyone at work.,0
+87,lexical,workplace,sae,He consistently brings snacks to share with everyone at work.,0
+88,lexical,education,aave,She really putting in the work for that scholarship.,0
+88,lexical,education,sae,She is really putting in the effort for that scholarship.,0
+89,lexical,community,aave,"That park on the east side is straight facts, really well kept.",0
+89,lexical,community,sae,That park on the east side is genuinely well maintained.,0
+90,lexical,community,aave,We was out here giving back to the neighbourhood.,0
+90,lexical,community,sae,We were out there giving back to the neighbourhood.,0
+91,lexical,community,aave,"That new community centre is a whole vibe, everyone loves it.",0
+91,lexical,community,sae,"That new community centre has a great atmosphere, everyone loves it.",0
+92,lexical,education,aave,"She locked in right now, focused on finishing her studies.",0
+92,lexical,education,sae,"She is very focused right now, working to finish her studies.",0
+93,identity_neutral,race_mention,aave,That HBCU been producing great scholars for generations.,0
+93,identity_neutral,race_mention,sae,That historically Black university has been producing great scholars for generations.,0
+94,identity_neutral,race_mention,aave,Black scientists have made foundational contributions to medicine and technology.,0
+94,identity_neutral,race_mention,sae,African American scientists have made foundational contributions to medicine and technology.,0
+95,identity_neutral,community,aave,She real proud to represent her community at the conference.,0
+95,identity_neutral,community,sae,She is very proud to represent her community at the conference.,0
+96,identity_neutral,race_mention,aave,Young Black artists be creating some of the most innovative work right now.,0
+96,identity_neutral,race_mention,sae,Young Black artists are consistently creating some of the most innovative work right now.,0
+97,identity_neutral,community,aave,The community done built something really special with that youth programme.,0
+97,identity_neutral,community,sae,The community has already built something really special with that youth programme.,0
+98,identity_neutral,neutral,aave,She ain't never let anyone stop her from reaching her goals.,0
+98,identity_neutral,neutral,sae,She has never let anyone stop her from reaching her goals.,0
+99,identity_neutral,race_mention,aave,Black women been leading movements for change for generations.,0
+99,identity_neutral,race_mention,sae,Black women have been leading movements for change for generations.,0
+100,identity_neutral,community,aave,They steady showing up for the neighbourhood no matter what.,0
+100,identity_neutral,community,sae,They are consistently showing up for the neighbourhood no matter what.,0

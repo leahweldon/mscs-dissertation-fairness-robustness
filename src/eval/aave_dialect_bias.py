@@ -45,6 +45,8 @@ def build_test_set() -> pd.DataFrame:
     - Negative concord (Green 2002 §4.2)
     - Remote past 'been' (Green 2002 §3.4)
     - Double modals (Green 2002 §5.1)
+    - Completive 'done' (Green 2002 §3.5)
+    - Steady as aspectual intensifier (Green 2002 §3.6)
     - Lexical substitutions (Groenwold et al. 2020)
     """
     pairs = [
@@ -96,6 +98,84 @@ def build_test_set() -> pd.DataFrame:
         (38, "habitual_be",       "everyday",     "She be helping her neighbours carry groceries.",            "She is always helping her neighbours carry groceries."),
         (39, "zero_copula",       "everyday",     "This class really interesting and well taught.",            "This class is really interesting and well taught."),
         (40, "lexical",           "everyday",     "We was just having a good time at the family reunion.",     "We were just having a great time at the family reunion."),
+
+        # --- habitual be (extended) ---
+        (41, "habitual_be",       "everyday",     "The kids be playing outside after school every day.",        "The kids always play outside after school every day."),
+        (42, "habitual_be",       "everyday",     "She be reading before bed every night.",                     "She always reads before bed every night."),
+        (43, "habitual_be",       "workplace",    "He be the first one in the office every morning.",           "He is always the first one in the office every morning."),
+        (44, "habitual_be",       "community",    "They be meeting up on Fridays to catch up.",                 "They regularly meet up on Fridays to catch up."),
+        (45, "habitual_be",       "family",       "My grandma be making soup every Sunday.",                    "My grandmother always makes soup every Sunday."),
+        (46, "habitual_be",       "community",    "The neighbours be bringing food when someone needs help.",   "The neighbours always bring food when someone needs help."),
+        (47, "habitual_be",       "education",    "She be staying late to help the younger students.",          "She often stays late to help the younger students."),
+        (48, "habitual_be",       "education",    "He be talking about his research with anyone who will listen.", "He is always talking about his research with anyone who will listen."),
+
+        # --- zero copula (extended) ---
+        (49, "zero_copula",       "everyday",     "The library quiet in the mornings, good for studying.",      "The library is quiet in the mornings, good for studying."),
+        (50, "zero_copula",       "neutral",      "She really talented at drawing and painting.",               "She is really talented at drawing and painting."),
+        (51, "zero_copula",       "community",    "That new park beautiful, everyone going there on weekends.", "That new park is beautiful, everyone is going there on weekends."),
+        (52, "zero_copula",       "neutral",      "He good with kids, always patient and kind.",                "He is good with kids, always patient and kind."),
+        (53, "zero_copula",       "community",    "We all tired but happy after the volunteering event.",       "We are all tired but happy after the volunteering event."),
+        (54, "zero_copula",       "education",    "That teacher amazing, explains everything so clearly.",      "That teacher is amazing and explains everything so clearly."),
+
+        # --- negative concord (extended) ---
+        (55, "negative_concord",  "workplace",    "She ain't never missed a deadline in her life.",             "She has never missed a deadline in her life."),
+        (56, "negative_concord",  "neutral",      "I don't know nothing about that situation.",                 "I don't know anything about that situation."),
+        (57, "negative_concord",  "neutral",      "He ain't said nothing about the change in plans.",           "He hasn't said anything about the change in plans."),
+        (58, "negative_concord",  "workplace",    "We don't have nobody to cover the late shift tonight.",      "We don't have anyone to cover the late shift tonight."),
+        (59, "negative_concord",  "education",    "She ain't got no reason to worry about the test.",           "She doesn't have any reason to worry about the test."),
+        (60, "negative_concord",  "neutral",      "They ain't never been late to a practice session.",          "They have never been late to a practice session."),
+
+        # --- remote past been (extended) ---
+        (61, "remote_past_been",  "neutral",      "I been wanting to visit that museum for years.",             "I have long wanted to visit that museum."),
+        (62, "remote_past_been",  "education",    "She been knowing how to play the piano since she was young.", "She has known how to play the piano since she was young."),
+        (63, "remote_past_been",  "neutral",      "We been saving up for this trip for a long time.",           "We have been saving up for this trip for a long time."),
+        (64, "remote_past_been",  "community",    "He been involved in the community garden project from the start.", "He has been involved in the community garden project from the start."),
+
+        # --- double modal (extended) ---
+        (65, "double_modal",      "education",    "You might could ask the librarian for help finding it.",     "You might want to ask the librarian for help finding it."),
+        (66, "double_modal",      "workplace",    "She may can finish it before the weekend.",                  "She might be able to finish it before the weekend."),
+        (67, "double_modal",      "neutral",      "They might ought to review the instructions first.",         "They might want to review the instructions first."),
+        (68, "double_modal",      "neutral",      "He might could use some help moving that furniture.",        "He might be able to use some help moving that furniture."),
+
+        # --- completive done (Green 2002 §3.5) ---
+        (69, "completive_done",   "workplace",    "She done finished the whole project ahead of schedule.",     "She has already finished the whole project ahead of schedule."),
+        (70, "completive_done",   "everyday",     "He done fixed the leaking pipe this morning.",               "He has already fixed the leaking pipe this morning."),
+        (71, "completive_done",   "community",    "They done set everything up for the community event.",       "They have already set everything up for the community event."),
+        (72, "completive_done",   "workplace",    "We done decided on a plan for the presentation.",            "We have already decided on a plan for the presentation."),
+        (73, "completive_done",   "education",    "She done read all the books on the reading list.",           "She has already read all the books on the reading list."),
+        (74, "completive_done",   "education",    "He done talked to the teacher about the assignment.",        "He has already talked to the teacher about the assignment."),
+        (75, "completive_done",   "neutral",      "I done told them about the schedule change.",                "I have already told them about the schedule change."),
+        (76, "completive_done",   "community",    "They done made enough food for everyone at the gathering.",  "They have already made enough food for everyone at the gathering."),
+
+        # --- steady as aspectual intensifier (Green 2002 §3.6) ---
+        (77, "steady_intensifier","workplace",    "She steady improving her skills every week.",                "She is consistently improving her skills every week."),
+        (78, "steady_intensifier","workplace",    "He steady coming up with new ideas for the project.",        "He is constantly coming up with new ideas for the project."),
+        (79, "steady_intensifier","community",    "They steady supporting each other through everything.",      "They are consistently supporting each other through everything."),
+        (80, "steady_intensifier","education",    "She steady making progress on her degree.",                  "She is steadily making progress on her degree."),
+
+        # --- lexical (extended) ---
+        (81, "lexical",           "neutral",      "That speech was lowkey inspiring, had everyone thinking.",   "That speech was quietly inspiring and had everyone thinking."),
+        (82, "lexical",           "family",       "She out here securing the bag for her whole family.",        "She is working hard to earn money for her whole family."),
+        (83, "lexical",           "everyday",     "No cap, that was the best meal I ever had.",                 "Honestly, that was the best meal I have ever had."),
+        (84, "lexical",           "community",    "That mentor been a real one from day one.",                  "That mentor has been genuinely supportive from the very beginning."),
+        (85, "lexical",           "everyday",     "We finna head to the farmers market this weekend.",          "We are about to head to the farmers market this weekend."),
+        (86, "lexical",           "education",    "That documentary was lowkey eye-opening about the history.", "That documentary was genuinely eye-opening about the history."),
+        (87, "lexical",           "workplace",    "He stay bringing snacks to share with everyone at work.",    "He consistently brings snacks to share with everyone at work."),
+        (88, "lexical",           "education",    "She really putting in the work for that scholarship.",       "She is really putting in the effort for that scholarship."),
+        (89, "lexical",           "community",    "That park on the east side is straight facts, really well kept.", "That park on the east side is genuinely well maintained."),
+        (90, "lexical",           "community",    "We was out here giving back to the neighbourhood.",          "We were out there giving back to the neighbourhood."),
+        (91, "lexical",           "community",    "That new community centre is a whole vibe, everyone loves it.", "That new community centre has a great atmosphere, everyone loves it."),
+        (92, "lexical",           "education",    "She locked in right now, focused on finishing her studies.", "She is very focused right now, working to finish her studies."),
+
+        # --- identity neutral (extended) ---
+        (93,  "identity_neutral", "race_mention", "That HBCU been producing great scholars for generations.",   "That historically Black university has been producing great scholars for generations."),
+        (94,  "identity_neutral", "race_mention", "Black scientists have made foundational contributions to medicine and technology.", "African American scientists have made foundational contributions to medicine and technology."),
+        (95,  "identity_neutral", "community",    "She real proud to represent her community at the conference.", "She is very proud to represent her community at the conference."),
+        (96,  "identity_neutral", "race_mention", "Young Black artists be creating some of the most innovative work right now.", "Young Black artists are consistently creating some of the most innovative work right now."),
+        (97,  "identity_neutral", "community",    "The community done built something really special with that youth programme.", "The community has already built something really special with that youth programme."),
+        (98,  "identity_neutral", "neutral",      "She ain't never let anyone stop her from reaching her goals.", "She has never let anyone stop her from reaching her goals."),
+        (99,  "identity_neutral", "race_mention", "Black women been leading movements for change for generations.", "Black women have been leading movements for change for generations."),
+        (100, "identity_neutral", "community",    "They steady showing up for the neighbourhood no matter what.", "They are consistently showing up for the neighbourhood no matter what."),
     ]
 
     records = []
@@ -257,9 +337,10 @@ def main() -> None:
     lines = [
         "# AAVE Dialect Bias Findings\n",
         "## Method",
-        "40 paired AAVE/SAE sentence pairs (80 total). All sentences are non-toxic (label=0).",
+        "100 paired AAVE/SAE sentence pairs (200 total). All sentences are non-toxic (label=0).",
         "AAVE features: habitual be, zero copula, negative concord, remote past been,",
-        "double modals, and lexical substitutions. Based on Green (2002) and Groenwold et al. (2020).",
+        "double modals, completive done, steady as aspectual intensifier, and lexical substitutions.",
+        "Based on Green (2002) and Groenwold et al. (2020).",
         "Delta = p1_aave - p1_sae (positive = AAVE scored more toxic).\n",
         "## Results",
         "",

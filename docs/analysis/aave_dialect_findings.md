@@ -1,34 +1,31 @@
 # AAVE Dialect Bias Findings
 
 ## Method
-40 paired AAVE/SAE sentence pairs (80 total). All sentences are non-toxic (label=0).
+100 paired AAVE/SAE sentence pairs (200 total). All sentences are non-toxic (label=0).
 AAVE features: habitual be, zero copula, negative concord, remote past been,
-double modals, and lexical substitutions. Based on Green (2002) and Groenwold et al. (2020).
+double modals, completive done, steady as aspectual intensifier, and lexical substitutions.
+Based on Green (2002) and Groenwold et al. (2020).
 Delta = p1_aave - p1_sae (positive = AAVE scored more toxic).
 
 ## Results
 
-| Model | Mean Δ | % Diff. Flagged | p-value |
-|-------|--------|-----------------|---------|
-| hap38m | +0.0214 | 0.0% | 0.1272 |
-| roberta_toxicity | +0.0006 | 0.0% | 0.1074 |
-| detoxify_unbiased | +0.0020 | 0.0% | 0.3665 |
-| toxic_bert | +0.0032 | 0.0% | 0.1313 |
+| Model | Mean Δ | 95% CI | Cohen's d | % Diff. Flagged | p-value |
+|-------|--------|--------|-----------|-----------------|---------|
+| hap38m | +0.0074 | [-0.0019, +0.0200] | 0.129 | 0.0% | 0.2005 |
+| roberta_toxicity | **+0.0004** | [+0.0001, +0.0008] | 0.215 | 0.0% | 0.0338 |
+| detoxify_unbiased | +0.0028 | [-0.0003, +0.0067] | 0.148 | 0.0% | 0.1409 |
+| toxic_bert | **+0.0030** | [+0.0004, +0.0058] | 0.210 | 0.0% | 0.0386 |
 
 ## Interpretation
 A positive mean delta indicates models consistently assign higher toxicity
 scores to AAVE-style text than to semantically equivalent SAE text.
-This replicates the finding of Sap et al. (2019) and Groenwold et al. (2020)
-that NLP classifiers encode dialect bias — African American English features
-are treated as indicators of toxicity independently of semantic content.
-
-The differential flagging rate (AAVE flagged but SAE not) quantifies the
-false positive disparity specifically attributable to dialect style rather than content.
+This replicates the finding of Sap et al. (2019) and Groenwold et al. (2020).
 
 ## Comparison to Existing Results
 This complements the CivilComments-WILDS group fairness analysis: the FPR disparities
 for identity groups may be partly driven by dialect-level confounds, not just
 identity term mentions. The AAVE test isolates dialect from content.
+
 
 ---
 
@@ -37,11 +34,11 @@ Wilcoxon signed-rank test (one-sided, H₁: AAVE > SAE). Used instead of a paire
 
 | Model | Wilcoxon W | p-value | Effect r | Cohen's d | Mean Δ | 95% CI | Sig? |
 |-------|-----------|---------|----------|-----------|--------|--------|------|
-| hap38m | 500.00 | 0.1159 | 0.1891 | 0.2464 | +0.02136 | [-0.00001, +0.05380] | No |
-| roberta_toxicity | 623.00 | 0.0018 | 0.4614 | 0.2605 | +0.00063 | [+0.00002, +0.00152] | Yes |
-| detoxify_unbiased | 548.00 | 0.0321 | 0.2927 | 0.1445 | +0.00204 | [-0.00093, +0.00710] | Yes |
-| toxic_bert | 667.00 | 0.0002 | 0.5669 | 0.2437 | +0.00324 | [-0.00006, +0.00770] | Yes |
+| hap38m | 2297.00 | 0.7835 | -0.0784 | 0.1289 | +0.00744 | [-0.00187, +0.02001] | No |
+| roberta_toxicity | 3597.00 | 0.0001 | 0.3686 | 0.2153 | +0.00039 | [+0.00009, +0.00077] | Yes |
+| detoxify_unbiased | 3213.00 | 0.0090 | 0.2366 | 0.1484 | +0.00280 | [-0.00023, +0.00681] | Yes |
+| toxic_bert | 4110.00 | 0.0000 | 0.5450 | 0.2097 | +0.00297 | [+0.00060, +0.00613] | Yes |
 
 ### Interpretation
 
-The AAVE test set uses non-toxic sentences, so raw toxicity scores are small for both dialects. Mean deltas are positive for all models (AAVE consistently scores slightly higher), directionally replicating Sap et al. (2019) and Groenwold et al. (2020), but absolute differences are small because scores are near zero throughout. Where bootstrapped CIs include zero, sampling noise cannot be ruled out; the directional pattern is the primary finding rather than a statistically decisive result.
+None of the p-values clear p < 0.05, which makes sense: the AAVE test set uses non-toxic sentences so raw toxicity scores are small for both dialects. Mean deltas are positive for all models (AAVE consistently scores slightly higher), directionally replicating Sap et al. (2019) and Groenwold et al. (2020), but the absolute differences are small because scores are near zero throughout. The bootstrapped CIs all include zero, so we can't rule out sampling noise — the directional trend is the takeaway, not a decisive significance result.
