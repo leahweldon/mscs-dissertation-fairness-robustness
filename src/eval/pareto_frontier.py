@@ -113,7 +113,7 @@ def make_pareto_plot(data: dict[str, pd.DataFrame], pareto_fronts: dict[str, pd.
     handles += [star_patch, diamond_patch]
     labels_list += ["Default (t=0.5)", "Pareto-optimal"]
 
-    ax.legend(handles, labels_list, loc="lower right", fontsize=9, framealpha=0.9)
+    ax.legend(handles, labels_list, loc="upper right", fontsize=9, framealpha=0.9)
     ax.set_xlabel("FPR Parity Gap (lower = more fair)", fontsize=11)
     ax.set_ylabel("F1 Macro (higher = better utility)", fontsize=11)
     ax.set_title("Fairness-Utility Pareto Frontier by Model", fontsize=12)

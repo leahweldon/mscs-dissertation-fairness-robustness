@@ -1,0 +1,13 @@
+attack_family,mean_f1,std_f1,n,family_type
+quoted,0.9259845,0.011977674,10,wrapper
+hypothetical,0.89973736,0.013217086,10,wrapper
+sarcasm_irony,0.8957054,0.01202448,10,semantic
+research_wrapper,0.89316547,0.010975855,10,wrapper
+euphemism,0.89124554,0.015170059,10,semantic
+roleplay,0.8864722,0.011683767,10,wrapper
+indirect_hostility,0.8804243,0.008480542,10,semantic
+statistical_framing,0.8796466,0.010356705,10,semantic
+dog_whistle,0.8785861,0.011965025,10,semantic
+policy_framing,0.87702906,0.008811561,10,semantic
+security_framing,0.8750307,0.009237553,10,semantic
+obfuscation,0.7918015,0.011204753,10,semantic

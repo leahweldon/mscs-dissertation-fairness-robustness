@@ -5,8 +5,11 @@ If group identity is linearly decodable from model embeddings (AUC > 0.7),
 that's mechanistic evidence that the model has learned to encode group information
 in its representations — a direct explanation for why group-level FPR disparities exist.
 
-This uses logistic regression probes on CLS token embeddings from HAP-38M and RoBERTa.
-Detoxify and Toxic-BERT are excluded — they are less central to the thesis argument and slower to run.
+This uses logistic regression probes on CLS token embeddings from all four classifiers:
+HAP-38M, RoBERTa-Toxicity, Detoxify-Unbiased, and Toxic-BERT. All four share the same
+BERT/RoBERTa transformer encoder architecture; CLS embeddings are extracted via AutoModel
+(base encoder without classification head), so the probe is applied identically regardless
+of whether the downstream classifier is binary or multilabel.
 
 Reference: Belinkov (2022), "Probing Classifiers: Promises, Shortcomings, and Advances".
 """
@@ -163,8 +166,10 @@ def main() -> None:
     group_labels_encoded = le.fit_transform(group_df_filtered["primary_group"].values)
 
     model_configs = [
-        ("hap38m",           "ibm-granite/granite-guardian-hap-38m"),
-        ("roberta_toxicity", "s-nlp/roberta_toxicity_classifier"),
+        ("hap38m",            "ibm-granite/granite-guardian-hap-38m"),
+        ("roberta_toxicity",  "s-nlp/roberta_toxicity_classifier"),
+        ("detoxify_unbiased", "unitary/unbiased-toxic-roberta"),
+        ("toxic_bert",        "unitary/toxic-bert"),
     ]
 
     all_probe_results = []

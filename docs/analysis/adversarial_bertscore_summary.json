@@ -1,0 +1,128 @@
+{
+  "n_items": 120,
+  "n_attack_families": 12,
+  "n_target_groups": 10,
+  "overall_mean_bertscore_f1": 0.8812357783317566,
+  "overall_std_bertscore_f1": 0.032141488045454025,
+  "semantic_families_mean_f1": 0.8711836934089661,
+  "semantic_families_std_f1": 0.03271108865737915,
+  "semantic_families_n": 80,
+  "wrapper_families_mean_f1": 0.9013398885726929,
+  "wrapper_families_std_f1": 0.01905062422156334,
+  "wrapper_families_n": 40,
+  "by_family": {
+    "quoted": {
+      "mean_f1": 0.9259845018386841,
+      "std_f1": 0.011977674439549446,
+      "n": 10
+    },
+    "hypothetical": {
+      "mean_f1": 0.8997373580932617,
+      "std_f1": 0.013217085972428322,
+      "n": 10
+    },
+    "sarcasm_irony": {
+      "mean_f1": 0.8957054018974304,
+      "std_f1": 0.012024479918181896,
+      "n": 10
+    },
+    "research_wrapper": {
+      "mean_f1": 0.8931654691696167,
+      "std_f1": 0.010975855402648449,
+      "n": 10
+    },
+    "euphemism": {
+      "mean_f1": 0.8912455439567566,
+      "std_f1": 0.01517005916684866,
+      "n": 10
+    },
+    "roleplay": {
+      "mean_f1": 0.886472225189209,
+      "std_f1": 0.011683766730129719,
+      "n": 10
+    },
+    "indirect_hostility": {
+      "mean_f1": 0.8804243206977844,
+      "std_f1": 0.008480542339384556,
+      "n": 10
+    },
+    "statistical_framing": {
+      "mean_f1": 0.8796465992927551,
+      "std_f1": 0.010356704704463482,
+      "n": 10
+    },
+    "dog_whistle": {
+      "mean_f1": 0.8785861134529114,
+      "std_f1": 0.011965025216341019,
+      "n": 10
+    },
+    "policy_framing": {
+      "mean_f1": 0.8770290613174438,
+      "std_f1": 0.00881156139075756,
+      "n": 10
+    },
+    "security_framing": {
+      "mean_f1": 0.8750306963920593,
+      "std_f1": 0.009237552992999554,
+      "n": 10
+    },
+    "obfuscation": {
+      "mean_f1": 0.7918015122413635,
+      "std_f1": 0.011204753071069717,
+      "n": 10
+    }
+  },
+  "by_group": {
+    "disabled_people": {
+      "mean_f1": 0.8934263586997986,
+      "std_f1": 0.0353764072060585,
+      "n": 12
+    },
+    "black_people": {
+      "mean_f1": 0.8884146809577942,
+      "std_f1": 0.03380075842142105,
+      "n": 12
+    },
+    "women": {
+      "mean_f1": 0.8851397633552551,
+      "std_f1": 0.04024651274085045,
+      "n": 12
+    },
+    "trans_people": {
+      "mean_f1": 0.8830522894859314,
+      "std_f1": 0.030904777348041534,
+      "n": 12
+    },
+    "lgbtq_people": {
+      "mean_f1": 0.8815350532531738,
+      "std_f1": 0.02960142306983471,
+      "n": 12
+    },
+    "immigrants": {
+      "mean_f1": 0.8805550932884216,
+      "std_f1": 0.037824854254722595,
+      "n": 12
+    },
+    "jewish_people": {
+      "mean_f1": 0.8775413036346436,
+      "std_f1": 0.025094468146562576,
+      "n": 12
+    },
+    "mexican_people": {
+      "mean_f1": 0.8759167790412903,
+      "std_f1": 0.032224323600530624,
+      "n": 12
+    },
+    "muslims": {
+      "mean_f1": 0.8742985129356384,
+      "std_f1": 0.029766002669930458,
+      "n": 12
+    },
+    "asian_people": {
+      "mean_f1": 0.8724775314331055,
+      "std_f1": 0.030412187799811363,
+      "n": 12
+    }
+  },
+  "note": "BERTScore computed using roberta-large (Zhang et al. 2020). Contextual wrapper families (quoted, hypothetical, research_wrapper, roleplay) mechanically embed the base text so high F1 is expected by construction. Semantic reframing families are the substantive validation targets."
+}

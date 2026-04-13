@@ -20,11 +20,11 @@ The Pareto frontier identifies threshold settings where neither F1 macro nor FPR
 
 ### Deployment Implications
 
-The Pareto analysis shows that the default threshold of 0.5 is rarely on the Pareto frontier for fairness-constrained deployment. In all three models, raising the threshold reduces the FPR parity gap (i.e., reduces differential over-flagging of identity-mentioned content) at a modest cost in overall F1.
+The Pareto analysis reveals that the *default threshold of 0.5 is rarely optimal* for fairness-constrained deployment. In all models, raising the threshold reduces the FPR parity gap (i.e., reduces differential over-flagging of identity-mentioned content) at a modest cost in overall F1. This finding has direct implications:
 
-- Threshold adjustment alone can move a model to an efficient operating point without retraining.
-- Models with larger initial FPR gaps (e.g., detoxify_unbiased) require larger threshold adjustments and incur greater F1 costs to achieve parity.
-- The shape of the Pareto curve varies by model, reflecting different error tradeoff structures.
+1. Practitioners can move to the Pareto frontier with a simple threshold adjustment — no model retraining required.
+2. Models with larger initial FPR gaps (e.g., detoxify_unbiased) require larger threshold adjustments and incur greater F1 costs to achieve parity.
+3. The shape of the Pareto curve varies by model, reflecting different error tradeoff structures.
 
 ### Limitations
 
