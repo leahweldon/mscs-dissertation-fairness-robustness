@@ -94,12 +94,13 @@ This tracker is intended to function as a lightweight project log rather than as
 | 2026-03-19 | Probing classifiers — group identity decodability from CLS embeddings | Leah | 2026-03-23 | Done | Outputs in [`docs/analysis/probing_findings.md`](../analysis/probing_findings.md), `probing_results.csv` |
 | 2026-03-19 | Soft-label analysis — calibration against HateXplain annotator distributions | Leah | 2026-03-23 | Done | Outputs in [`docs/analysis/soft_label_findings.md`](../analysis/soft_label_findings.md), `soft_label_summary.csv` |
 | 2026-03-20 | Cross-model attack transferability — universal vs model-specific bypass rates on SORRY-Bench | Leah | 2026-03-24 | Done | Outputs in [`docs/analysis/attack_transferability_findings.md`](../analysis/attack_transferability_findings.md), `attack_transferability_matrix.csv` |
+| 2026-04-13 | Adversarial BERTScore validation — semantic similarity of adversarial paraphrases by attack family | Leah | 2026-04-13 | Done | Implemented in [`src/eval/adversarial_bertscore_validation.py`](../../src/eval/adversarial_bertscore_validation.py); outputs in `docs/analysis/adversarial_bertscore_by_family.csv`, `adversarial_bertscore_item_scores.csv`, `adversarial_bertscore_summary.json` |
 
 ## Remaining tasks
 
 | Date added | Action | Owner | Target date | Status | Evidence / Notes |
 |---|---|---|---|---|---|
-| 2026-03-16 | Write dissertation results and analysis chapters using the repository outputs | Leah | 2026-04-10 | In progress | Main evidence base consolidated under [`docs/analysis`](../analysis) |
-| 2026-03-16 | Integrate final figures, tables, and appendix references into the dissertation manuscript | Leah | 2026-04-10 | In progress | Depends on analysis outputs and documentation now in place |
+| 2026-03-16 | Write dissertation results and analysis chapters using the repository outputs | Leah | 2026-04-10 | Done | Main evidence base consolidated under [`docs/analysis`](../analysis) |
+| 2026-03-16 | Integrate final figures, tables, and appendix references into the dissertation manuscript | Leah | 2026-04-10 | Done | Figures, tables, and appendix sections finalised; overflow and layout issues resolved |
 | 2026-03-20 | Share a dissertation draft with supervisor for feedback | Leah | 2026-03-27 | Done | Discussed at 2026-03-27 group meeting |
-| 2026-04-10 | Submit final MSc dissertation | Leah | 2026-04-10 | In progress | Trinity submission deadline |
+| 2026-04-10 | Submit final MSc dissertation | Leah | 2026-04-13 | In progress | Trinity submission deadline (extended to 2026-04-13) |
