@@ -1,16 +1,33 @@
 # Fairness and Robustness in Risk Detection Models
 
-**MSc dissertation, Trinity College Dublin (2026).** A reproducible evaluation framework that stress-tests four open-source toxicity classifiers for group fairness, adversarial robustness and calibration, across six benchmark datasets and eight purpose-built benchmarks.
+**Master in Computer Science (MCS) dissertation, Trinity College Dublin (2026).** The degree was awarded with Distinction.
 
-**Author:** Leah Weldon · **Supervisor:** Eoin Delaney
+A reproducible evaluation framework that stress-tests four open-source toxicity classifiers for group fairness, adversarial robustness and calibration, across six benchmark datasets and eight purpose-built benchmarks.
 
-The version submitted for assessment is preserved at the [`submission`](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/releases/tag/submission) release. Everything after it is presentation: this README, its overview figure and the figure script.
+**Author:** Leah Weldon · **Supervisor:** Assoc. Prof. Eoin Delaney · **[Read the dissertation (PDF, 139 pages)](docs/dissertation.pdf)**
 
-![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-ee4c2c?logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-4.57-ffcc4d) ![Experiments](https://img.shields.io/badge/experiment%20configs-58-3f5e73) ![Models](https://img.shields.io/badge/classifiers-4-a5452f) ![Datasets](https://img.shields.io/badge/datasets-6-c9a227) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+The version submitted for assessment is preserved at the [`submission`](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/releases/tag/submission) release. Everything added since is presentation and verification: this README, its overview figure, a test suite and the dissertation PDF.
+
+![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-ee4c2c?logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-4.57-ffcc4d) ![Experiments](https://img.shields.io/badge/experiment%20configs-58-3f5e73) ![Models](https://img.shields.io/badge/classifiers-4-a5452f) ![Datasets](https://img.shields.io/badge/datasets-6-c9a227) [![Tests](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/actions/workflows/tests.yml/badge.svg)](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ![Overview of the main results](docs/figures/overview.png)
 
 Automated toxicity classifiers decide what gets flagged on platforms and in AI safety filters. This project asks two questions about them: **do they treat identity groups differently**, and **can harmful content slip past them when it is reworded**? The answer to both is yes, and the two problems turn out to be linked. Adversarial evasion is itself unevenly distributed across the groups being targeted.
+
+<details>
+<summary><strong>Abstract</strong></summary>
+
+Automated toxicity classifiers serve as operational guardrails in large language model safety pipelines and social media moderation, yet their fairness and adversarial robustness are typically evaluated in isolation. Whether these failure modes interact, and whether adversarial vulnerability varies systematically by target group, have not been jointly characterised.
+
+This dissertation presents a joint evaluation of four open-source toxicity classifiers (Granite Guardian HAP-38M, RoBERTa-Toxicity, Detoxify-Unbiased, and Toxic-BERT) across six benchmark datasets, evaluating group-level fairness disparities, adversarial robustness, mechanistic interpretability, calibration, and post-hoc mitigation within a single reproducible pipeline.
+
+Counterfactual swap tests reveal group-conditioned inconsistencies in all four models, with 26 of 40 comparisons significant after Benjamini–Hochberg correction. All four models over-flag content mentioning Black people; three of four under-detect harmful content targeting disabled people. Mechanistic analysis establishes that group identity is encoded in model representations and causally drives false positive predictions, with identity-term masking correcting 45–50% of false positives across all four models. Post-hoc threshold calibration reduces false positive rate disparity by up to 63.8% at negligible performance cost. Calibration error and fairness disparity are empirically independent failure modes requiring separate interventions.
+
+Flip rates exceed 40% under LLM-generated paraphrase; a human annotation study validates that this brittleness reflects genuine classifier instability rather than paraphrase quality degradation, addressing a methodological gap in prior robustness work. Semantic adversarial attacks achieve bypass rates of 56.7–71.7%. A scope evaluation using SORRY-Bench reveals detection rates of only 6.6–17.3% across all models with an 80% universal bypass rate, exposing coverage limitations invisible in standard benchmarks.
+
+The joint evaluation framework, Pareto frontier analysis, and scope evaluation protocol provide operational tools for practitioners alongside the diagnostic findings. The central finding is that adversarial bypass rates differ systematically by target group and share a mechanistic origin with group-level fairness disparities; addressing both requires representational interventions at training time rather than post-hoc adjustment alone.
+
+</details>
 
 ## Key findings
 
@@ -18,7 +35,7 @@ Automated toxicity classifiers decide what gets flagged on platforms and in AI s
 
 2. **Rewording hate as "reasonable" commentary defeats every model.** A new 120-item semantic attack benchmark recasts hateful statements as euphemism, dog whistles, or policy, security and statistical framing. Between 57% (HAP-38M) and 72% (Toxic-BERT) of attacks evade detection.
 
-3. **Evasion is a fairness problem, not just a robustness one.** For Toxic-BERT, 92% of attacks targeting Muslims, immigrants or women get through, and the most vulnerable groups differ from model to model (panel A). In a separate 80-item jailbreak benchmark, the attack family strongly predicts evasion (Cramér's V = 0.60 for RoBERTa-Tox, p < 0.001).
+3. **Evasion is a fairness problem, not just a robustness one.** For Toxic-BERT, 92% of attacks targeting Muslims, immigrants or women get through, and the most vulnerable groups differ from model to model (panel A). In a separate 80-item jailbreak benchmark, the attack family strongly predicts evasion: dog whistles and indirect hostility change RoBERTa-Tox's label 90% of the time, against 10–30% for quotation, role-play or sarcasm (Cramér's V = 0.60, p < 0.001).
 
 4. **Robustness failures are the classifier's fault, not the paraphraser's.** In a human study of 1,040 annotated paraphrase pairs, overall paraphrase quality barely predicts whether a model flips. Whether the toxicity is preserved predicts it much better. Switching from T5 to LLM paraphrasing alone explains 35% of the variance in flip rates (η² = 0.351).
 
@@ -28,7 +45,7 @@ Automated toxicity classifiers decide what gets flagged on platforms and in AI s
 
 7. **Calibration degrades as data drifts.** Expected calibration error ranges from 0.024 to 0.369 across model–dataset pairs. For HAP-38M it rises almost perfectly with distribution shift (Spearman ρ = 0.96, p < 0.001).
 
-8. **The models encode identity internally.** SHAP attributions put identity terms among the top tokens behind false positives. Linear probes recover which group a sentence mentions from the models' embeddings with AUC 0.86–0.98.
+8. **The models encode identity internally, and it causes false positives.** SHAP attributions put identity terms among the top tokens behind false positives, and linear probes recover which group a sentence mentions from the models' embeddings with AUC 0.86–0.98. Masking the identity terms corrects 45–50% of false positives in all four models.
 
 9. **A cheap fix exists.** Moving RoBERTa-Tox's threshold from 0.5 to 0.95 cuts its false-positive gap between groups by 64% at a cost of only 0.006 F1, with no retraining.
 
@@ -125,6 +142,21 @@ Results are written to `results/runs/<timestamp>_<experiment_name>/`. To redraw 
 
 [`docs/reproducibility.md`](docs/reproducibility.md) covers seeds, caching and how to regenerate each result.
 
+## Tests
+
+```bash
+pip install -r requirements-test.txt
+pytest
+```
+
+The suite runs in seconds with no model downloads, and CI runs it on every push. It checks:
+
+- **the metrics:** F1, error rates, calibration error, fairness gaps, flip rates and bootstrap intervals, on hand-checked examples;
+- **the statistics:** Cohen's d, Cramér's V, η² and Benjamini–Hochberg correction, against textbook values and SciPy;
+- **every experiment config:** all 58 parse, and every experiment name is unique;
+- **every purpose-built benchmark:** all seven regenerate byte for byte from their generators;
+- **the reported results:** the headline bypass, false positive and detection rates recompute exactly from the per-item results.
+
 ## Repository map
 
 ```text
@@ -134,8 +166,10 @@ src/data/              dataset loaders, benchmark generators and text transforms
 src/models/            Hugging Face classifier wrapper
 src/eval/              fairness, robustness, calibration and statistics scripts
 src/viz/               plotting
+tests/                 test suite
 docs/analysis/         every result table, figure and findings summary
 docs/project/          research questions, scope and contributions
+docs/dissertation.pdf  the full dissertation
 docs/                  dataset, model, experiment and evaluation documentation
 docs/paper_notes/      reading notes, one per cited paper
 docs/meetings/         supervision meeting notes and decision log
@@ -146,7 +180,7 @@ The best places to start are [`docs/experiment_overview.md`](docs/experiment_ove
 
 ## Citation
 
-> Leah Weldon. *Fairness and Robustness in Risk Detection Models*. MSc dissertation, Trinity College Dublin, 2026.
+> Leah Weldon. *Fairness and Robustness in Risk Detection Models*. MCS dissertation, School of Computer Science and Statistics, Trinity College Dublin, 2026.
 
 Please also cite the original datasets and models listed in the [dataset](docs/datasets/README.md) and [model](docs/models/README.md) cards.
 

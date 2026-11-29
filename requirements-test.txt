@@ -1,0 +1,9 @@
+# Lightweight dependencies for the test suite. The tests cover metrics,
+# statistics, configs, benchmark generation and reported results, so they
+# need no model downloads, GPU or PyTorch. Versions match requirements.txt.
+numpy<2
+pandas==2.3.3
+scipy==1.16.2
+scikit-learn==1.7.2
+PyYAML==6.0.3
+pytest==8.4.2
