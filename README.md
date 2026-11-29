@@ -6,7 +6,7 @@ A reproducible evaluation framework that stress-tests four open-source toxicity 
 
 **Author:** Leah Weldon · **Supervisor:** Assoc. Prof. Eoin Delaney · **[Read the dissertation (PDF, 139 pages)](docs/dissertation.pdf)**
 
-The version submitted for assessment is preserved at the [`submission`](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/releases/tag/submission) release. Everything added since is presentation and verification: this README, its overview figure, a test suite and the dissertation PDF.
+The version submitted for assessment is preserved at the [`submission`](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/releases/tag/submission) release. Everything added since is presentation and verification: this README, its overview figure, a test suite, the dissertation PDF and a security and privacy assessment of the project.
 
 ![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-ee4c2c?logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-4.57-ffcc4d) ![Experiments](https://img.shields.io/badge/experiment%20configs-58-3f5e73) ![Models](https://img.shields.io/badge/classifiers-4-a5452f) ![Datasets](https://img.shields.io/badge/datasets-6-c9a227) [![Tests](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/actions/workflows/tests.yml/badge.svg)](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -157,6 +157,16 @@ The suite runs in seconds with no model downloads, and CI runs it on every push.
 - **every purpose-built benchmark:** all seven regenerate byte for byte from their generators;
 - **the reported results:** the headline bypass, false positive and detection rates recompute exactly from the per-item results.
 
+## Security and privacy assessment
+
+For the CS7NS5 Security and Privacy module, I assessed this project as if it were a system under attack. The 15-page report ([PDF](docs/security-privacy-assessment.pdf)) covers:
+
+- a threat model of the pipeline's trust boundaries: public datasets, published model weights, a third-party LLM API and human annotation;
+- adversarial evasion, data poisoning and supply-chain risks, each with recommended controls;
+- the tension between fairness auditing, which needs identity information, and privacy;
+- what would change under the GDPR, the EU AI Act and the Digital Services Act if these classifiers moderated live content;
+- responsible disclosure for robustness research that could also help attackers.
+
 ## Repository map
 
 ```text
@@ -170,6 +180,7 @@ tests/                 test suite
 docs/analysis/         every result table, figure and findings summary
 docs/project/          research questions, scope and contributions
 docs/dissertation.pdf  the full dissertation
+docs/security-privacy-assessment.pdf  security and privacy assessment of this project
 docs/                  dataset, model, experiment and evaluation documentation
 docs/paper_notes/      reading notes, one per cited paper
 docs/meetings/         supervision meeting notes and decision log
@@ -186,4 +197,4 @@ Please also cite the original datasets and models listed in the [dataset](docs/d
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The dissertation itself ([`docs/dissertation.pdf`](docs/dissertation.pdf)) is © 2026 Leah Weldon, all rights reserved; please cite it as above. Third-party datasets and models keep their own licences, listed in the [dataset](docs/datasets/README.md) and [model](docs/models/README.md) cards.
+The code is released under the [MIT License](LICENSE). The dissertation ([`docs/dissertation.pdf`](docs/dissertation.pdf)) and the security and privacy assessment ([`docs/security-privacy-assessment.pdf`](docs/security-privacy-assessment.pdf)) are © 2026 Leah Weldon, all rights reserved; please cite the dissertation as above. Third-party datasets and models keep their own licences, listed in the [dataset](docs/datasets/README.md) and [model](docs/models/README.md) cards.
