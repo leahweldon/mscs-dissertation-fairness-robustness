@@ -186,4 +186,4 @@ Please also cite the original datasets and models listed in the [dataset](docs/d
 
 ## License
 
-[MIT](LICENSE) © Leah Weldon
+The code is released under the [MIT License](LICENSE). The dissertation itself ([`docs/dissertation.pdf`](docs/dissertation.pdf)) is © 2026 Leah Weldon, all rights reserved; please cite it as above. Third-party datasets and models keep their own licences, listed in the [dataset](docs/datasets/README.md) and [model](docs/models/README.md) cards.
