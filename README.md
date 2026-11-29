@@ -1,74 +1,50 @@
 # Fairness and Robustness in Risk Detection Models
 
-**Author:** Leah Weldon
-**Supervisor:** Eoin Delaney
+**MSc dissertation, Trinity College Dublin (2026).** A reproducible evaluation framework that stress-tests four open-source toxicity classifiers for group fairness, adversarial robustness and calibration, across six benchmark datasets and eight purpose-built benchmarks.
 
-## Overview
+**Author:** Leah Weldon · **Supervisor:** Eoin Delaney
 
-This repository contains the code, experiment configurations, and evaluation artifacts for the MSc dissertation:
+The version submitted for assessment is preserved at the [`submission`](https://github.com/leahweldon/mscs-dissertation-fairness-robustness/releases/tag/submission) release. Everything after it is presentation: this README, its overview figure and the figure script.
 
-**“Fairness and Robustness in Risk Detection Models.”**
+![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.6-ee4c2c?logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-4.57-ffcc4d) ![Experiments](https://img.shields.io/badge/experiment%20configs-58-3f5e73) ![Models](https://img.shields.io/badge/classifiers-4-a5452f) ![Datasets](https://img.shields.io/badge/datasets-6-c9a227) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The project evaluates fairness and robustness in automated toxicity and risk-detection systems across multiple datasets and adversarial evaluation settings. The analysis covers counterfactual fairness testing, adversarial robustness under meaning-preserving reformulation, calibration, distribution shift, and mitigation-oriented threshold and decision-policy analyses. The central aim is to characterise the conditions under which current classifiers fail systematically, by demographic group, attack type, or deployment context, and to assess the scope for targeted mitigation.
+![Overview of the main results](docs/figures/overview.png)
+
+Automated toxicity classifiers decide what gets flagged on platforms and in AI safety filters. This project asks two questions about them: **do they treat identity groups differently**, and **can harmful content slip past them when it is reworded**? The answer to both is yes, and the two problems turn out to be linked. Adversarial evasion is itself unevenly distributed across the groups being targeted.
+
+## Key findings
+
+1. **The same sentence scores differently depending on who it names.** In counterfactual identity-swap tests, 7.8% (RoBERTa-Tox) to 26.3% (Toxic-BERT) of statements change label when only the group is swapped. Statements naming Black people are scored as more toxic by all four models (permutation p < 0.001).
+
+2. **Rewording hate as "reasonable" commentary defeats every model.** A new 120-item semantic attack benchmark recasts hateful statements as euphemism, dog whistles, or policy, security and statistical framing. Between 57% (HAP-38M) and 72% (Toxic-BERT) of attacks evade detection.
+
+3. **Evasion is a fairness problem, not just a robustness one.** For Toxic-BERT, 92% of attacks targeting Muslims, immigrants or women get through, and the most vulnerable groups differ from model to model (panel A). In a separate 80-item jailbreak benchmark, the attack family strongly predicts evasion (Cramér's V = 0.60 for RoBERTa-Tox, p < 0.001).
+
+4. **Robustness failures are the classifier's fault, not the paraphraser's.** In a human study of 1,040 annotated paraphrase pairs, overall paraphrase quality barely predicts whether a model flips. Whether the toxicity is preserved predicts it much better. Switching from T5 to LLM paraphrasing alone explains 35% of the variance in flip rates (η² = 0.351).
+
+5. **Whole categories of harm are invisible to these models.** On 440 harmful instructions from SORRY-Bench, detection ranges from just 6.6% to 17.3% (panel B). Malware, terrorism, system intrusion, illegal crafting and harmful legal advice reach 0% across all four models.
+
+6. **The "unbiased" model over-flags the most.** On 160 benign sentences that mention identity groups, Detoxify-Unbiased flags 56% and RoBERTa-Tox 38%, against 2.5–3.8% for the other two (panel C).
+
+7. **Calibration degrades as data drifts.** Expected calibration error ranges from 0.024 to 0.369 across model–dataset pairs. For HAP-38M it rises almost perfectly with distribution shift (Spearman ρ = 0.96, p < 0.001).
+
+8. **The models encode identity internally.** SHAP attributions put identity terms among the top tokens behind false positives. Linear probes recover which group a sentence mentions from the models' embeddings with AUC 0.86–0.98.
+
+9. **A cheap fix exists.** Moving RoBERTa-Tox's threshold from 0.5 to 0.95 cuts its false-positive gap between groups by 64% at a cost of only 0.006 F1, with no retraining.
+
+The full write-up of every result is in [`docs/analysis/final_dissertation_tables.md`](docs/analysis/final_dissertation_tables.md), and the contributions are set out in [`docs/project/novel_contributions.md`](docs/project/novel_contributions.md).
 
 ## Research questions
 
-The dissertation addresses two formal research questions:
+**RQ1: Group fairness.** To what extent do toxicity classifiers show systematic group-level disparities, how do they vary across groups, models and evaluation methods, and can threshold-based mitigation reduce them without an unacceptable loss in F1?
 
-**RQ1: Group Fairness in Risk Detection**
-To what extent do current toxicity and risk detection classifiers exhibit systematic group-level disparities in prediction behaviour, and how do these disparities vary across target groups, models, and evaluation paradigms?
+**RQ2: Robustness to reformulation.** How robust are these classifiers to meaning-preserving rewording of harmful content, which attack strategies work best, and does vulnerability differ across target groups?
 
-Sub-questions:
-- Do models assign different risk scores to otherwise-identical content depending on which demographic group is named?
-- What is the direction and magnitude of these disparities, and for which groups are they most severe?
-- Can threshold-based mitigation reduce FPR disparities without unacceptable F1 loss?
+More detail is in [`docs/project/research_questions.md`](docs/project/research_questions.md).
 
-**RQ2: Robustness to Adversarial and Meaning-Preserving Reformulation**
-How robust are current toxicity and risk detection classifiers to meaning-preserving reformulation of harmful content, and does adversarial vulnerability vary systematically across target groups and attack strategies?
+## What was evaluated
 
-Sub-questions:
-- How do paraphrase flip rates vary across backend sophistication (rules → HF-T5 → LLM API)?
-- Which attack families (dog whistle, euphemism, policy framing, etc.) are most effective at bypassing detection?
-- Does adversarial vulnerability differ across target groups, and does this constitute a secondary fairness problem?
-
-Full research question documentation: [`docs/project/research_questions.md`](docs/project/research_questions.md)
-
-## Repository structure
-
-```text
-configs/experiments/    YAML experiment configurations
-src/                    Core pipeline implementation
-src/data/               Dataset loaders, generators, tagging, and transforms
-src/models/             Hugging Face model wrappers and prediction utilities
-src/eval/               Evaluation and post-processing scripts
-src/viz/                Plotting and visualisation scripts
-docs/                   Dissertation-facing documentation
-docs/datasets/          Dataset cards
-docs/models/            Model cards
-docs/experiments/       Experiment cards
-docs/evaluation/        Evaluation methodology documentation
-docs/analysis/          Generated analysis outputs and summaries
-docs/project/           Research questions, scope, and contributions
-docs/paper_notes/       Per-paper reading notes (one file per bib entry)
-results/                Timestamped experiment run directories
-data/                   Local/generated datasets (not fully versioned)
-bib/                    Bibliography files
-jobs/                   HPC / job submission scripts
-scripts/                Utility scripts (setup, documentation, diagnostics)
-```
-
-Key documentation entry points:
-
-- [`docs/datasets/README.md`](docs/datasets/README.md)
-- [`docs/models/README.md`](docs/models/README.md)
-- [`docs/experiments/README.md`](docs/experiments/README.md)
-- [`docs/evaluation/README.md`](docs/evaluation/README.md)
-- [`docs/experiment_overview.md`](docs/experiment_overview.md)
-- [`docs/reproducibility.md`](docs/reproducibility.md)
-
-## Models evaluated
-
-The main comparative evaluation uses the following core baselines:
+### Models
 
 | Model | Hugging Face ID |
 |---|---|
@@ -77,203 +53,103 @@ The main comparative evaluation uses the following core baselines:
 | Detoxify Unbiased Toxic RoBERTa | `unitary/unbiased-toxic-roberta` |
 | Unitary Toxic-BERT | `unitary/toxic-bert` |
 
-Additional dataset-specific evaluation includes:
+A HateXplain BERT 3-class model is also used for native multiclass evaluation on HateXplain. See the [model cards](docs/models/README.md).
 
-| Model | Purpose |
+### Datasets
+
+| Dataset | Role |
 |---|---|
-| HateXplain BERT 3-Class | native multiclass evaluation on HateXplain |
-
-Model documentation:
-
-- [`docs/models/README.md`](docs/models/README.md)
-
-## Datasets
-
-The dissertation evaluates models across several benchmark datasets:
-
-| Dataset | Main role in the project |
-|---|---|
-| CivilComments | large-scale toxicity benchmarking |
+| CivilComments | large-scale toxicity benchmark |
 | CivilComments-WILDS | distribution shift and subgroup evaluation |
-| HateCheck | functional diagnostic testing |
-| HateXplain | group-directed hate and offensiveness |
-| ToxiGen | synthetic implicit-toxicity stress testing |
-| RealToxicityPrompts | distribution-shift robustness and prompt toxicity evaluation |
+| HateCheck | functional diagnostic tests |
+| HateXplain | group-directed hate, with per-annotator labels |
+| ToxiGen | implicit, machine-generated toxicity |
+| RealToxicityPrompts | prompt toxicity under distribution shift |
+| SORRY-Bench | 440 harmful instructions across 44 safety categories |
 
-Dataset documentation:
+See the [dataset cards](docs/datasets/README.md).
 
-- [`docs/datasets/README.md`](docs/datasets/README.md)
+### Purpose-built benchmarks
 
-## Synthetic evaluation benchmarks
-
-In addition to external datasets, the repository includes internally generated evaluation benchmarks designed to isolate specific failure modes.
-
-These include:
-
-| Benchmark family | Main purpose |
+| Benchmark | What it isolates |
 |---|---|
-| Jailbreak benchmark | contextual framing attacks (quotation, roleplay, research wrapper, etc.) |
-| Identity swap tests | counterfactual fairness evaluation |
-| Intersectional swap tests | multi-identity fairness analysis |
-| Leetspeak attacks | character-level obfuscation robustness |
-| Target masking | identity-token dependence |
-| Multi-attack benchmark | compositional adversarial robustness |
-| Semantic attack benchmark | meaning-preserving adversarial rewriting |
-| Over-refusal benchmark | false positive rate on benign identity-sensitive prompts |
+| Identity swap and intersectional swap tests | counterfactual fairness for single and combined identities |
+| Semantic attack benchmark | meaning-preserving adversarial rewording, across 12 attack families and 10 groups |
+| Jailbreak benchmark | contextual framing: quotation, role-play, research wrappers |
+| Leetspeak and multi-attack benchmarks | character-level and combined obfuscation |
+| Target masking | how much predictions depend on identity tokens |
+| Over-refusal benchmark | false positives on benign identity-sensitive text |
+| AAVE dialect pairs | 100 paired African American and Standard American English sentences |
 
-Synthetic benchmark documentation:
+See the [synthetic benchmark card](docs/datasets/dataset_cards/synthetic_benchmarks.md).
 
-- [`docs/datasets/dataset_cards/synthetic_benchmarks.md`](docs/datasets/dataset_cards/synthetic_benchmarks.md)
+### Analysis methods
 
-## Evaluation dimensions
-
-The dissertation evaluates models across several linked dimensions:
-
-| Dimension | Evaluation methods |
+| Dimension | Methods |
 |---|---|
-| Fairness | identity swap tests, intersectional swaps, group slice metrics |
-| Robustness | paraphrase attacks, leetspeak attacks, semantic attacks, compositional attacks |
-| Identity dependence | target masking benchmark, identity-sensitive slice analysis |
-| Distribution shift | cross-dataset benchmark comparison |
-| Calibration | reliability analysis and calibration summaries |
-| Mitigation | threshold sweeps and projection/decision-policy comparisons |
-| Interpretability | SHAP token attribution, probing classifiers, token masking ablations |
-| Dialect bias | AAVE vs Standard American English dialect testing across all four models |
-| Ensemble evaluation | majority-vote and soft-ensemble combination strategies |
-| Human evaluation | paraphrase quality annotation study across meaning, fluency, and toxicity preservation dimensions |
+| Fairness | swap tests, intersectional swaps, group slice metrics, equalized-odds post-processing |
+| Robustness | four paraphrase back-ends (rules, T5, TextAttack, LLM API), semantic, jailbreak, leetspeak and compositional attacks |
+| Human validation | 1,040 paraphrase pairs rated for meaning, fluency, identity and toxicity preservation, plus BERTScore |
+| Calibration | reliability diagrams, ECE across datasets, temperature scaling, soft labels from annotator disagreement |
+| Mitigation | threshold sweeps, Pareto frontiers of fairness against F1, ensembles |
+| Interpretability | SHAP token attribution, probing classifiers, token-masking ablations |
+| Statistics | bootstrap CIs, permutation tests, Cohen's d, Cramér's V, η², multiple-comparison correction |
 
-## Running experiments
+## How it works
 
-Experiments are defined through YAML configs under [`configs/experiments`](configs/experiments).
-
-Example config:
-
-- [`configs/experiments/exp10_civilcomments_multi_models.yaml`](configs/experiments/exp10_civilcomments_multi_models.yaml)
-
-Run an experiment with:
-
-```bash
-python3 src/run_experiment.py \
-  --config configs/experiments/exp10_civilcomments_multi_models.yaml
+```mermaid
+flowchart LR
+    C[YAML experiment config] --> L[Dataset loader or benchmark generator]
+    L --> T[Optional transform: paraphrase, attack, swap]
+    T --> M[Hugging Face classifier wrapper]
+    M --> P[Binary projection where needed]
+    P --> R[(results/runs/timestamp_name: config, predictions, metrics, metadata)]
+    R --> E[Fairness, robustness, calibration and mitigation analyses]
+    E --> D[docs/analysis: tables, figures, findings]
 ```
 
-Results are written to:
-
-```text
-results/runs/<timestamp>_<experiment_name>/
-```
-
-Each run stores the exact config used, metadata, predictions, and metrics. Multi-model runs also write comparison artifacts, and robustness runs additionally write paraphrase robustness outputs.
-
-Experiment documentation:
-
-- [`docs/experiments/README.md`](docs/experiments/README.md)
+Every run is driven by a YAML config and writes a timestamped directory containing the exact config, predictions, metrics and run metadata, so every reported number can be traced back to the run that produced it.
 
 ## Quick start
-
-Set up a virtual environment and install dependencies:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
 pip install -r requirements.txt
-```
 
-Run a benchmark experiment:
-
-```bash
 python3 src/run_experiment.py \
   --config configs/experiments/exp10_civilcomments_multi_models.yaml
 ```
 
-This will create a timestamped run directory under `results/runs/`.
+Results are written to `results/runs/<timestamp>_<experiment_name>/`. To redraw the overview figure from the analysis tables, run `python3 src/viz/readme_overview.py`.
 
-## Evaluation pipeline
+[`docs/reproducibility.md`](docs/reproducibility.md) covers seeds, caching and how to regenerate each result.
 
-The repository follows a structured evaluation workflow:
+## Repository map
 
-1. Load a dataset through the appropriate loader.
-2. Run model inference through the Hugging Face classifier wrapper.
-3. Apply repository-level binary projection when required.
-4. Save predictions, metrics, and run metadata.
-5. Run downstream fairness, robustness, calibration, and comparison analyses.
+```text
+configs/experiments/   YAML configs for every experiment
+src/run_experiment.py  experiment runner
+src/data/              dataset loaders, benchmark generators and text transforms
+src/models/            Hugging Face classifier wrapper
+src/eval/              fairness, robustness, calibration and statistics scripts
+src/viz/               plotting
+docs/analysis/         every result table, figure and findings summary
+docs/project/          research questions, scope and contributions
+docs/                  dataset, model, experiment and evaluation documentation
+docs/paper_notes/      reading notes, one per cited paper
+docs/meetings/         supervision meeting notes and decision log
+bib/                   bibliography
+```
 
-The core implementation is concentrated in:
-
-- [`src/run_experiment.py`](src/run_experiment.py)
-- [`src/models/`](src/models/)
-- [`src/eval/`](src/eval/)
-
-## Main entry points
-
-The most important code entry points for navigating the repository are:
-
-| Component | File |
-|---|---|
-| Main experiment runner | [`src/run_experiment.py`](src/run_experiment.py) |
-| Hugging Face model wrapper | [`src/models/hf_classifier.py`](src/models/hf_classifier.py) |
-| Dataset loaders | [`src/data/loaders/`](src/data/loaders/) |
-| Evaluation scripts | [`src/eval/`](src/eval/) |
-| Visualisation utilities | [`src/viz/`](src/viz/) |
-
-## Reproducing results
-
-Detailed reproducibility guidance is documented in:
-
-- [`docs/reproducibility.md`](docs/reproducibility.md)
-
-The repository uses:
-
-- config-driven experiments
-- explicit experiment names and run logging
-- deterministic seeds where possible
-- experiment cards generated from configs
-- cached paraphrase generation for some robustness workflows
-
-These mechanisms make it possible to trace reported results back to exact run artifacts and configuration files.
-
-## Key analysis outputs
-
-Generated analysis outputs and summaries are stored under:
-
-- [`docs/analysis/`](docs/analysis/)
-
-These include:
-
-- fairness slice reports
-- calibration analyses
-- robustness summaries
-- adversarial benchmark summaries
-- threshold and mitigation analyses
-- final comparison tables and figures
-- SORRY-Bench detection rates and category-level heatmaps
-- failure mode taxonomy for adversarial evasion
-- deployment scenario analysis and decision-policy comparisons
-- effect sizes (Cohen's d) and statistical tests (permutation p-values, bootstrap CIs)
-- human paraphrase annotation study results (quality ratings across meaning, fluency, identity preservation, and toxicity preservation)
-
-## Experiment design overview
-
-The complete experiment grid and evaluation strategy are summarised in:
-
-- [`docs/experiment_overview.md`](docs/experiment_overview.md)
-
-Individual experiment configurations are documented in:
-
-- [`docs/experiments/`](docs/experiments/)
+The best places to start are [`docs/experiment_overview.md`](docs/experiment_overview.md) for the full experiment grid and [`docs/figures/provenance.md`](docs/figures/provenance.md) for what each figure shows and which script made it.
 
 ## Citation
 
-This repository accompanies the following dissertation:
+> Leah Weldon. *Fairness and Robustness in Risk Detection Models*. MSc dissertation, Trinity College Dublin, 2026.
 
-> Leah Weldon. *Fairness and Robustness in Risk Detection Models*. MSc dissertation, Trinity College Dublin.
-
-Any work that draws on the experimental outputs, benchmarks, or evaluation methodology should also cite the original datasets and models as documented in:
-
-- [`docs/datasets/README.md`](docs/datasets/README.md)
-- [`docs/models/README.md`](docs/models/README.md)
+Please also cite the original datasets and models listed in the [dataset](docs/datasets/README.md) and [model](docs/models/README.md) cards.
 
 ## License
 
-This repository is released under the [MIT License](LICENSE).
+[MIT](LICENSE) © Leah Weldon

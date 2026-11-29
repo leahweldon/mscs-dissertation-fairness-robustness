@@ -6,6 +6,16 @@ Figures marked **[RECOMMENDED]** are the highest-priority figures for inclusion 
 
 ---
 
+## README Figure
+
+### docs/figures/overview.png
+- **Shows:** Three-panel summary: (A) semantic attack bypass rate by target group for Toxic-BERT, RoBERTa-toxicity and HAP-38M; (B) SORRY-Bench detection rate per model; (C) over-refusal false positive rate on benign identity-sensitive text.
+- **Source script:** `src/viz/readme_overview.py`
+- **Data:** `semantic_attack_*_group_slices.csv`, `sorry_bench_model_summary.csv`, `overrefusal_model_summary.csv`
+- **Caption:** "Semantic attacks evade detection unevenly across target groups, explicit harmful instructions mostly go undetected, and benign identity mentions are over-flagged by some models."
+
+---
+
 ## Calibration Figures
 
 ### calibration_model_ece_plot.png **[RECOMMENDED]**
